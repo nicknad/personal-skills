@@ -1,0 +1,14 @@
+@SC_EVENT|receiver|wait|expected=3
+@SC_EVENT|sender|send|value=7
+spin: trail ends after 2 steps
+#processes 2:
+  2:	proc 0 (Sender)  sync-deadlock.pml:14 (state  2) (invalid end state)
+		handoff!value
+  2:	proc 1 (Receiver)  sync-deadlock.pml:23 (state  2) (invalid end state)
+		handoff?eval(3)
+global vars:
+	chan handoff (=1):	len 0:	
+local vars proc 0 (Sender):
+	int    value:	7
+local vars proc 1 (Receiver):
+	int    value:	0

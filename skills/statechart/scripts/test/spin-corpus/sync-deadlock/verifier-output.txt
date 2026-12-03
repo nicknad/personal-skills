@@ -1,0 +1,51 @@
+spin -a sync-deadlock.pml
+compile safety verifier
+pan.c:24:25: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+   24 | #define Offsetof(X, Y) ((ulong)(&(((X *)0)->Y)))
+      |                         ^
+pan.h:189:28: note: in expansion of macro 'Offsetof'
+  189 | #define Air0 (sizeof(P0) - Offsetof(P0, value) - 1*sizeof(int))
+      |                            ^~~~~~~~
+pan.c:530:26: note: in expansion of macro 'Air0'
+  530 | short Air[] = {  (short) Air0, (short) Air1, (short) Air2 };
+      |                          ^~~~
+pan.c:24:25: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+   24 | #define Offsetof(X, Y) ((ulong)(&(((X *)0)->Y)))
+      |                         ^
+pan.h:177:28: note: in expansion of macro 'Offsetof'
+  177 | #define Air1 (sizeof(P1) - Offsetof(P1, value) - 1*sizeof(int))
+      |                            ^~~~~~~~
+pan.c:530:40: note: in expansion of macro 'Air1'
+  530 | short Air[] = {  (short) Air0, (short) Air1, (short) Air2 };
+      |                                        ^~~~
+safety: assertions and end states
+pan:1: invalid end state (at depth 1)
+pan: wrote sync-deadlock.pml.trail
+
+(Spin Version 6.5.3 -- 3 November 2026)
+Warning: Search not completed
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	- (not selected)
+	assertion violations	+
+	acceptance   cycles 	- (not selected)
+	invalid end states	+
+
+State-vector 40 byte, depth reached 3, errors: 1
+        3 states, stored
+        0 states, matched
+        3 transitions (= stored+matched)
+        0 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.000	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.292	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    0.534	memory used for DFS stack (-m10000)
+  128.730	total actual memory usage
+
+
+
+pan: elapsed time 0 seconds

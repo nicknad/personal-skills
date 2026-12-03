@@ -1,0 +1,22 @@
+@SC_EVENT|worker-b|read_database|db_version=0
+@SC_EVENT|worker|commit_database|db_version=1,db_value=2
+@SC_EVENT|worker-a|read_database|db_version=1
+@SC_EVENT|worker|commit_database|db_version=2,db_value=1
+pan:1: assertion violated (candidate>=last_published) (at depth 32)
+spin: trail ends after 32 steps
+#processes 2:
+ 32:	proc 0 (WorkerA)  cache-db-commit-first.pml:30 (state 33) (invalid end state)
+		printf('@SC_EVENT|worker|publish_cache|cache_version=%d,cache_value=%d\n',cache_version,cache_value)
+ 32:	proc 1 (WorkerB)  cache-db-commit-first.pml:21 (state 34) (invalid end state)
+		assert((candidate>=last_published))
+global vars:
+	int    db_version:	2
+	int    committed_v1:	1
+	int    committed_value_v1:	2
+	int    last_published:	2
+local vars proc 0 (WorkerA):
+	int    read_version:	1
+	int    candidate:	2
+local vars proc 1 (WorkerB):
+	int    read_version:	0
+	int    candidate:	1

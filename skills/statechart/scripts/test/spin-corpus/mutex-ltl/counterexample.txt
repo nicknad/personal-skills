@@ -1,0 +1,19 @@
+pan: ltl formula EventuallyBothCritical
+MSC: ~G 12
+MSC: ~G 17
+@SC_EVENT|worker-b|enter-critical|visits=0
+@SC_EVENT|worker-b|enter-critical|visits=1
+@SC_EVENT|worker-b|done|visits=2
+@SC_EVENT|worker-a|done|visits=2
+<<<<<START OF CYCLE>>>>>
+spin: trail ends after 50 steps
+#processes 1:
+ 50:	proc 0 (EventuallyBothCritical)  mutex-ltl.pml:17 (state 10) (invalid end state)
+		(!((in_a&&in_b)))
+global vars:
+	bit    want_a:	0
+	bit    want_b:	0
+	int    turn:	1
+	bit    in_a:	0
+	bit    in_b:	0
+	int    visits:	2

@@ -1,0 +1,17 @@
+@SC_EVENT|worker-b|read_database|db_version=0
+pan:1: assertion violated ((committed_v1>0)&&(committed_value_v1==2)) (at depth 5)
+spin: trail ends after 5 steps
+#processes 2:
+  5:	proc 0 (WorkerA)  cache-db-race.pml:77 (state  1) (invalid end state)
+		printf('@SC_EVENT|worker-a|read_database|db_version=%d\n',db_version)
+  5:	proc 1 (WorkerB)  cache-db-race.pml:43 (state  5) (invalid end state)
+		assert(((committed_v1>0)&&(committed_value_v1==2)))
+global vars:
+	int    db_version:	0
+	int    committed_v1:	0
+	int    committed_value_v1:	0
+	int    last_published:	0
+local vars proc 0 (WorkerA):
+	int    read_version:	0
+local vars proc 1 (WorkerB):
+	int    read_version:	0

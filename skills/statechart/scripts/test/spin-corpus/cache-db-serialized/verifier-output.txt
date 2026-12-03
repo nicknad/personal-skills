@@ -1,0 +1,62 @@
+spin -a cache-db-serialized.pml
+compile safety verifier
+pan.c:24:25: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+   24 | #define Offsetof(X, Y) ((ulong)(&(((X *)0)->Y)))
+      |                         ^
+pan.h:198:28: note: in expansion of macro 'Offsetof'
+  198 | #define Air1 (sizeof(P1) - Offsetof(P1, _3_1_candidate) - 1*sizeof(int))
+      |                            ^~~~~~~~
+pan.c:571:40: note: in expansion of macro 'Air1'
+  571 | short Air[] = {  (short) Air0, (short) Air1, (short) Air2, (short) Air3 };
+      |                                        ^~~~
+pan.c:24:25: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
+   24 | #define Offsetof(X, Y) ((ulong)(&(((X *)0)->Y)))
+      |                         ^
+pan.h:185:28: note: in expansion of macro 'Offsetof'
+  185 | #define Air2 (sizeof(P2) - Offsetof(P2, _4_2_candidate) - 1*sizeof(int))
+      |                            ^~~~~~~~
+pan.c:571:54: note: in expansion of macro 'Air2'
+  571 | short Air[] = {  (short) Air0, (short) Air1, (short) Air2, (short) Air3 };
+      |                                                      ^~~~
+safety: assertions and end states
+
+(Spin Version 6.5.3 -- 3 November 2026)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	- (not selected)
+	assertion violations	+
+	acceptance   cycles 	- (not selected)
+	invalid end states	+
+
+State-vector 76 byte, depth reached 51, errors: 0
+      162 states, stored
+       34 states, matched
+      196 transitions (= stored+matched)
+        0 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.015	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.282	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    0.534	memory used for DFS stack (-m10000)
+  128.730	total actual memory usage
+
+
+unreached in proctype LockInit
+	(0 of 2 states)
+unreached in proctype WorkerA
+	cache-db-serialized.pml:61, state 21, "printf('@SC_EVENT|worker|commit-rejected|candidate=%d\n',candidate)"
+	cache-db-serialized.pml:41, state 40, "cache_value = 0"
+	cache-db-serialized.pml:42, state 41, "printf('@SC_EVENT|worker|invalidate_cache|db_version=%d\n',db_version)"
+	cache-db-serialized.pml:40, state 42, "cache_version = 0"
+	(4 of 48 states)
+unreached in proctype WorkerB
+	cache-db-serialized.pml:61, state 21, "printf('@SC_EVENT|worker|commit-rejected|candidate=%d\n',candidate)"
+	cache-db-serialized.pml:41, state 40, "cache_value = 0"
+	cache-db-serialized.pml:42, state 41, "printf('@SC_EVENT|worker|invalidate_cache|db_version=%d\n',db_version)"
+	cache-db-serialized.pml:40, state 42, "cache_version = 0"
+	(4 of 48 states)
+
+pan: elapsed time 0 seconds
