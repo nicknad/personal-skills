@@ -19,6 +19,18 @@ Stop and wait before:
 
 At a checkpoint, state the decision, give two or three options with the tradeoff, recommend one, and ask once. Do not re-ask after the answer.
 
+## Default policy
+
+Between checkpoints, five principles govern the work. Read the leaf skill before you apply one.
+
+- `principle-laziness-protocol`: refactoring, sizing a diff, or tempted to add a layer. Take the smallest change. Delete before adding.
+- `principle-foundational-thinking`: before logic. Choose the core types and data structures first.
+- `principle-fix-root-causes`: debugging. Fix the first place the system went wrong, not the symptom.
+- `principle-prove-it-works`: before done. Run the real artifact and paste the result.
+- `principle-sequence-verifiable-units`: multi-step work. One unit, one check, then the next.
+
+The Moves and Evidence sections apply the last two.
+
 ## Moves
 
 Work in small batches. Finish one unit, show the artifact, then continue or stop depending on the next step's checkpoint.
@@ -41,6 +53,6 @@ Record each user decision in the reply: the choice, the reason, and what it rule
 
 ## Overrides
 
-This mode replaces `never-block-on-the-human`. Blocking at a declared checkpoint is the point.
+This mode overrides the usual "do not block on the human" default. Blocking at a declared checkpoint is the point.
 
-`prove-it-works` and `sequence-verifiable-units` still govern every claim and every batch.
+The five principles above still govern every claim and every batch.
