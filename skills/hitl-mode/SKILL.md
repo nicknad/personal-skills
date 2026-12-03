@@ -21,7 +21,7 @@ At a checkpoint, state the decision, give two or three options with the tradeoff
 
 ## Default policy
 
-Between checkpoints, five principles govern the work. Read the leaf skill before you apply one.
+Between checkpoints, five principles govern every batch. Read the leaf skill before you apply one.
 
 - `principle-laziness-protocol`: refactoring, sizing a diff, or tempted to add a layer. Take the smallest change. Delete before adding.
 - `principle-foundational-thinking`: before logic. Choose the core types and data structures first.
@@ -30,6 +30,31 @@ Between checkpoints, five principles govern the work. Read the leaf skill before
 - `principle-sequence-verifiable-units`: multi-step work. One unit, one check, then the next.
 
 The Moves and Evidence sections apply the last two.
+
+## Conditional principles
+
+Nine more principles are available. A context does not trigger one; a precondition does. Load the leaf when its condition is true, not by default.
+
+- `principle-subtract-before-you-add`: sequencing an addition, refactor, or rewrite. Remove dead code and stubs before building.
+- `principle-boundary-discipline`: wiring validation, errors, or adapters. Guard the boundary, trust internal types, keep logic pure.
+- `principle-test-behavior-not-implementation`: writing, changing, or keeping a test. Assert what the caller can observe.
+- `principle-attack-the-premise`: two fixes sharing a premise failed the same gate. Write down and test the premise before another fix.
+- `principle-explain-the-number`: before trusting or reporting a measured number. Name the limiter and rule out what else it measured.
+- `principle-make-operations-idempotent`: commands or loops that run amid crashes and retries. Converge to the same state from any stopping point.
+- `principle-separate-before-serializing-shared-state`: concurrent actors writing the same state. Give each its own, and serialize only a real invariant.
+- `principle-encode-lessons-in-structure`: the same instruction a second time, or a recurring correction. Encode it as a check, not more prose.
+- `principle-exhaust-the-design-space`: a novel interaction or architecture with no precedent. Build two or three prototypes and compare before committing.
+
+## Changing an existing design
+
+When a new requirement lands in an existing design, do not bolt it on. Redesign as if the requirement had been a foundational assumption from the start:
+
+- Read every affected file and understand the current design before changing it.
+- Ask what you would build if the requirement had been there from day one.
+- Propagate the change through every reference: types, docs, examples, and rationale.
+- Think through the whole redesign, then deliver it one verifiable unit at a time.
+
+The point is to preserve option value. The fork itself is a checkpoint; this section decides how to make the change once the fork is chosen.
 
 ## Moves
 
@@ -55,4 +80,4 @@ Record each user decision in the reply: the choice, the reason, and what it rule
 
 This mode overrides the usual "do not block on the human" default. Blocking at a declared checkpoint is the point.
 
-The five principles above still govern every claim and every batch.
+The default and conditional principles above still govern every claim and every batch.

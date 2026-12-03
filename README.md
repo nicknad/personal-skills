@@ -27,6 +27,16 @@ skills/
   principle-fix-root-causes/          fix the fault, not the symptom
   principle-prove-it-works/           run the real artifact
   principle-sequence-verifiable-units/ one unit, one check
+  principle-subtract-before-you-add/  remove before building
+  principle-boundary-discipline/      guard the boundary, trust inside
+  principle-test-behavior-not-implementation/ assert what callers observe
+  principle-attack-the-premise/       test the shared premise first
+  principle-explain-the-number/       name the limiter
+  principle-make-operations-idempotent/ converge from any stopping point
+  principle-separate-before-serializing-shared-state/ own state per actor
+  principle-encode-lessons-in-structure/ encode a recurring rule as a check
+  principle-exhaust-the-design-space/ prototype the novel choice
+  benchmark-checklist/                vet a performance number
 ```
 
 ## OpenCode
@@ -45,7 +55,7 @@ The explicit `skills` entry has higher precedence than `~/.config/opencode/skill
 
 ## Principles
 
-`hitl-mode` runs under five principles between checkpoints. They are standalone skills, so another mode can load them too. Read the leaf before applying one.
+`hitl-mode` runs under five default principles between checkpoints. Nine more fire only when their precondition is true. All are standalone skills, so another mode can load them too. Read the leaf before applying one.
 
 | Principle | Fires when | Rule |
 |---|---|---|
@@ -54,6 +64,19 @@ The explicit `skills` entry has higher precedence than `~/.config/opencode/skill
 | `principle-fix-root-causes` | Debugging | Fix the first place the system went wrong. |
 | `principle-prove-it-works` | Before declaring done | Run the real artifact and paste the result. |
 | `principle-sequence-verifiable-units` | Multi-step work | One unit, one check, then the next. |
+| `principle-subtract-before-you-add` | Sequencing an addition, refactor, or rewrite | Remove dead code and stubs before building. |
+| `principle-boundary-discipline` | Wiring validation, errors, or adapters | Guard the boundary, trust internal types. |
+| `principle-test-behavior-not-implementation` | Writing, changing, or keeping a test | Assert what the caller can observe. |
+| `principle-attack-the-premise` | Two fixes sharing a premise failed the same gate | Test the premise before another fix. |
+| `principle-explain-the-number` | Before trusting or reporting a measured number | Name the limiter. |
+| `principle-make-operations-idempotent` | Commands or loops amid crashes and retries | Converge to the same state. |
+| `principle-separate-before-serializing-shared-state` | Concurrent actors writing the same state | Give each its own; serialize only a real invariant. |
+| `principle-encode-lessons-in-structure` | The same instruction a second time, or a recurring correction | Encode it as a check, not more prose. |
+| `principle-exhaust-the-design-space` | A novel interaction or architecture with no precedent | Build two or three prototypes first. |
+
+`principle-redesign-from-first-principles` is integrated directly into `hitl-mode` under **Changing an existing design**, not shipped as a separate leaf.
+
+`benchmark-checklist` is a dependency of `principle-explain-the-number`.
 
 ## Statechart
 
