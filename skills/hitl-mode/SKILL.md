@@ -33,8 +33,9 @@ The Moves and Evidence sections apply the last two.
 
 ## Conditional principles
 
-Nine more principles are available. A context does not trigger one; a precondition does. Load the leaf when its condition is true, not by default.
+Ten more principles are available. A context does not trigger one; a precondition does. Load the leaf when its condition is true, not by default.
 
+- `principle-encode-the-domain`: writing stateful or branchy code, or a repeated shape assumption. Encode the domain in a structure so invalid states are unrepresentable.
 - `principle-subtract-before-you-add`: sequencing an addition, refactor, or rewrite. Remove dead code and stubs before building.
 - `principle-boundary-discipline`: wiring validation, errors, or adapters. Guard the boundary, trust internal types, keep logic pure.
 - `principle-test-behavior-not-implementation`: writing, changing, or keeping a test. Assert what the caller can observe.

@@ -9,7 +9,8 @@ skills/
   hitl-mode/                          human-in-the-loop pairing
   automate-me/                        draft a personal -mode skill
   bro/                                plain-language replay of the last reply
-  domain-modeling/                    glossary and ADR discipline
+  ubiquitous-language/                glossary, ADR, and shared terms
+  sharpen/                            deepen a task before rewriting it
   how/                                code walkthroughs and placement
   reframe/                            learn the expert terms for a project
   socratic-tutor/                     teach by questions
@@ -36,6 +37,7 @@ skills/
   principle-separate-before-serializing-shared-state/ own state per actor
   principle-encode-lessons-in-structure/ encode a recurring rule as a check
   principle-exhaust-the-design-space/ prototype the novel choice
+  principle-encode-the-domain/        encode the domain in a structure
   benchmark-checklist/                vet a performance number
 ```
 
@@ -55,7 +57,7 @@ The explicit `skills` entry has higher precedence than `~/.config/opencode/skill
 
 ## Principles
 
-`hitl-mode` runs under five default principles between checkpoints. Nine more fire only when their precondition is true. All are standalone skills, so another mode can load them too. Read the leaf before applying one.
+`hitl-mode` runs under five default principles between checkpoints. Ten more fire only when their precondition is true. All are standalone skills, so another mode can load them too. Read the leaf before applying one.
 
 | Principle | Fires when | Rule |
 |---|---|---|
@@ -73,6 +75,7 @@ The explicit `skills` entry has higher precedence than `~/.config/opencode/skill
 | `principle-separate-before-serializing-shared-state` | Concurrent actors writing the same state | Give each its own; serialize only a real invariant. |
 | `principle-encode-lessons-in-structure` | The same instruction a second time, or a recurring correction | Encode it as a check, not more prose. |
 | `principle-exhaust-the-design-space` | A novel interaction or architecture with no precedent | Build two or three prototypes first. |
+| `principle-encode-the-domain` | Writing stateful or branchy code, or a repeated shape assumption | Encode the domain in a structure; make invalid states unrepresentable. |
 
 `principle-redesign-from-first-principles` is integrated directly into `hitl-mode` under **Changing an existing design**, not shipped as a separate leaf.
 
@@ -90,7 +93,7 @@ The statechart and verification skills come from pstack. Their output paths now 
 
 ## Provenance
 
-The statechart, verification, and principle skills are derived from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, MIT licensed. The original copyright and permission notice is in [LICENSE](LICENSE).
+The statechart, verification, principle, benchmark, and sharpen skills are derived from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, MIT licensed. The original copyright and permission notice is in [LICENSE](LICENSE).
 
 The remaining skills are local copies for OpenCode.
 
