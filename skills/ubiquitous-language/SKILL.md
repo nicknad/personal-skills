@@ -3,7 +3,7 @@ name: ubiquitous-language
 description: Build and sharpen the project's ubiquitous language and domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
 ---
 
-# Ubiquitous Language
+# Ubiquitous language
 
 Actively build and sharpen the project's ubiquitous language and domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
 

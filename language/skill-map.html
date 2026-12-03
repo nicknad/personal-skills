@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill atlas</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --panel: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+    --accent: #2563eb;
+    --accent-soft: #dbeafe;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 24px rgba(15, 23, 42, .06);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(246, 248, 251, .88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
+  .brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .brand strong { font-size: 18px; letter-spacing: -.02em; }
+  .brand span { color: var(--muted); font-size: 12px; }
+  nav.tabs { display: flex; gap: 4px; overflow-x: auto; }
+  .tab {
+    border: 0; background: transparent; color: var(--muted);
+    padding: 8px 12px; border-radius: 999px; cursor: pointer;
+    font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap;
+  }
+  .tab:hover { color: var(--ink); background: #eef2f7; }
+  .tab.active { color: var(--ink); background: var(--panel); box-shadow: var(--shadow); }
+  main { padding: 28px 0 64px; }
+  .view { display: none; }
+  .view.active { display: block; animation: fade .18s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+  .hero { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: 4px 0 22px; }
+  .hero h1 { margin: 0 0 6px; font-size: clamp(26px, 4vw, 42px); letter-spacing: -.035em; line-height: 1.05; }
+  .hero p { margin: 0; max-width: 720px; color: var(--muted); font-size: 14px; }
+  .hero .stamp { color: var(--muted); font-size: 11px; text-align: right; white-space: nowrap; }
+  .kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 15px; box-shadow: var(--shadow); }
+  .kpi .n { font-size: 26px; font-weight: 750; letter-spacing: -.03em; line-height: 1; }
+  .kpi .l { color: var(--muted); font-size: 11px; margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+  .panel h2 { margin: 0 0 4px; font-size: 15px; letter-spacing: -.01em; }
+  .panel .sub { margin: 0 0 14px; color: var(--muted); font-size: 12px; }
+  .two { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; margin-bottom: 14px; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .lifecycle { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .stage { position: relative; border: 1px solid var(--line); border-radius: 12px; padding: 13px; background: #fbfdff; }
+  .stage .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .stage h3 { margin: 0 0 3px; font-size: 13px; display: flex; align-items: center; }
+  .stage p { margin: 0; color: var(--muted); font-size: 11.5px; }
+  .stage .count { margin-top: 9px; font-size: 22px; font-weight: 750; letter-spacing: -.03em; }
+  .stage .count small { font-size: 10px; color: var(--muted); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .crosscut { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--muted); font-size: 11.5px; }
+  .bar-row { display: grid; grid-template-columns: 92px 1fr 58px; align-items: center; gap: 10px; margin: 8px 0; font-size: 12px; }
+  .bar-row .name { font-weight: 650; }
+  .bar { height: 9px; background: #eef2f7; border-radius: 99px; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 99px; }
+  .bar-row .val { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .conclusions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .conclusion { border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; background: #fbfdff; }
+  .conclusion h3 { margin: 0 0 4px; font-size: 13px; }
+  .conclusion p { margin: 0; color: #334155; font-size: 12.5px; }
+  .note { border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; padding: 11px 13px; color: #1e3a8a; font-size: 12.5px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+  .toolbar input, .toolbar select {
+    border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink);
+    border-radius: 9px; padding: 8px 10px; font: inherit; font-size: 12.5px; outline: none;
+  }
+  .toolbar input { min-width: 220px; }
+  .toolbar input:focus, .toolbar select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .toolbar .result { color: var(--muted); font-size: 12px; margin-left: auto; }
+  .group { margin-bottom: 26px; }
+  .group-head { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; margin-bottom: 9px; }
+  .group-head .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .group-head h2 { margin: 0; font-size: 17px; letter-spacing: -.02em; }
+  .group-head .blurb { color: var(--muted); font-size: 12px; flex: 1 1 340px; }
+  .group-head .count { color: var(--muted); font-size: 11px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 10px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px; box-shadow: var(--shadow); cursor: pointer;
+    border-top: 3px solid var(--line-strong);
+    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(15,23,42,.06), 0 14px 28px rgba(15,23,42,.10); }
+  .card h3 { margin: 0; font-size: 13px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: -.02em; }
+  .card .job { margin: 7px 0 9px; font-size: 12.5px; color: #334155; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { display: inline-flex; align-items: center; border: 1px solid var(--line); background: #f8fafc; color: #475569; border-radius: 999px; padding: 2px 7px; font-size: 10px; font-weight: 650; letter-spacing: .01em; }
+  .chip.tone { background: #f1f5f9; }
+  .chip.use { background: #eff6ff; color: #1d4ed8; border-color: #dbeafe; }
+  .card dl { margin: 9px 0 0; display: grid; grid-template-columns: 62px 1fr; gap: 3px 8px; font-size: 11.5px; }
+  .card dt { color: var(--muted); font-weight: 650; }
+  .card dd { margin: 0; color: #334155; }
+  .nearest { margin-top: 9px; color: var(--muted); font-size: 11px; }
+  .nearest button { border: 0; background: transparent; color: var(--accent); font: inherit; padding: 0 2px; cursor: pointer; }
+  .nearest button:hover { text-decoration: underline; }
+  .graph-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; align-items: start; }
+  .graph-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  .graph-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 12px; color: #334155; }
+  .graph-controls label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .graph-controls input { accent-color: var(--accent); }
+  .graph-controls button { margin-left: auto; border: 1px solid var(--line-strong); background: #fff; border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+  .graph-controls button:hover { border-color: var(--accent); color: var(--accent); }
+  #graph { display: block; width: 100%; height: min(72vh, 760px); min-height: 520px; background: radial-gradient(circle at 50% 45%, #ffffff 0%, #fbfdff 55%, #f4f8fc 100%); touch-action: none; }
+  .link { fill: none; stroke-linecap: round; transition: opacity .15s ease; }
+  .link.explicit { stroke: #334155; opacity: .30; }
+  .link.handoff { stroke-dasharray: 6 4; }
+  .link.reference { stroke-dasharray: 2 4; opacity: .22; }
+  .link.similarity { stroke: #94a3b8; opacity: .20; stroke-dasharray: 3 4; }
+  .link.dim { opacity: .03; }
+  .link.hot { opacity: .85; stroke: var(--accent); }
+  .node circle { stroke: #fff; stroke-width: 2; cursor: grab; transition: opacity .15s ease, stroke .15s ease; }
+  .node text { font-size: 8.5px; font-weight: 650; fill: #0f172a; text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: #fff; stroke-width: 2.6px; stroke-linejoin: round; }
+  .node.dim { opacity: .14; }
+  .node.hot circle { stroke: #0f172a; stroke-width: 3; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 14px; padding: 11px 14px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .detail { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 15px; position: sticky; top: 84px; }
+  .detail h3 { margin: 0 0 7px; font-size: 14px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; word-break: break-word; }
+  .detail .job { margin: 9px 0; color: #334155; font-size: 12.5px; }
+  .detail dl { display: grid; grid-template-columns: 64px 1fr; gap: 4px 8px; font-size: 11.5px; margin: 10px 0; }
+  .detail dt { color: var(--muted); font-weight: 650; }
+  .detail dd { margin: 0; color: #334155; }
+  .detail .nearest { margin-top: 10px; }
+  .detail .nearest button { display: block; margin: 3px 0; }
+  .detail .empty { color: var(--muted); font-size: 12px; }
+  .matrix-wrap { overflow-x: auto; }
+  table.matrix { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 760px; font-size: 11px; }
+  table.matrix th { font-weight: 650; color: var(--muted); text-align: center; padding: 4px 3px; font-size: 10.5px; }
+  table.matrix th.row { text-align: right; padding-right: 7px; white-space: nowrap; }
+  table.matrix td { text-align: center; padding: 9px 4px; border-radius: 7px; color: #334155; font-variant-numeric: tabular-nums; }
+  table.matrix td.has { color: #fff; font-weight: 750; cursor: default; }
+  table.matrix td.zero { color: #cbd5e1; background: #f8fafc; }
+  .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .word-bar { display: grid; grid-template-columns: 100px 1fr 40px; gap: 8px; align-items: center; font-size: 11.5px; margin: 5px 0; }
+  .word-bar .term { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .word-bar .b { height: 7px; background: #eef2f7; border-radius: 99px; overflow: hidden; }
+  .word-bar .b i { display: block; height: 100%; background: #64748b; border-radius: 99px; }
+  .variant { border-top: 1px solid var(--line); padding: 10px 0; }
+  .variant:first-child { border-top: 0; padding-top: 0; }
+  .variant h3 { margin: 0 0 6px; font-size: 12px; }
+  .person-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  .person-table th, .person-table td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); }
+  .person-table th { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .05em; }
+  .person-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  footer { color: var(--muted); font-size: 11px; padding-top: 24px; border-top: 1px solid var(--line); margin-top: 30px; }
+  @media (max-width: 980px) {
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .two, .three, .graph-layout, .lang-grid { grid-template-columns: 1fr; }
+    .conclusions { grid-template-columns: 1fr; }
+    .detail { position: static; }
+    .hero { display: block; }
+    .hero .stamp { text-align: left; margin-top: 8px; }
+  }
+  @media (max-width: 620px) {
+    .wrap { width: min(100% - 24px, 1240px); }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .lifecycle { grid-template-columns: repeat(2, 1fr); }
+    .top-inner { display: block; padding: 10px 0; }
+    nav.tabs { margin-top: 4px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand"><strong>Skill atlas</strong><span>tone, use case, problem, and relations</span></div>
+    <nav class="tabs" aria-label="Views">
+      <button class="tab active" data-view="overview">Overview</button>
+      <button class="tab" data-view="clusters">Groups</button>
+      <button class="tab" data-view="relations">Relations</button>
+      <button class="tab" data-view="matrix">Matrix</button>
+      <button class="tab" data-view="language">Language</button>
+      <a class="tab" href="group-circles.html" style="text-decoration:none">Circles</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-overview" class="view active">
+    <div class="hero">
+      <div>
+        <h1>What the skills are for</h1>
+        <p>Every skill is labeled by layer, tone, use case, and the challenge it solves. The map below groups the 37 skills into six clusters and shows the explicit and lexical relations between them.</p>
+      </div>
+      <div class="stamp" id="stamp"></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="two">
+      <div class="panel">
+        <h2>The working loop</h2>
+        <p class="sub">Frame, build, prove, then keep the proof honest. Explain and write cut across the loop. Coordinate surrounds it.</p>
+        <div class="lifecycle" id="lifecycle"></div>
+        <div class="crosscut" id="crosscut"></div>
+      </div>
+      <div class="panel">
+        <h2>Where the words are</h2>
+        <p class="sub">Share of corpus words by cluster. Count alone hides how much text a cluster carries.</p>
+        <div id="clusterBars"></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-bottom:14px">
+      <h2>Conclusions the data supports</h2>
+      <p class="sub">These are statements about structure and language. They are not claims about which skills work.</p>
+      <div class="conclusions" id="conclusions"></div>
+    </div>
+    <div class="note">Read this as a design map, not a quality ranking. Tone and use case are labels from the skill text. Relations are explicit references plus lexical similarity. Effectiveness would need session outcomes, success rates, or review data.</div>
+  </section>
+
+  <section id="view-clusters" class="view">
+    <div class="hero">
+      <div>
+        <h1>Skill groups</h1>
+        <p>Grouped by the job the skill does. Each card names the failure it prevents, not just the activity it performs.</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search skill, problem, challenge..." aria-label="Search skills">
+      <select id="toneFilter" aria-label="Filter by tone"><option value="">All tones</option></select>
+      <select id="useFilter" aria-label="Filter by use case"><option value="">All use cases</option></select>
+      <button id="clearFilters" style="border:1px solid var(--line-strong);background:#fff;border-radius:9px;padding:8px 10px;font:inherit;font-size:12.5px;cursor:pointer">Clear</button>
+      <span class="result" id="resultCount"></span>
+    </div>
+    <div id="skillGroups"></div>
+  </section>
+
+  <section id="view-relations" class="view">
+    <div class="hero">
+      <div>
+        <h1>Relation map</h1>
+        <p>Solid lines are explicit references: a skill calls, governs, loads, or hands off to another. Dashed lines are lexical similarity from shared content words. Click a node to inspect it.</p>
+      </div>
+    </div>
+    <div class="graph-layout">
+      <div class="graph-card">
+        <div class="graph-controls">
+          <label><input id="showExplicit" type="checkbox" checked> Explicit relations</label>
+          <label><input id="showSimilarity" type="checkbox" checked> Similarity</label>
+          <button id="relayout">Re-layout</button>
+        </div>
+        <svg id="graph" viewBox="0 0 1200 800" role="img" aria-label="Skill relation graph"></svg>
+        <div class="legend" id="legend"></div>
+      </div>
+      <aside class="detail" id="detail"><div class="empty">Select a skill to see its job, challenge, problem, and nearest neighbors.</div></aside>
+    </div>
+  </section>
+
+  <section id="view-matrix" class="view">
+    <div class="hero">
+      <div>
+        <h1>Tone and use case</h1>
+        <p>A cell counts the skills that pair one tone with one use case. A concentrated row means a tone is doing one job. A spread row means it cuts across the lifecycle.</p>
+      </div>
+    </div>
+    <div class="panel" style="margin-bottom:14px">
+      <h2>Tone by use case</h2>
+      <p class="sub">Hover a filled cell to see the skills behind the count.</p>
+      <div class="matrix-wrap" id="matrixToneUse"></div>
+    </div>
+    <div class="panel">
+      <h2>Cluster by tone</h2>
+      <p class="sub">How each group delivers its rules.</p>
+      <div class="matrix-wrap" id="matrixClusterTone"></div>
+    </div>
+  </section>
+
+  <section id="view-language" class="view">
+    <div class="hero">
+      <div>
+        <h1>Language signals</h1>
+        <p>The words the corpus repeats, the term families that drift, and the current hard-rule count. The full audit is in <code>language/AUDIT.md</code>.</p>
+      </div>
+    </div>
+    <div class="kpis" id="langKpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+    <div class="lang-grid">
+      <div class="panel">
+        <h2>Most frequent content words</h2>
+        <p class="sub">Raw count across descriptions and prose.</p>
+        <div id="topWords"></div>
+      </div>
+      <div class="panel">
+        <h2>Term families</h2>
+        <p class="sub">The forms that compete inside one meaning. The full table is in the audit.</p>
+        <div id="variants"></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h2>Names for the human</h2>
+      <p class="sub">The clearest lexical drift. The statechart family keeps <code>operator</code> as a defined role; every other skill should use <code>user</code>.</p>
+      <div class="matrix-wrap"><table class="person-table" id="personTable"></table></div>
+    </div>
+  </section>
+
+  <footer>
+    Generated from <code>language/labels.json</code>, <code>language/enrichment.json</code>, <code>language/relations.json</code>, and <code>language/language-data.json</code>. Rebuild with <code>node language/build-map.mjs</code>.
+  </footer>
+</main>
+
+<script>
+const DATA = {"generatedAt":"2026-12-03T16:55:48.571Z","totals":{"skills":37,"words":15566,"relations":28,"similarityEdges":45,"check":14},"clusters":[{"id":"frame","name":"Frame","color":"#0ea5e9","blurb":"Decide what the problem is before building: deepen the task, name the terms, test the premise, choose the data shape.","count":7,"words":921,"avgWords":132,"skills":["principle-attack-the-premise","principle-exhaust-the-design-space","principle-foundational-thinking","principle-sequence-verifiable-units","principle-subtract-before-you-add","reframe","sharpen"]},{"id":"build","name":"Build","color":"#10b981","blurb":"Rules that fire while code is written: boundaries, domain shape, smallest diff, idempotency, root causes.","count":7,"words":905,"avgWords":129,"skills":["principle-boundary-discipline","principle-encode-lessons-in-structure","principle-encode-the-domain","principle-fix-root-causes","principle-laziness-protocol","principle-make-operations-idempotent","principle-separate-before-serializing-shared-state"]},{"id":"evidence","name":"Prove","color":"#f59e0b","blurb":"Establish that the work is correct: drive the app, model the design, measure the number, keep the check honest.","count":13,"words":8601,"avgWords":662,"skills":["benchmark-checklist","create-formal-verification-skill","create-verification-skill","maintain-formal-verification-skill","maintain-verification-skill","principle-explain-the-number","principle-test-behavior-not-implementation","principle-verify-it-works","statechart","statechart-coyote","statechart-lean","statechart-spin","statechart-tla"]},{"id":"explain","name":"Explain","color":"#ec4899","blurb":"Build understanding in a human: explain how, why, teach, tutor, and restate plainly.","count":5,"words":2004,"avgWords":401,"skills":["bro","how","socratic-tutor","teach","why"]},{"id":"write","name":"Write","color":"#64748b","blurb":"Keep prose and vocabulary consistent: cut AI tells, apply a writing standard, maintain the glossary.","count":3,"words":1474,"avgWords":491,"skills":["technical-writing","ubiquitous-language","unslop"]},{"id":"coordinate","name":"Coordinate","color":"#7c3aed","blurb":"Run the human-agent collaboration: checkpoints, working conventions, and generated mode skills.","count":2,"words":1661,"avgWords":831,"skills":["automate-me","hitl-mode"]}],"clusterOrder":["frame","build","evidence","explain","write","coordinate"],"tones":[{"id":"advisory","count":15,"words":1981,"skills":["principle-boundary-discipline","principle-encode-lessons-in-structure","principle-encode-the-domain","principle-fix-root-causes","principle-laziness-protocol","principle-make-operations-idempotent","principle-separate-before-serializing-shared-state","principle-explain-the-number","principle-test-behavior-not-implementation","principle-verify-it-works","principle-attack-the-premise","principle-exhaust-the-design-space","principle-foundational-thinking","principle-sequence-verifiable-units","principle-subtract-before-you-add"]},{"id":"procedural","count":8,"words":6791,"skills":["create-formal-verification-skill","create-verification-skill","maintain-formal-verification-skill","maintain-verification-skill","statechart-coyote","statechart-lean","statechart-spin","statechart-tla"]},{"id":"directive","count":3,"words":782,"skills":["reframe","sharpen","ubiquitous-language"]},{"id":"explanatory","count":3,"words":276,"skills":["bro","how","why"]},{"id":"editorial","count":2,"words":1052,"skills":["technical-writing","unslop"]},{"id":"orchestration","count":2,"words":1661,"skills":["automate-me","hitl-mode"]},{"id":"pedagogical","count":2,"words":1728,"skills":["socratic-tutor","teach"]},{"id":"diagnostic","count":1,"words":819,"skills":["benchmark-checklist"]},{"id":"reference","count":1,"words":476,"skills":["statechart"]}],"useCases":[{"id":"plan","count":7,"words":921,"skills":["principle-attack-the-premise","principle-exhaust-the-design-space","principle-foundational-thinking","principle-sequence-verifiable-units","principle-subtract-before-you-add","reframe","sharpen"]},{"id":"code","count":6,"words":729,"skills":["principle-boundary-discipline","principle-encode-lessons-in-structure","principle-encode-the-domain","principle-laziness-protocol","principle-make-operations-idempotent","principle-separate-before-serializing-shared-state"]},{"id":"model","count":6,"words":4330,"skills":["create-formal-verification-skill","statechart","statechart-coyote","statechart-lean","statechart-spin","statechart-tla"]},{"id":"explain","count":5,"words":2004,"skills":["bro","how","socratic-tutor","teach","why"]},{"id":"verify","count":3,"words":1342,"skills":["create-verification-skill","principle-test-behavior-not-implementation","principle-verify-it-works"]},{"id":"write","count":3,"words":1474,"skills":["technical-writing","ubiquitous-language","unslop"]},{"id":"coordinate","count":2,"words":1661,"skills":["automate-me","hitl-mode"]},{"id":"maintain","count":2,"words":1924,"skills":["maintain-formal-verification-skill","maintain-verification-skill"]},{"id":"measure","count":2,"words":1005,"skills":["benchmark-checklist","principle-explain-the-number"]},{"id":"debug","count":1,"words":176,"skills":["principle-fix-root-causes"]}],"skills":[{"skill":"principle-boundary-discipline","short":"boundary","layer":"thinking","job":"Guard data at system boundaries and trust internal types.","audience":"agent","voice":"advisory","tone":"advisory","useCase":"code","cluster":"build","challenge":"Validation and framework types spread through pure business logic.","problem":"Leaky boundaries","words":128,"distinctive":["types","boundary","framework","pure","apis","business","shell","validation","redundant","functions"],"nearest":[{"skill":"principle-foundational-thinking","score":0.241}]},{"skill":"principle-encode-lessons-in-structure","short":"encode-lessons","layer":"thinking","job":"Encode a recurring correction as a structural check.","audience":"agent","voice":"advisory","tone":"advisory","useCase":"code","cluster":"build","challenge":"The same correction is written as prose again and again.","problem":"Repeated instructions","words":75,"distinctive":["instruction","structural","encode","notice","metadata","lessons","lesson","judgment","encoded","prominent"],"nearest":[]},{"skill":"principle-encode-the-domain","short":"encode-domain","layer":"thinking","job":"Encode the domain in a structure that makes invalid states unrepresentable.","audience":"agent","voice":"advisory","tone":"advisory","useCase":"code","cluster":"build","challenge":"State is scattered across booleans and conditionals, so invalid states are reachable.","problem":"Scattered domain state","words":167,"distinctive":["branches","encode","domain","invalid","instead","unrepresentable","across","structure","states","makes"],"nearest":[{"skill":"principle-foundational-thinking","score":0.188}]},{"skill":"principle-fix-root-causes","short":"fix-root","layer":"thinking","job":"Fix the first place the system went wrong, not the symptom.","audience":"agent","voice":"advisory","tone":"advisory","useCase":"debug","cluster":"build","challenge":"The symptom is patched while the first wrong decision stays in place.","problem":"Symptom patches","words":176,"distinctive":["legitimate","fault","handle","place","fix","symptom","root","bug","surfaced","instrument"],"nearest":[{"skill":"statechart-tla","score":0.228},{"skill":"hitl-mode","score":0.224}]},{"skill":"principle-laziness-protocol","short":"laziness","layer":"thinking","job":"Make the smallest change and delete before adding.","audience":"agent","voice":"advisory","tone":"advisory","useCase":"code","cluster":"build","challenge":"The diff grows with layers and abstractions the problem does not need.","problem":"Unnecessary complexity","words":70,"distinctive":["solves","smallest","diff","problem","evaluating","abstractions","threading","bias","toward","deletion"],"nearest":[]},{"skill":"principle-make-operations-idempotent","short":"idempotent","layer":"thinking","job":"Make state-changing operations converge from any stopping point.","audience":"agent","voice":"advisory","tone":"advisory","useCase":"code","cluster":"build","challenge":"A retry or restart leaves duplicated work or a half-written state.","problem":"Non-idempotent operations","words":159,"distinctive":["previous","wherever","converge","temporary","run","stopped","behind","designing","lifecycle","processing"],"nearest":[{"skill":"benchmark-checklist","score":0.296},{"skill":"statechart-tla","score":0.264}]},{"skill":"principle-separate-before-serializing-shared-state","short":"separate-state","layer":"thinking","job":"Give each concurrent actor its own state before adding serialization.","audience":"agent","voice":"advisory","tone":"advisory","useCase":"code","cluster":"build","challenge":"Concurrent actors mutate one shared object and rely on instructions to stay safe.","problem":"Shared mutable state","words":130,"distinctive":["shared","object","key","might","structurally","writer","serialize","actors","need","branch"],"nearest":[{"skill":"hitl-mode","score":0.246},{"skill":"statechart-tla","score":0.234}]},{"skill":"automate-me","short":"automate-me","layer":"mode","job":"Draft a personal -mode skill from the user's working conventions.","audience":"agent","voice":"imperative","tone":"orchestration","useCase":"coordinate","cluster":"coordinate","challenge":"The user's working conventions stay tacit, so every agent reinvents them.","problem":"Tacit working conventions","words":978,"distinctive":["skill","prose","skills","user","conventions","mining","category","slices","signals","mode"],"nearest":[{"skill":"socratic-tutor","score":0.4},{"skill":"create-formal-verification-skill","score":0.395}]},{"skill":"hitl-mode","short":"hitl-mode","layer":"mode","job":"Pair one verifiable move at a time and stop at declared checkpoints.","audience":"agent","voice":"imperative","tone":"orchestration","useCase":"coordinate","cluster":"coordinate","challenge":"The agent takes irreversible actions or declares done without the user's decision.","problem":"Unsupervised irreversible work","words":683,"distinctive":["checkpoint","principles","checkpoints","irreversible","fork","artifact","unit","requirement","types","changing"],"nearest":[{"skill":"technical-writing","score":0.349},{"skill":"create-formal-verification-skill","score":0.327}]},{"skill":"benchmark-checklist","short":"benchmark","layer":"measurement","job":"Vet a performance number before reporting or acting on it.","audience":"agent","voice":"checklist","tone":"diagnostic","useCase":"measure","cluster":"evidence","challenge":"A speedup is reported from an untuned, noisy, or irrelevant run.","problem":"Unverified performance claims","words":819,"distinctive":["limiter","faster","range","number","side","vet","perf","counts","request","questions"],"nearest":[{"skill":"principle-explain-the-number","score":0.493},{"skill":"hitl-mode","score":0.298}]},{"skill":"create-formal-verification-skill","short":"create-formal","layer":"verification","job":"Generate a project-local skill that formally verifies a property.","audience":"agent","voice":"imperative","tone":"procedural","useCase":"model","cluster":"evidence","challenge":"A concurrency or state bug sits beyond the reach of tests.","problem":"Untested edge-case behavior","words":961,"distinctive":["property","verification","tool","skill","agent","tell","model","able","checker","next"],"nearest":[{"skill":"maintain-formal-verification-skill","score":0.72},{"skill":"create-verification-skill","score":0.426}]},{"skill":"create-verification-skill","short":"create-verification","layer":"verification","job":"Generate a project-local skill that drives the app like a user.","audience":"agent","voice":"imperative","tone":"procedural","useCase":"verify","cluster":"evidence","challenge":"The project has no scripted way to drive the real app and prove behavior.","problem":"Unscripted app verification","words":1013,"distinctive":["app","cleanup","drive","launch","seed","skill","feature","tui","ports","pty"],"nearest":[{"skill":"maintain-verification-skill","score":0.523},{"skill":"create-formal-verification-skill","score":0.426}]},{"skill":"maintain-formal-verification-skill","short":"maintain-formal","layer":"verification","job":"Bring a formal verification back in line with changed code.","audience":"agent","voice":"imperative","tone":"procedural","useCase":"maintain","cluster":"evidence","challenge":"The model keeps passing while it describes code that no longer exists.","problem":"Stale formal verification","words":1204,"distinctive":["verification","property","commit","changed","code","check","sync","describes","now","promise"],"nearest":[{"skill":"create-formal-verification-skill","score":0.72},{"skill":"automate-me","score":0.283}]},{"skill":"maintain-verification-skill","short":"maintain-verification","layer":"verification","job":"Keep a verification skill and its feature map honest.","audience":"agent","voice":"imperative","tone":"procedural","useCase":"maintain","cluster":"evidence","challenge":"The feature map rots and the verification skill stops matching the app.","problem":"Stale feature map","words":720,"distinctive":["feature","drift","drive","map","app","source","proven","doctor","harness","clean"],"nearest":[{"skill":"create-verification-skill","score":0.523},{"skill":"create-formal-verification-skill","score":0.308}]},{"skill":"principle-explain-the-number","short":"explain-number","layer":"measurement","job":"Name the limiter before trusting or reporting a measured number.","audience":"agent","voice":"advisory","tone":"advisory","useCase":"measure","cluster":"evidence","challenge":"A measured number is trusted without naming what limits it.","problem":"Unexplained measurements","words":186,"distinctive":["number","eval","spread","noise","limiter","result","measured","whether","throughput","latency"],"nearest":[{"skill":"benchmark-checklist","score":0.493},{"skill":"hitl-mode","score":0.263}]},{"skill":"principle-test-behavior-not-implementation","short":"test-behavior","layer":"verification","job":"Assert what callers can observe, not how the code is built.","audience":"agent","voice":"advisory","tone":"advisory","useCase":"verify","cluster":"evidence","challenge":"Tests pin internals and still pass when the behavior breaks.","problem":"Implementation-coupled tests","words":218,"distinctive":["test","implementation","behavior","internals","interface","assertion","expected","assert","value","observe"],"nearest":[{"skill":"hitl-mode","score":0.241},{"skill":"maintain-formal-verification-skill","score":0.214}]},{"skill":"principle-verify-it-works","short":"verify-it-works","layer":"verification","job":"Check the real artifact before declaring the work done.","audience":"agent","voice":"advisory","tone":"advisory","useCase":"verify","cluster":"evidence","challenge":"Done is declared from a proxy, a self-report, or a compile.","problem":"Unproven completion","words":111,"distinctive":["inspect","compiles","actual","verify","script","output","feature","diff","value","completing"],"nearest":[]},{"skill":"statechart","short":"statechart","layer":"model-checking","job":"Provide the shared CLI, evidence contract, and engine routing.","audience":"agent","voice":"reference","tone":"reference","useCase":"model","cluster":"evidence","challenge":"Verification output is scattered across engines and hard to read.","problem":"Fragmented verification evidence","words":476,"distinctive":["engines","engine","lean","contract","node","concurrency","chart","coyote","spin","tree"],"nearest":[{"skill":"statechart-coyote","score":0.392},{"skill":"statechart-lean","score":0.377}]},{"skill":"statechart-coyote","short":"sc-coyote","layer":"model-checking","job":"Test .NET concurrency under Coyote's scheduler and replay failures.","audience":"agent","voice":"imperative","tone":"procedural","useCase":"model","cluster":"evidence","challenge":".NET concurrency is tested by luck rather than controlled scheduling.","problem":"Uncontrolled .NET concurrency","words":475,"distinctive":["coyote","schedule","replay","coyotes","scheduling","budget","net","database","within","cache"],"nearest":[{"skill":"statechart","score":0.392},{"skill":"create-formal-verification-skill","score":0.289}]},{"skill":"statechart-lean","short":"sc-lean","layer":"model-checking","job":"Audit a Lean 4 proof and chart its dependencies.","audience":"agent","voice":"imperative","tone":"procedural","useCase":"model","cluster":"evidence","challenge":"A Lean proof hides gaps, axioms, or unproven branches.","problem":"Opaque proof trust","words":731,"distinctive":["lean","lemma","plain-english","unproven","tactic","edges","axiom","theorem","exit","view"],"nearest":[{"skill":"statechart","score":0.377},{"skill":"statechart-tla","score":0.262}]},{"skill":"statechart-spin","short":"sc-spin","layer":"model-checking","job":"Check a Promela model with Spin and name counterexample steps.","audience":"agent","voice":"imperative","tone":"procedural","useCase":"model","cluster":"evidence","challenge":"A protocol model is checked without naming the failing steps.","problem":"Unreadable protocol counterexamples","words":555,"distinctive":["ltl","spin","trail","event","model","replay","end","search","counterexample","promela"],"nearest":[{"skill":"statechart","score":0.346},{"skill":"statechart-tla","score":0.327}]},{"skill":"statechart-tla","short":"sc-tla","layer":"model-checking","job":"Model a system in TLA+ and chart TLC's state graph.","audience":"agent","voice":"imperative","tone":"procedural","useCase":"model","cluster":"evidence","challenge":"A system's state space is explored without a readable state graph.","problem":"Unreadable state-space results","words":1132,"distinctive":["chart","tlc","rule","arrow","states","tla","rules","mark","bug","label"],"nearest":[{"skill":"statechart-spin","score":0.327},{"skill":"create-formal-verification-skill","score":0.29}]},{"skill":"bro","short":"bro","layer":"explanation","job":"Restate the last reply in plain language.","audience":"human","voice":"imperative","tone":"explanatory","useCase":"explain","cluster":"explain","challenge":"The last answer was accurate but too full of jargon to act on.","problem":"Jargon-heavy replies","words":33,"distinctive":["restate","jargon","message","human","speak","coherently","concisely","talking","last","using"],"nearest":[]},{"skill":"how","short":"how","layer":"explanation","job":"Explain how a subsystem works and where code belongs.","audience":"human","voice":"imperative","tone":"explanatory","useCase":"explain","cluster":"explain","challenge":"The codebase is opaque, so changes are made without a mental model.","problem":"Opaque architecture","words":162,"distinctive":["explore","mental","codebase","architecture","senior","explains","read-only","explanation","engineer","present"],"nearest":[{"skill":"socratic-tutor","score":0.216},{"skill":"teach","score":0.216}]},{"skill":"socratic-tutor","short":"socratic-tutor","layer":"explanation","job":"Tutor a topic to mastery by questioning.","audience":"human","voice":"imperative","tone":"pedagogical","useCase":"explain","cluster":"explain","challenge":"An explanation creates familiarity but not mastery.","problem":"False mastery","words":780,"distinctive":["subskill","user","level","topic","teach","socratic","mastery","diagnostic","question","map"],"nearest":[{"skill":"automate-me","score":0.4},{"skill":"create-verification-skill","score":0.296}]},{"skill":"teach","short":"teach","layer":"explanation","job":"Teach a body of work through the how and why skills.","audience":"human","voice":"imperative","tone":"pedagogical","useCase":"explain","cluster":"explain","challenge":"An explanation lists facts without building understanding.","problem":"Fact dumps","words":948,"distinctive":["diagram","draw","part","deeper","works","person","picture","teach","idea","labels"],"nearest":[{"skill":"technical-writing","score":0.444},{"skill":"reframe","score":0.351}]},{"skill":"why","short":"why","layer":"explanation","job":"Explain why the code is shaped this way, from the record.","audience":"human","voice":"imperative","tone":"explanatory","useCase":"explain","cluster":"explain","challenge":"The rationale is lost, so people guess why the code is shaped this way.","problem":"Lost design rationale","words":81,"distinctive":["inferences","record","regressions","postmortems","data-backed","thresholds","discussions","sources","rationale","tradeoffs"],"nearest":[]},{"skill":"principle-attack-the-premise","short":"attack-premise","layer":"thinking","job":"Test the premise shared by failed fixes before writing another fix.","audience":"agent","voice":"advisory","tone":"advisory","useCase":"plan","cluster":"frame","challenge":"Several fixes fail the same gate because they share a false premise.","problem":"Repeated fixes on a false premise","words":156,"distinctive":["premise","fixes","share","gate","failures","failed","fix","assumes","attack","differently"],"nearest":[{"skill":"hitl-mode","score":0.273},{"skill":"technical-writing","score":0.216}]},{"skill":"principle-exhaust-the-design-space","short":"exhaust-design","layer":"thinking","job":"Prototype competing designs before committing to a novel one.","audience":"agent","voice":"advisory","tone":"advisory","useCase":"plan","cluster":"frame","challenge":"A novel design is chosen from the first plausible option.","problem":"Uncompared design choices","words":45,"distinctive":["side","facing","competing","exhaust","space","experience","feel","design","interaction","architectural"],"nearest":[]},{"skill":"principle-foundational-thinking","short":"foundational","layer":"thinking","job":"Choose core types and data structures before writing logic.","audience":"agent","voice":"advisory","tone":"advisory","useCase":"plan","cluster":"frame","challenge":"Logic is written before the core data shape is settled.","problem":"Wrong data structures","words":103,"distinctive":["structures","types","actors","data","core","logic","get","scaffold-vs-feature","downstream","thinking"],"nearest":[{"skill":"hitl-mode","score":0.28},{"skill":"principle-boundary-discipline","score":0.241}]},{"skill":"principle-sequence-verifiable-units","short":"sequence-units","layer":"thinking","job":"Break work into small units that each end in a checkable state.","audience":"agent","voice":"advisory","tone":"advisory","useCase":"plan","cluster":"frame","challenge":"A large change lands without a check between its parts.","problem":"Unverifiable big changes","words":139,"distinctive":["units","similar","verifiable","edits","order","work","sequence","proves","sweeps","delivery"],"nearest":[{"skill":"benchmark-checklist","score":0.271},{"skill":"principle-make-operations-idempotent","score":0.26}]},{"skill":"principle-subtract-before-you-add","short":"subtract","layer":"thinking","job":"Remove dead code and speculative machinery before building.","audience":"agent","voice":"advisory","tone":"advisory","useCase":"plan","cluster":"frame","challenge":"New code is built on dead code, stubs, and speculative machinery.","problem":"Additive complexity","words":118,"distinctive":["validators","stub","simpler","speculative","remove","redundant","subtract","evolving","complexity","simplification"],"nearest":[]},{"skill":"reframe","short":"reframe","layer":"thinking","job":"Name the expert terms for what the user is building and rewrite the description.","audience":"human","voice":"imperative","tone":"directive","useCase":"plan","cluster":"frame","challenge":"The user describes the problem in vague or borrowed words.","problem":"Missing expert vocabulary","words":223,"distinctive":["description","words","teach","expert","neighboring","solved","names","building","term","link"],"nearest":[{"skill":"technical-writing","score":0.38},{"skill":"teach","score":0.351}]},{"skill":"sharpen","short":"sharpen","layer":"thinking","job":"Deepen a task and rewrite the prompt to ask for the deeper version.","audience":"agent","voice":"imperative","tone":"directive","useCase":"plan","cluster":"frame","challenge":"The task grows in scope instead of gaining depth.","problem":"Shallow task framing","words":137,"distinctive":["prompt","bigger","experiment","task","deeper","sharpen","settle","rewriting","professional","rawest"],"nearest":[{"skill":"technical-writing","score":0.203}]},{"skill":"technical-writing","short":"technical-writing","layer":"writing","job":"Apply a layered technical-writing standard to docs and PR prose.","audience":"agent","voice":"reference","tone":"editorial","useCase":"write","cluster":"write","challenge":"Docs are dense, ambiguous, or mix tutorial and reference.","problem":"Unclear docs","words":694,"distinctive":["link","sentence","taxis","developer","word","words","sentences","say","instruction","explanation"],"nearest":[{"skill":"teach","score":0.444},{"skill":"unslop","score":0.403}]},{"skill":"ubiquitous-language","short":"ubiquitous-language","layer":"writing","job":"Build and sharpen the project's glossary and ADRs.","audience":"agent","voice":"imperative","tone":"directive","useCase":"write","cluster":"write","challenge":"The same concept has several names and the glossary rots.","problem":"Inconsistent domain language","words":422,"distinctive":["glossary","adr","scenarios","term","ubiquitous","language","sharpen","create","editing","cancellation"],"nearest":[{"skill":"create-formal-verification-skill","score":0.274},{"skill":"automate-me","score":0.27}]},{"skill":"unslop","short":"unslop","layer":"writing","job":"Cut AI tells from prose.","audience":"agent","voice":"imperative","tone":"editorial","useCase":"write","cluster":"write","challenge":"AI tells make prose generic, padded, and untrustworthy.","problem":"AI-sounding prose","words":358,"distinctive":["bold","cut","period","colon","verb","dashes","patterns","metaphor","sentence","phrases"],"nearest":[{"skill":"technical-writing","score":0.403},{"skill":"teach","score":0.266}]}],"relations":[{"source":"teach","target":"how","type":"calls","label":"runs"},{"source":"teach","target":"why","type":"calls","label":"runs"},{"source":"automate-me","target":"unslop","type":"calls","label":"applies"},{"source":"automate-me","target":"hitl-mode","type":"reference","label":"shows the shape"},{"source":"technical-writing","target":"unslop","type":"calls","label":"applies"},{"source":"principle-explain-the-number","target":"benchmark-checklist","type":"calls","label":"runs"},{"source":"create-formal-verification-skill","target":"statechart","type":"calls","label":"reads results with"},{"source":"create-verification-skill","target":"maintain-verification-skill","type":"handoff","label":"hands off"},{"source":"create-formal-verification-skill","target":"maintain-formal-verification-skill","type":"handoff","label":"hands off"},{"source":"hitl-mode","target":"principle-laziness-protocol","type":"governs","label":"loads"},{"source":"hitl-mode","target":"principle-foundational-thinking","type":"governs","label":"loads"},{"source":"hitl-mode","target":"principle-fix-root-causes","type":"governs","label":"loads"},{"source":"hitl-mode","target":"principle-verify-it-works","type":"governs","label":"loads"},{"source":"hitl-mode","target":"principle-sequence-verifiable-units","type":"governs","label":"loads"},{"source":"hitl-mode","target":"principle-encode-the-domain","type":"governs","label":"loads"},{"source":"hitl-mode","target":"principle-subtract-before-you-add","type":"governs","label":"loads"},{"source":"hitl-mode","target":"principle-boundary-discipline","type":"governs","label":"loads"},{"source":"hitl-mode","target":"principle-test-behavior-not-implementation","type":"governs","label":"loads"},{"source":"hitl-mode","target":"principle-attack-the-premise","type":"governs","label":"loads"},{"source":"hitl-mode","target":"principle-explain-the-number","type":"governs","label":"loads"},{"source":"hitl-mode","target":"principle-make-operations-idempotent","type":"governs","label":"loads"},{"source":"hitl-mode","target":"principle-separate-before-serializing-shared-state","type":"governs","label":"loads"},{"source":"hitl-mode","target":"principle-encode-lessons-in-structure","type":"governs","label":"loads"},{"source":"hitl-mode","target":"principle-exhaust-the-design-space","type":"governs","label":"loads"},{"source":"statechart-tla","target":"statechart","type":"loads","label":"loads base"},{"source":"statechart-lean","target":"statechart","type":"loads","label":"loads base"},{"source":"statechart-coyote","target":"statechart","type":"loads","label":"loads base"},{"source":"statechart-spin","target":"statechart","type":"loads","label":"loads base"}],"similarity":[{"source":"create-formal-verification-skill","target":"maintain-formal-verification-skill","score":0.72},{"source":"create-verification-skill","target":"maintain-verification-skill","score":0.523},{"source":"benchmark-checklist","target":"principle-explain-the-number","score":0.493},{"source":"teach","target":"technical-writing","score":0.444},{"source":"create-formal-verification-skill","target":"create-verification-skill","score":0.426},{"source":"technical-writing","target":"unslop","score":0.403},{"source":"automate-me","target":"socratic-tutor","score":0.4},{"source":"automate-me","target":"create-formal-verification-skill","score":0.395},{"source":"statechart","target":"statechart-coyote","score":0.392},{"source":"reframe","target":"technical-writing","score":0.38},{"source":"statechart","target":"statechart-lean","score":0.377},{"source":"teach","target":"reframe","score":0.351},{"source":"hitl-mode","target":"technical-writing","score":0.349},{"source":"statechart","target":"statechart-spin","score":0.346},{"source":"hitl-mode","target":"create-formal-verification-skill","score":0.327},{"source":"statechart-spin","target":"statechart-tla","score":0.327},{"source":"create-formal-verification-skill","target":"maintain-verification-skill","score":0.308},{"source":"hitl-mode","target":"benchmark-checklist","score":0.298},{"source":"principle-make-operations-idempotent","target":"benchmark-checklist","score":0.296},{"source":"create-verification-skill","target":"socratic-tutor","score":0.296},{"source":"create-formal-verification-skill","target":"statechart-tla","score":0.29},{"source":"create-formal-verification-skill","target":"statechart-coyote","score":0.289},{"source":"automate-me","target":"maintain-formal-verification-skill","score":0.283},{"source":"hitl-mode","target":"principle-foundational-thinking","score":0.28},{"source":"create-formal-verification-skill","target":"ubiquitous-language","score":0.274},{"source":"hitl-mode","target":"principle-attack-the-premise","score":0.273},{"source":"benchmark-checklist","target":"principle-sequence-verifiable-units","score":0.271},{"source":"automate-me","target":"ubiquitous-language","score":0.27},{"source":"teach","target":"unslop","score":0.266},{"source":"principle-make-operations-idempotent","target":"statechart-tla","score":0.264},{"source":"hitl-mode","target":"principle-explain-the-number","score":0.263},{"source":"statechart-lean","target":"statechart-tla","score":0.262},{"source":"principle-make-operations-idempotent","target":"principle-sequence-verifiable-units","score":0.26},{"source":"principle-separate-before-serializing-shared-state","target":"hitl-mode","score":0.246},{"source":"principle-boundary-discipline","target":"principle-foundational-thinking","score":0.241},{"source":"hitl-mode","target":"principle-test-behavior-not-implementation","score":0.241},{"source":"principle-separate-before-serializing-shared-state","target":"statechart-tla","score":0.234},{"source":"principle-fix-root-causes","target":"statechart-tla","score":0.228},{"source":"principle-fix-root-causes","target":"hitl-mode","score":0.224},{"source":"how","target":"socratic-tutor","score":0.216},{"source":"how","target":"teach","score":0.216},{"source":"principle-attack-the-premise","target":"technical-writing","score":0.216},{"source":"maintain-formal-verification-skill","target":"principle-test-behavior-not-implementation","score":0.214},{"source":"sharpen","target":"technical-writing","score":0.203},{"source":"principle-encode-the-domain","target":"principle-foundational-thinking","score":0.188}],"matrix":{"advisory|code":["principle-boundary-discipline","principle-encode-lessons-in-structure","principle-encode-the-domain","principle-laziness-protocol","principle-make-operations-idempotent","principle-separate-before-serializing-shared-state"],"advisory|debug":["principle-fix-root-causes"],"orchestration|coordinate":["automate-me","hitl-mode"],"diagnostic|measure":["benchmark-checklist"],"procedural|model":["create-formal-verification-skill","statechart-coyote","statechart-lean","statechart-spin","statechart-tla"],"procedural|verify":["create-verification-skill"],"procedural|maintain":["maintain-formal-verification-skill","maintain-verification-skill"],"advisory|measure":["principle-explain-the-number"],"advisory|verify":["principle-test-behavior-not-implementation","principle-verify-it-works"],"reference|model":["statechart"],"explanatory|explain":["bro","how","why"],"pedagogical|explain":["socratic-tutor","teach"],"advisory|plan":["principle-attack-the-premise","principle-exhaust-the-design-space","principle-foundational-thinking","principle-sequence-verifiable-units","principle-subtract-before-you-add"],"directive|plan":["reframe","sharpen"],"editorial|write":["technical-writing","unslop"],"directive|write":["ubiquitous-language"]},"conclusions":[{"title":"Prove is the center of gravity","body":"13 of 37 skills and 55% of all words sit in the Prove cluster. The repo is built more around establishing correctness than around writing, explaining, or coordinating."},{"title":"Two speeds, not one style","body":"Frame and Build average 131 words per skill. Prove averages 662. The rules are short and judgmental; the evidence workflows are long and procedural."},{"title":"Tone follows the job","body":"All 15 principles are advisory. All 8 create, maintain, and engine workflows are procedural. The 5 explanation skills are explanatory or pedagogical. Tone leakage is low."},{"title":"The graph has two hubs","body":"hitl-mode loads 15 principles. statechart is the base for 4 engines. The only lifecycle handoffs are create-verification to maintain-verification and create-formal to maintain-formal."},{"title":"Write is small but load-bearing","body":"3 skills carry the vocabulary. unslop is called by automate-me and technical-writing. ubiquitous-language supplies the shared terms that the rest of the corpus uses."},{"title":"Drift is lexical, not tonal","body":"The hard-rule check reports 14 violations. They cluster in person nouns, taxonomy terms, and evidence nouns, while the tone and use-case labels are internally consistent. The alignment problem is naming, not voice."},{"title":"What this map cannot conclude","body":"This is design intent plus lexical similarity. It cannot say which skills work. Effectiveness needs session outcomes, success rates, review time, or failure data. Use the map to find structural gaps, not to rank quality."}],"hubs":[{"skill":"hitl-mode","degree":16},{"skill":"statechart","degree":5},{"skill":"automate-me","degree":2},{"skill":"create-formal-verification-skill","degree":2},{"skill":"principle-explain-the-number","degree":2},{"skill":"teach","degree":2}],"drift":{"topWords":[{"term":"one","count":140,"docFreq":27},{"term":"code","count":111,"docFreq":24},{"term":"skill","count":108,"docFreq":16},{"term":"run","count":84,"docFreq":18},{"term":"every","count":71,"docFreq":24},{"term":"state","count":71,"docFreq":20},{"term":"user","count":70,"docFreq":13},{"term":"check","count":60,"docFreq":16},{"term":"use","count":59,"docFreq":21},{"term":"change","count":48,"docFreq":16},{"term":"model","count":47,"docFreq":10},{"term":"verification","count":46,"docFreq":8},{"term":"first","count":41,"docFreq":20},{"term":"name","count":41,"docFreq":16},{"term":"never","count":41,"docFreq":17},{"term":"write","count":39,"docFreq":20},{"term":"step","count":38,"docFreq":10},{"term":"keep","count":36,"docFreq":15}],"variants":{"person noun":[["user",74],["operator",18],["reader",8],["human",7],["person",3],["users",2],["learner",1]],"verify family":[["check",56],["verification",40],["test",25],["verify",17],["proof",15],["checks",14],["confirm",8],["tests",7]],"finding noun":[["bug",22],["drift",14],["fails",12],["failure",11],["failed",8],["gap",7],["findings",5],["fail",5]],"evidence noun":[["evidence",32],["result",22],["output",16],["proof",15],["artifact",4],["results",2],["artifacts",2],["outputs",1]],"work item":[["question",18],["questions",15],["description",10],["instructions",6],["goal",6],["instruction",5],["prompt",4],["task",4]],"code container":[["code",101],["repo",18],["project",11],["codebase",5],["checkout",3],["workspace",2],["repository",2],["workspaces",1]],"skill kind":[["skill",108],["agent",21],["mode",17],["engine",14],["skills",13],["base",13],["leaves",6],["subagent",5]],"run noun":[["run",81],["pass",25],["runs",23],["session",10],["passes",6],["ran",5],["running",5],["sessions",4]],"report verb":[["state",65],["say",34],["report",24],["states",23],["tell",15],["hand off",7],["says",6],["reports",5]],"change noun":[["change",44],["fix",27],["changed",16],["changes",11],["update",11],["edit",10],["edits",7],["diff",6]],"measure noun":[["number",12],["performance",6],["measured",5],["numbers",3],["benchmark",2],["measure",2],["measurement",1],["metric",1]],"formal noun":[["model",42],["property",21],["verifier",8],["theorem",7],["invariant",5],["checker",5],["properties",5],["models",4]]},"personNouns":[{"skill":"automate-me","user":17,"operator":0,"human":1,"person":0},{"skill":"benchmark-checklist","user":3,"operator":0,"human":0,"person":0},{"skill":"bro","user":0,"operator":0,"human":1,"person":0},{"skill":"create-formal-verification-skill","user":8,"operator":0,"human":0,"person":0},{"skill":"create-verification-skill","user":8,"operator":0,"human":1,"person":0},{"skill":"hitl-mode","user":4,"operator":0,"human":2,"person":0},{"skill":"how","user":2,"operator":0,"human":0,"person":0},{"skill":"maintain-formal-verification-skill","user":3,"operator":0,"human":0,"person":0},{"skill":"maintain-verification-skill","user":1,"operator":0,"human":0,"person":0},{"skill":"principle-exhaust-the-design-space","user":1,"operator":0,"human":0,"person":0},{"skill":"principle-test-behavior-not-implementation","user":1,"operator":0,"human":0,"person":0},{"skill":"principle-verify-it-works","user":0,"operator":0,"human":1,"person":0},{"skill":"reframe","user":1,"operator":0,"human":0,"person":0},{"skill":"socratic-tutor","user":21,"operator":0,"human":0,"person":0},{"skill":"statechart","user":0,"operator":3,"human":0,"person":0},{"skill":"statechart-coyote","user":0,"operator":1,"human":0,"person":0},{"skill":"statechart-lean","user":1,"operator":2,"human":0,"person":0},{"skill":"statechart-spin","user":0,"operator":2,"human":0,"person":0},{"skill":"statechart-tla","user":0,"operator":10,"human":0,"person":0},{"skill":"teach","user":0,"operator":0,"human":1,"person":3},{"skill":"technical-writing","user":0,"operator":0,"human":0,"person":0},{"skill":"ubiquitous-language","user":5,"operator":0,"human":0,"person":0},{"skill":"unslop","user":0,"operator":0,"human":0,"person":0}]}};
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (n) => Number(n).toLocaleString("en-US");
+const skillById = new Map(DATA.skills.map((s) => [s.skill, s]));
+const clusterById = new Map(DATA.clusters.map((c) => [c.id, c]));
+const colorOf = (s) => clusterById.get(s.cluster)?.color || "#64748b";
+const shortOf = (id) => skillById.get(id)?.short || id;
+
+function chip(text, cls = "") {
+  return `<span class="chip ${cls}">${esc(text)}</span>`;
+}
+
+/* Tabs */
+function showView(name) {
+  $$(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${name}`));
+  $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === name));
+  if (name === "relations" && !graphBuilt) buildGraph();
+  try { history.replaceState(null, "", `#${name}`); } catch {}
+}
+$$(".tab").forEach((tab) => tab.addEventListener("click", () => showView(tab.dataset.view)));
+
+/* Overview */
+$("#stamp").textContent = `Generated ${new Date(DATA.generatedAt).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}`;
+const evidence = DATA.clusters.find((c) => c.id === "evidence");
+const kpis = [
+  [DATA.totals.skills, "skills"],
+  [fmt(DATA.totals.words), "words"],
+  [DATA.clusters.length, "clusters"],
+  [DATA.totals.relations, "explicit links"],
+  [DATA.totals.similarityEdges, "similarity links"],
+  [`${Math.round((evidence.words / DATA.totals.words) * 100)}%`, "words in Prove"]
+];
+$("#kpis").innerHTML = kpis.map(([n, l]) => `<div class="kpi"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+
+const stages = [
+  { id: "frame", label: "Frame", copy: "Decide what the problem is.", count: clusterById.get("frame").count },
+  { id: "build", label: "Build", copy: "Keep the change small and shaped.", count: clusterById.get("build").count },
+  { id: "evidence", label: "Prove", copy: "Check the real thing.", count: clusterById.get("evidence").count - DATA.skills.filter((s) => s.useCase === "maintain").length },
+  { id: "evidence", label: "Maintain", copy: "Keep the check honest.", count: DATA.skills.filter((s) => s.useCase === "maintain").length }
+];
+$("#lifecycle").innerHTML = stages.map((stage) => {
+  const c = clusterById.get(stage.id);
+  return `<div class="stage"><h3><span class="dot" style="background:${c.color}"></span>${stage.label}</h3><p>${stage.copy}</p><div class="count">${stage.count} <small>skills</small></div></div>`;
+}).join("");
+$("#crosscut").innerHTML = `<span>Cross-cutting:</span>` + ["explain", "write", "coordinate"].map((id) => {
+  const c = clusterById.get(id);
+  return `<span class="chip" style="border-color:${c.color}33;color:${c.color};background:${c.color}0f">${c.name} ${c.count}</span>`;
+}).join("");
+
+const maxClusterWords = Math.max(...DATA.clusters.map((c) => c.words));
+$("#clusterBars").innerHTML = DATA.clusters.map((c) => `
+  <div class="bar-row">
+    <span class="name">${esc(c.name)}</span>
+    <span class="bar"><i style="width:${(c.words / maxClusterWords) * 100}%;background:${c.color}"></i></span>
+    <span class="val">${fmt(c.words)}</span>
+  </div>`).join("") + `<p class="sub" style="margin:10px 0 0">${DATA.clusters.map((c) => `${c.count} ${c.name}`).join(" · ")}</p>`;
+
+$("#conclusions").innerHTML = DATA.conclusions.map((c) => `<div class="conclusion"><h3>${esc(c.title)}</h3><p>${esc(c.body)}</p></div>`).join("");
+
+/* Groups */
+function fillSelect(id, rows, label) {
+  const select = $(id);
+  select.innerHTML += rows.map((r) => `<option value="${esc(r.id)}">${esc(label(r.id))} (${r.count})</option>`).join("");
+}
+fillSelect("#toneFilter", DATA.tones, (id) => id);
+fillSelect("#useFilter", DATA.useCases, (id) => id);
+
+const state = { q: "", tone: "", use: "" };
+
+function matches(s) {
+  if (state.tone && s.tone !== state.tone) return false;
+  if (state.use && s.useCase !== state.use) return false;
+  if (!state.q) return true;
+  const hay = `${s.skill} ${s.job} ${s.problem} ${s.challenge} ${s.tone} ${s.useCase} ${s.cluster}`.toLowerCase();
+  return state.q.toLowerCase().split(/\s+/).filter(Boolean).every((word) => hay.includes(word));
+}
+
+function renderGroups() {
+  const visible = DATA.skills.filter(matches);
+  $("#resultCount").textContent = `${visible.length} of ${DATA.skills.length} skills`;
+  const groups = DATA.clusterOrder.map((id) => {
+    const cluster = clusterById.get(id);
+    const rows = visible.filter((s) => s.cluster === id);
+    if (!rows.length) return "";
+    return `<section class="group">
+      <div class="group-head">
+        <span class="dot" style="background:${cluster.color}"></span>
+        <h2>${esc(cluster.name)}</h2>
+        <span class="blurb">${esc(cluster.blurb)}</span>
+        <span class="count">${rows.length} of ${cluster.count}</span>
+      </div>
+      <div class="grid">${rows.map(cardHTML).join("")}</div>
+    </section>`;
+  }).join("");
+  $("#skillGroups").innerHTML = groups || `<div class="panel"><p class="sub" style="margin:0">No skill matches those filters.</p></div>`;
+  $$("#skillGroups .card").forEach((card) => {
+    card.addEventListener("click", (event) => {
+      if (event.target.closest("button")) return;
+      selectSkill(card.dataset.skill, true);
+      showView("relations");
+    });
+  });
+  $$("#skillGroups .nearest button").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      selectSkill(button.dataset.goto, true);
+      showView("relations");
+    });
+  });
+}
+
+function cardHTML(s) {
+  const c = clusterById.get(s.cluster);
+  return `<article class="card" data-skill="${esc(s.skill)}" style="border-top-color:${c.color}">
+    <h3>${esc(s.skill)}</h3>
+    <p class="job">${esc(s.job)}</p>
+    <div class="chips">${chip(s.tone, "tone")}${chip(s.useCase, "use")}${chip(s.layer)}${chip(`${fmt(s.words)} words`)}</div>
+    <dl>
+      <dt>Challenge</dt><dd>${esc(s.challenge)}</dd>
+      <dt>Problem</dt><dd>${esc(s.problem)}</dd>
+    </dl>
+    <div class="nearest">Nearest: ${s.nearest.map((n) => `<button data-goto="${esc(n.skill)}">${esc(shortOf(n.skill))}</button>`).join(" · ") || "none"}</div>
+  </article>`;
+}
+
+$("#search").addEventListener("input", (event) => { state.q = event.target.value.trim(); renderGroups(); });
+$("#toneFilter").addEventListener("change", (event) => { state.tone = event.target.value; renderGroups(); });
+$("#useFilter").addEventListener("change", (event) => { state.use = event.target.value; renderGroups(); });
+$("#clearFilters").addEventListener("click", () => {
+  state.q = ""; state.tone = ""; state.use = "";
+  $("#search").value = ""; $("#toneFilter").value = ""; $("#useFilter").value = "";
+  renderGroups();
+});
+renderGroups();
+
+/* Relation graph */
+let graphBuilt = false;
+let selectedSkill = null;
+let pinnedSkill = null;
+let nodeGroups = new Map();
+let linkElements = [];
+let layoutNodes = [];
+
+const CENTERS = {
+  frame: { x: 330, y: 255 },
+  build: { x: 600, y: 125 },
+  evidence: { x: 900, y: 300 },
+  explain: { x: 900, y: 590 },
+  write: { x: 600, y: 700 },
+  coordinate: { x: 290, y: 555 }
+};
+
+function buildGraph() {
+  const svg = $("#graph");
+  svg.innerHTML = "";
+  linkElements = [];
+  nodeGroups = new Map();
+  const members = new Map(DATA.clusterOrder.map((id) => [id, DATA.skills.filter((s) => s.cluster === id)]));
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (name, attrs = {}) => {
+    const node = document.createElementNS(ns, name);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    return node;
+  };
+
+  layoutNodes = DATA.skills.map((s) => {
+    const list = members.get(s.cluster);
+    const idx = list.findIndex((x) => x.skill === s.skill);
+    const angle = (idx / list.length) * Math.PI * 2 + (s.cluster === "evidence" ? .3 : .8);
+    const radius = 50 + list.length * 6.5;
+    const center = CENTERS[s.cluster];
+    return {
+      ...s,
+      x: center.x + Math.cos(angle) * radius,
+      y: center.y + Math.sin(angle) * radius,
+      vx: 0, vy: 0,
+      r: 10 + Math.sqrt(s.words) / 5
+    };
+  });
+  const byId = new Map(layoutNodes.map((n) => [n.skill, n]));
+  const links = [];
+  for (const rel of DATA.relations) {
+    const a = byId.get(rel.source), b = byId.get(rel.target);
+    if (a && b) links.push({ ...rel, a, b, kind: "explicit" });
+  }
+  for (const sim of DATA.similarity) {
+    const a = byId.get(sim.source), b = byId.get(sim.target);
+    if (a && b) links.push({ ...sim, a, b, kind: "similarity" });
+  }
+
+  // Small deterministic force layout, run once.
+  for (let tick = 0; tick < 500; tick++) {
+    for (let i = 0; i < layoutNodes.length; i++) {
+      for (let j = i + 1; j < layoutNodes.length; j++) {
+        const a = layoutNodes[i], b = layoutNodes[j];
+        let dx = b.x - a.x, dy = b.y - a.y;
+        let d2 = dx * dx + dy * dy;
+        if (d2 < 1) { dx = (Math.random() - .5); dy = (Math.random() - .5); d2 = 1; }
+        const d = Math.sqrt(d2);
+        const force = 5000 / d2;
+        const fx = (dx / d) * force, fy = (dy / d) * force;
+        a.vx -= fx; a.vy -= fy; b.vx += fx; b.vy += fy;
+      }
+    }
+    for (const link of links) {
+      const a = link.a, b = link.b;
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const d = Math.sqrt(dx * dx + dy * dy) || 1;
+      const target = link.kind === "similarity" ? 105 : 145;
+      const strength = link.kind === "similarity" ? .003 : .006;
+      const f = (d - target) * strength;
+      const fx = (dx / d) * f, fy = (dy / d) * f;
+      a.vx += fx; a.vy += fy; b.vx -= fx; b.vy -= fy;
+    }
+    for (const n of layoutNodes) {
+      const center = CENTERS[n.cluster];
+      n.vx += (center.x - n.x) * .012;
+      n.vy += (center.y - n.y) * .012;
+      n.vx += (600 - n.x) * .0004;
+      n.vy += (400 - n.y) * .0004;
+      n.vx *= .82; n.vy *= .82;
+      n.x = Math.max(36, Math.min(1164, n.x + n.vx));
+      n.y = Math.max(32, Math.min(768, n.y + n.vy));
+    }
+  }
+
+  const linkLayer = el("g", { class: "links" });
+  const nodeLayer = el("g", { class: "nodes" });
+  svg.append(linkLayer, nodeLayer);
+
+  for (const link of links) {
+    const path = el("path", {
+      class: `link ${link.kind} ${link.type || ""}`,
+      d: `M${link.a.x.toFixed(1)},${link.a.y.toFixed(1)} L${link.b.x.toFixed(1)},${link.b.y.toFixed(1)}`
+    });
+    if (link.label) {
+      const title = el("title");
+      title.textContent = `${link.source} ${link.label} ${link.target}`;
+      path.append(title);
+    } else {
+      const title = el("title");
+      title.textContent = `${link.source} ~ ${link.target} (${Math.round(link.score * 100)}%)`;
+      path.append(title);
+    }
+    linkLayer.append(path);
+    linkElements.push({ path, link });
+  }
+
+  nodeGroups = new Map();
+  for (const n of layoutNodes) {
+    const group = el("g", { class: "node", transform: `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})` });
+    group.dataset.skill = n.skill;
+    group.append(el("circle", { r: n.r.toFixed(1), fill: colorOf(n) }));
+    const label = el("text", { y: (n.r + 11).toFixed(1) });
+    label.textContent = n.short;
+    group.append(label);
+    group.addEventListener("mouseenter", () => { if (!pinnedSkill) selectSkill(n.skill, false); });
+    group.addEventListener("mouseleave", () => { if (!pinnedSkill) selectSkill(null, false); });
+    group.addEventListener("click", (event) => { event.stopPropagation(); selectSkill(n.skill, true); });
+    enableDrag(group, n);
+    nodeLayer.append(group);
+    nodeGroups.set(n.skill, group);
+  }
+
+  $("#legend").innerHTML = DATA.clusters.map((c) => `<span><i style="background:${c.color}"></i>${esc(c.name)}</span>`).join("")
+    + `<span><i style="background:#334155;border-radius:2px"></i>explicit</span><span><i style="background:#94a3b8;border-radius:2px"></i>similarity</span>`;
+
+  graphBuilt = true;
+  applyLinkVisibility();
+  selectSkill(null, false);
+}
+
+function enableDrag(group, node) {
+  let dragging = false, moved = false, sx = 0, sy = 0;
+  group.addEventListener("pointerdown", (event) => {
+    dragging = true; moved = false;
+    sx = event.clientX; sy = event.clientY;
+    group.setPointerCapture(event.pointerId);
+    group.style.cursor = "grabbing";
+  });
+  group.addEventListener("pointermove", (event) => {
+    if (!dragging) return;
+    const svg = $("#graph");
+    const rect = svg.getBoundingClientRect();
+    const scale = 1200 / rect.width;
+    const dx = (event.clientX - sx) * scale, dy = (event.clientY - sy) * scale;
+    if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+    node.x += dx; node.y += dy;
+    sx = event.clientX; sy = event.clientY;
+    group.setAttribute("transform", `translate(${node.x.toFixed(1)},${node.y.toFixed(1)})`);
+    linkElements.forEach(({ path, link }) => {
+      if (link.a === node || link.b === node) {
+        path.setAttribute("d", `M${link.a.x.toFixed(1)},${link.a.y.toFixed(1)} L${link.b.x.toFixed(1)},${link.b.y.toFixed(1)}`);
+      }
+    });
+  });
+  group.addEventListener("pointerup", (event) => {
+    dragging = false;
+    group.style.cursor = "grab";
+    if (moved) event.stopPropagation();
+  });
+}
+
+function applyLinkVisibility() {
+  const showExplicit = $("#showExplicit").checked;
+  const showSimilarity = $("#showSimilarity").checked;
+  for (const { path, link } of linkElements) {
+    const visible = link.kind === "similarity" ? showSimilarity : showExplicit;
+    path.style.display = visible ? "" : "none";
+  }
+}
+
+function neighborsOf(skill) {
+  const set = new Set();
+  for (const rel of DATA.relations) {
+    if (rel.source === skill) set.add(rel.target);
+    if (rel.target === skill) set.add(rel.source);
+  }
+  for (const sim of DATA.similarity) {
+    if (sim.source === skill) set.add(sim.target);
+    if (sim.target === skill) set.add(sim.source);
+  }
+  return set;
+}
+
+function selectSkill(skill, pin) {
+  if (pin) pinnedSkill = skill;
+  selectedSkill = skill;
+  const neighbors = skill ? neighborsOf(skill) : new Set();
+  for (const [id, group] of nodeGroups) {
+    const hot = id === skill || neighbors.has(id);
+    group.classList.toggle("hot", id === skill);
+    group.classList.toggle("dim", Boolean(skill) && !hot);
+  }
+  for (const { path, link } of linkElements) {
+    const connected = skill && (link.source === skill || link.target === skill);
+    path.classList.toggle("dim", Boolean(skill) && !connected);
+    path.classList.toggle("hot", Boolean(connected));
+  }
+  renderDetail(skill);
+}
+
+function renderDetail(skill) {
+  const detail = $("#detail");
+  if (!skill) {
+    detail.innerHTML = `<div class="empty">Select a skill to see its job, challenge, problem, and nearest neighbors.
+      <div class="nearest" style="margin-top:12px"><strong>Hubs</strong>${DATA.hubs.map((h) => `<button data-goto="${esc(h.skill)}">${esc(shortOf(h.skill))} · ${h.degree}</button>`).join("")}</div>
+    </div>`;
+    $$("#detail [data-goto]").forEach((button) => button.addEventListener("click", () => selectSkill(button.dataset.goto, true)));
+    return;
+  }
+  const s = skillById.get(skill);
+  if (!s) return;
+  const c = clusterById.get(s.cluster);
+  const explicit = DATA.relations.filter((r) => r.source === skill || r.target === skill);
+  detail.innerHTML = `
+    <h3>${esc(s.skill)}</h3>
+    <div class="chips">${chip(s.tone, "tone")}${chip(s.useCase, "use")}${chip(s.layer)}${chip(c.name)}</div>
+    <p class="job">${esc(s.job)}</p>
+    <dl>
+      <dt>Challenge</dt><dd>${esc(s.challenge)}</dd>
+      <dt>Problem</dt><dd>${esc(s.problem)}</dd>
+      <dt>Length</dt><dd>${fmt(s.words)} words</dd>
+    </dl>
+    <div class="nearest"><strong>Nearest by language</strong>${s.nearest.map((n) => `<button data-goto="${esc(n.skill)}">${esc(shortOf(n.skill))} · ${Math.round(n.score * 100)}%</button>`).join("") || `<div class="empty">none</div>`}</div>
+    <div class="nearest"><strong>Explicit links</strong>${explicit.map((r) => `<div>${esc(r.source === skill ? r.target : r.source)} <span style="color:var(--muted)">${esc(r.label || r.type)}</span></div>`).join("") || `<div class="empty">none</div>`}</div>
+  `;
+  $$("#detail [data-goto]").forEach((button) => button.addEventListener("click", () => selectSkill(button.dataset.goto, true)));
+}
+
+$("#showExplicit").addEventListener("change", applyLinkVisibility);
+$("#showSimilarity").addEventListener("change", applyLinkVisibility);
+$("#relayout").addEventListener("click", () => { graphBuilt = false; buildGraph(); });
+$("#graph").addEventListener("click", () => selectSkill(null, true));
+
+/* Matrix */
+const maxCell = Math.max(1, ...Object.values(DATA.matrix).map((rows) => rows.length));
+function matrixHTML(rows, cols, getCell, labelFn = (id) => id) {
+  const head = `<tr><th></th>${cols.map((c) => `<th>${esc(labelFn(c))}</th>`).join("")}</tr>`;
+  const body = rows.map((r) => {
+    const cells = cols.map((c) => {
+      const items = getCell(r, c);
+      if (!items.length) return `<td class="zero">·</td>`;
+      const alpha = .15 + (items.length / maxCell) * .85;
+      return `<td class="has" style="background:rgba(37,99,235,${alpha.toFixed(2)})" title="${esc(items.join(', '))}">${items.length}</td>`;
+    }).join("");
+    return `<tr><th class="row">${esc(labelFn(r))}</th>${cells}</tr>`;
+  }).join("");
+  return `<table class="matrix">${head}${body}</table>`;
+}
+const toneIds = DATA.tones.map((t) => t.id);
+const useIds = DATA.useCases.map((u) => u.id);
+$("#matrixToneUse").innerHTML = matrixHTML(toneIds, useIds, (tone, use) => DATA.matrix[`${tone}|${use}`] || []);
+const clusterIds = DATA.clusterOrder;
+$("#matrixClusterTone").innerHTML = matrixHTML(clusterIds, toneIds, (cluster, tone) =>
+  DATA.skills.filter((s) => s.cluster === cluster && s.tone === tone).map((s) => s.skill),
+  (id) => clusterById.get(id)?.name || id
+);
+
+/* Language */
+const tone = DATA.tones;
+$("#langKpis").innerHTML = [
+  [DATA.totals.check, "hard-rule violations"],
+  [tone.find((t) => t.id === "advisory")?.count || 0, "advisory principles"],
+  [DATA.skills.filter((s) => s.cluster === "evidence").length, "Prove skills"],
+  [DATA.totals.words, "words scanned"]
+].map(([n, l]) => `<div class="kpi"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+
+const maxWord = Math.max(...DATA.drift.topWords.map((w) => w.count));
+$("#topWords").innerHTML = DATA.drift.topWords.map((w) => `
+  <div class="word-bar">
+    <span class="term">${esc(w.term)}</span>
+    <span class="b"><i style="width:${(w.count / maxWord) * 100}%"></i></span>
+    <span style="text-align:right;color:var(--muted)">${w.count}</span>
+  </div>`).join("");
+
+$("#variants").innerHTML = Object.entries(DATA.drift.variants).map(([group, forms]) => `
+  <div class="variant">
+    <h3>${esc(group)}</h3>
+    <div class="chips">${forms.map(([form, count]) => chip(`${form} ${count}`)).join("")}</div>
+  </div>`).join("");
+
+const person = DATA.drift.personNouns;
+$("#personTable").innerHTML = `<thead><tr><th>Skill</th><th>user</th><th>operator</th><th>human</th><th>person</th></tr></thead><tbody>${person.map((r) => `
+  <tr><td>${esc(r.skill)}</td><td class="num">${r.user || ""}</td><td class="num">${r.operator || ""}</td><td class="num">${r.human || ""}</td><td class="num">${r.person || ""}</td></tr>`).join("")}</tbody>`;
+
+/* Start on the hash view, otherwise overview. */
+const start = location.hash.replace("#", "");
+if (["overview", "clusters", "relations", "matrix", "language"].includes(start)) showView(start);
+</script>
+</body>
+</html>

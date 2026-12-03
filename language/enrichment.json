@@ -1,0 +1,298 @@
+[
+  {
+    "skill": "automate-me",
+    "tone": "orchestration",
+    "useCase": "coordinate",
+    "cluster": "coordinate",
+    "challenge": "The user's working conventions stay tacit, so every agent reinvents them.",
+    "problem": "Tacit working conventions"
+  },
+  {
+    "skill": "hitl-mode",
+    "tone": "orchestration",
+    "useCase": "coordinate",
+    "cluster": "coordinate",
+    "challenge": "The agent takes irreversible actions or declares done without the user's decision.",
+    "problem": "Unsupervised irreversible work"
+  },
+  {
+    "skill": "benchmark-checklist",
+    "tone": "diagnostic",
+    "useCase": "measure",
+    "cluster": "evidence",
+    "challenge": "A speedup is reported from an untuned, noisy, or irrelevant run.",
+    "problem": "Unverified performance claims"
+  },
+  {
+    "skill": "bro",
+    "tone": "explanatory",
+    "useCase": "explain",
+    "cluster": "explain",
+    "challenge": "The last answer was accurate but too full of jargon to act on.",
+    "problem": "Jargon-heavy replies"
+  },
+  {
+    "skill": "create-formal-verification-skill",
+    "tone": "procedural",
+    "useCase": "model",
+    "cluster": "evidence",
+    "challenge": "A concurrency or state bug sits beyond the reach of tests.",
+    "problem": "Untested edge-case behavior"
+  },
+  {
+    "skill": "create-verification-skill",
+    "tone": "procedural",
+    "useCase": "verify",
+    "cluster": "evidence",
+    "challenge": "The project has no scripted way to drive the real app and prove behavior.",
+    "problem": "Unscripted app verification"
+  },
+  {
+    "skill": "how",
+    "tone": "explanatory",
+    "useCase": "explain",
+    "cluster": "explain",
+    "challenge": "The codebase is opaque, so changes are made without a mental model.",
+    "problem": "Opaque architecture"
+  },
+  {
+    "skill": "maintain-formal-verification-skill",
+    "tone": "procedural",
+    "useCase": "maintain",
+    "cluster": "evidence",
+    "challenge": "The model keeps passing while it describes code that no longer exists.",
+    "problem": "Stale formal verification"
+  },
+  {
+    "skill": "maintain-verification-skill",
+    "tone": "procedural",
+    "useCase": "maintain",
+    "cluster": "evidence",
+    "challenge": "The feature map rots and the verification skill stops matching the app.",
+    "problem": "Stale feature map"
+  },
+  {
+    "skill": "principle-attack-the-premise",
+    "tone": "advisory",
+    "useCase": "plan",
+    "cluster": "frame",
+    "challenge": "Several fixes fail the same gate because they share a false premise.",
+    "problem": "Repeated fixes on a false premise"
+  },
+  {
+    "skill": "principle-boundary-discipline",
+    "tone": "advisory",
+    "useCase": "code",
+    "cluster": "build",
+    "challenge": "Validation and framework types spread through pure business logic.",
+    "problem": "Leaky boundaries"
+  },
+  {
+    "skill": "principle-encode-lessons-in-structure",
+    "tone": "advisory",
+    "useCase": "code",
+    "cluster": "build",
+    "challenge": "The same correction is written as prose again and again.",
+    "problem": "Repeated instructions"
+  },
+  {
+    "skill": "principle-encode-the-domain",
+    "tone": "advisory",
+    "useCase": "code",
+    "cluster": "build",
+    "challenge": "State is scattered across booleans and conditionals, so invalid states are reachable.",
+    "problem": "Scattered domain state"
+  },
+  {
+    "skill": "principle-exhaust-the-design-space",
+    "tone": "advisory",
+    "useCase": "plan",
+    "cluster": "frame",
+    "challenge": "A novel design is chosen from the first plausible option.",
+    "problem": "Uncompared design choices"
+  },
+  {
+    "skill": "principle-explain-the-number",
+    "tone": "advisory",
+    "useCase": "measure",
+    "cluster": "evidence",
+    "challenge": "A measured number is trusted without naming what limits it.",
+    "problem": "Unexplained measurements"
+  },
+  {
+    "skill": "principle-fix-root-causes",
+    "tone": "advisory",
+    "useCase": "debug",
+    "cluster": "build",
+    "challenge": "The symptom is patched while the first wrong decision stays in place.",
+    "problem": "Symptom patches"
+  },
+  {
+    "skill": "principle-foundational-thinking",
+    "tone": "advisory",
+    "useCase": "plan",
+    "cluster": "frame",
+    "challenge": "Logic is written before the core data shape is settled.",
+    "problem": "Wrong data structures"
+  },
+  {
+    "skill": "principle-laziness-protocol",
+    "tone": "advisory",
+    "useCase": "code",
+    "cluster": "build",
+    "challenge": "The diff grows with layers and abstractions the problem does not need.",
+    "problem": "Unnecessary complexity"
+  },
+  {
+    "skill": "principle-make-operations-idempotent",
+    "tone": "advisory",
+    "useCase": "code",
+    "cluster": "build",
+    "challenge": "A retry or restart leaves duplicated work or a half-written state.",
+    "problem": "Non-idempotent operations"
+  },
+  {
+    "skill": "principle-separate-before-serializing-shared-state",
+    "tone": "advisory",
+    "useCase": "code",
+    "cluster": "build",
+    "challenge": "Concurrent actors mutate one shared object and rely on instructions to stay safe.",
+    "problem": "Shared mutable state"
+  },
+  {
+    "skill": "principle-sequence-verifiable-units",
+    "tone": "advisory",
+    "useCase": "plan",
+    "cluster": "frame",
+    "challenge": "A large change lands without a check between its parts.",
+    "problem": "Unverifiable big changes"
+  },
+  {
+    "skill": "principle-subtract-before-you-add",
+    "tone": "advisory",
+    "useCase": "plan",
+    "cluster": "frame",
+    "challenge": "New code is built on dead code, stubs, and speculative machinery.",
+    "problem": "Additive complexity"
+  },
+  {
+    "skill": "principle-test-behavior-not-implementation",
+    "tone": "advisory",
+    "useCase": "verify",
+    "cluster": "evidence",
+    "challenge": "Tests pin internals and still pass when the behavior breaks.",
+    "problem": "Implementation-coupled tests"
+  },
+  {
+    "skill": "principle-verify-it-works",
+    "tone": "advisory",
+    "useCase": "verify",
+    "cluster": "evidence",
+    "challenge": "Done is declared from a proxy, a self-report, or a compile.",
+    "problem": "Unproven completion"
+  },
+  {
+    "skill": "reframe",
+    "tone": "directive",
+    "useCase": "plan",
+    "cluster": "frame",
+    "challenge": "The user describes the problem in vague or borrowed words.",
+    "problem": "Missing expert vocabulary"
+  },
+  {
+    "skill": "sharpen",
+    "tone": "directive",
+    "useCase": "plan",
+    "cluster": "frame",
+    "challenge": "The task grows in scope instead of gaining depth.",
+    "problem": "Shallow task framing"
+  },
+  {
+    "skill": "socratic-tutor",
+    "tone": "pedagogical",
+    "useCase": "explain",
+    "cluster": "explain",
+    "challenge": "An explanation creates familiarity but not mastery.",
+    "problem": "False mastery"
+  },
+  {
+    "skill": "statechart",
+    "tone": "reference",
+    "useCase": "model",
+    "cluster": "evidence",
+    "challenge": "Verification output is scattered across engines and hard to read.",
+    "problem": "Fragmented verification evidence"
+  },
+  {
+    "skill": "statechart-coyote",
+    "tone": "procedural",
+    "useCase": "model",
+    "cluster": "evidence",
+    "challenge": ".NET concurrency is tested by luck rather than controlled scheduling.",
+    "problem": "Uncontrolled .NET concurrency"
+  },
+  {
+    "skill": "statechart-lean",
+    "tone": "procedural",
+    "useCase": "model",
+    "cluster": "evidence",
+    "challenge": "A Lean proof hides gaps, axioms, or unproven branches.",
+    "problem": "Opaque proof trust"
+  },
+  {
+    "skill": "statechart-spin",
+    "tone": "procedural",
+    "useCase": "model",
+    "cluster": "evidence",
+    "challenge": "A protocol model is checked without naming the failing steps.",
+    "problem": "Unreadable protocol counterexamples"
+  },
+  {
+    "skill": "statechart-tla",
+    "tone": "procedural",
+    "useCase": "model",
+    "cluster": "evidence",
+    "challenge": "A system's state space is explored without a readable state graph.",
+    "problem": "Unreadable state-space results"
+  },
+  {
+    "skill": "teach",
+    "tone": "pedagogical",
+    "useCase": "explain",
+    "cluster": "explain",
+    "challenge": "An explanation lists facts without building understanding.",
+    "problem": "Fact dumps"
+  },
+  {
+    "skill": "technical-writing",
+    "tone": "editorial",
+    "useCase": "write",
+    "cluster": "write",
+    "challenge": "Docs are dense, ambiguous, or mix tutorial and reference.",
+    "problem": "Unclear docs"
+  },
+  {
+    "skill": "ubiquitous-language",
+    "tone": "directive",
+    "useCase": "write",
+    "cluster": "write",
+    "challenge": "The same concept has several names and the glossary rots.",
+    "problem": "Inconsistent domain language"
+  },
+  {
+    "skill": "unslop",
+    "tone": "editorial",
+    "useCase": "write",
+    "cluster": "write",
+    "challenge": "AI tells make prose generic, padded, and untrustworthy.",
+    "problem": "AI-sounding prose"
+  },
+  {
+    "skill": "why",
+    "tone": "explanatory",
+    "useCase": "explain",
+    "cluster": "explain",
+    "challenge": "The rationale is lost, so people guess why the code is shaped this way.",
+    "problem": "Lost design rationale"
+  }
+]

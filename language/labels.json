@@ -1,0 +1,261 @@
+[
+  {
+    "skill": "automate-me",
+    "layer": "mode",
+    "job": "Draft a personal -mode skill from the user's working conventions.",
+    "audience": "agent",
+    "voice": "imperative"
+  },
+  {
+    "skill": "hitl-mode",
+    "layer": "mode",
+    "job": "Pair one verifiable move at a time and stop at declared checkpoints.",
+    "audience": "agent",
+    "voice": "imperative"
+  },
+  {
+    "skill": "benchmark-checklist",
+    "layer": "measurement",
+    "job": "Vet a performance number before reporting or acting on it.",
+    "audience": "agent",
+    "voice": "checklist"
+  },
+  {
+    "skill": "bro",
+    "layer": "explanation",
+    "job": "Restate the last reply in plain language.",
+    "audience": "human",
+    "voice": "imperative"
+  },
+  {
+    "skill": "how",
+    "layer": "explanation",
+    "job": "Explain how a subsystem works and where code belongs.",
+    "audience": "human",
+    "voice": "imperative"
+  },
+  {
+    "skill": "why",
+    "layer": "explanation",
+    "job": "Explain why the code is shaped this way, from the record.",
+    "audience": "human",
+    "voice": "imperative"
+  },
+  {
+    "skill": "teach",
+    "layer": "explanation",
+    "job": "Teach a body of work through the how and why skills.",
+    "audience": "human",
+    "voice": "imperative"
+  },
+  {
+    "skill": "socratic-tutor",
+    "layer": "explanation",
+    "job": "Tutor a topic to mastery by questioning.",
+    "audience": "human",
+    "voice": "imperative"
+  },
+  {
+    "skill": "reframe",
+    "layer": "thinking",
+    "job": "Name the expert terms for what the user is building and rewrite the description.",
+    "audience": "human",
+    "voice": "imperative"
+  },
+  {
+    "skill": "sharpen",
+    "layer": "thinking",
+    "job": "Deepen a task and rewrite the prompt to ask for the deeper version.",
+    "audience": "agent",
+    "voice": "imperative"
+  },
+  {
+    "skill": "unslop",
+    "layer": "writing",
+    "job": "Cut AI tells from prose.",
+    "audience": "agent",
+    "voice": "imperative"
+  },
+  {
+    "skill": "technical-writing",
+    "layer": "writing",
+    "job": "Apply a layered technical-writing standard to docs and PR prose.",
+    "audience": "agent",
+    "voice": "reference"
+  },
+  {
+    "skill": "ubiquitous-language",
+    "layer": "writing",
+    "job": "Build and sharpen the project's glossary and ADRs.",
+    "audience": "agent",
+    "voice": "imperative"
+  },
+  {
+    "skill": "create-verification-skill",
+    "layer": "verification",
+    "job": "Generate a project-local skill that drives the app like a user.",
+    "audience": "agent",
+    "voice": "imperative"
+  },
+  {
+    "skill": "maintain-verification-skill",
+    "layer": "verification",
+    "job": "Keep a verification skill and its feature map honest.",
+    "audience": "agent",
+    "voice": "imperative"
+  },
+  {
+    "skill": "create-formal-verification-skill",
+    "layer": "verification",
+    "job": "Generate a project-local skill that formally verifies a property.",
+    "audience": "agent",
+    "voice": "imperative"
+  },
+  {
+    "skill": "maintain-formal-verification-skill",
+    "layer": "verification",
+    "job": "Bring a formal verification back in line with changed code.",
+    "audience": "agent",
+    "voice": "imperative"
+  },
+  {
+    "skill": "statechart",
+    "layer": "model-checking",
+    "job": "Provide the shared CLI, evidence contract, and engine routing.",
+    "audience": "agent",
+    "voice": "reference"
+  },
+  {
+    "skill": "statechart-tla",
+    "layer": "model-checking",
+    "job": "Model a system in TLA+ and chart TLC's state graph.",
+    "audience": "agent",
+    "voice": "imperative"
+  },
+  {
+    "skill": "statechart-lean",
+    "layer": "model-checking",
+    "job": "Audit a Lean 4 proof and chart its dependencies.",
+    "audience": "agent",
+    "voice": "imperative"
+  },
+  {
+    "skill": "statechart-coyote",
+    "layer": "model-checking",
+    "job": "Test .NET concurrency under Coyote's scheduler and replay failures.",
+    "audience": "agent",
+    "voice": "imperative"
+  },
+  {
+    "skill": "statechart-spin",
+    "layer": "model-checking",
+    "job": "Check a Promela model with Spin and name counterexample steps.",
+    "audience": "agent",
+    "voice": "imperative"
+  },
+  {
+    "skill": "principle-attack-the-premise",
+    "layer": "thinking",
+    "job": "Test the premise shared by failed fixes before writing another fix.",
+    "audience": "agent",
+    "voice": "advisory"
+  },
+  {
+    "skill": "principle-boundary-discipline",
+    "layer": "thinking",
+    "job": "Guard data at system boundaries and trust internal types.",
+    "audience": "agent",
+    "voice": "advisory"
+  },
+  {
+    "skill": "principle-encode-lessons-in-structure",
+    "layer": "thinking",
+    "job": "Encode a recurring correction as a structural check.",
+    "audience": "agent",
+    "voice": "advisory"
+  },
+  {
+    "skill": "principle-encode-the-domain",
+    "layer": "thinking",
+    "job": "Encode the domain in a structure that makes invalid states unrepresentable.",
+    "audience": "agent",
+    "voice": "advisory"
+  },
+  {
+    "skill": "principle-exhaust-the-design-space",
+    "layer": "thinking",
+    "job": "Prototype competing designs before committing to a novel one.",
+    "audience": "agent",
+    "voice": "advisory"
+  },
+  {
+    "skill": "principle-explain-the-number",
+    "layer": "measurement",
+    "job": "Name the limiter before trusting or reporting a measured number.",
+    "audience": "agent",
+    "voice": "advisory"
+  },
+  {
+    "skill": "principle-fix-root-causes",
+    "layer": "thinking",
+    "job": "Fix the first place the system went wrong, not the symptom.",
+    "audience": "agent",
+    "voice": "advisory"
+  },
+  {
+    "skill": "principle-foundational-thinking",
+    "layer": "thinking",
+    "job": "Choose core types and data structures before writing logic.",
+    "audience": "agent",
+    "voice": "advisory"
+  },
+  {
+    "skill": "principle-laziness-protocol",
+    "layer": "thinking",
+    "job": "Make the smallest change and delete before adding.",
+    "audience": "agent",
+    "voice": "advisory"
+  },
+  {
+    "skill": "principle-make-operations-idempotent",
+    "layer": "thinking",
+    "job": "Make state-changing operations converge from any stopping point.",
+    "audience": "agent",
+    "voice": "advisory"
+  },
+  {
+    "skill": "principle-verify-it-works",
+    "layer": "verification",
+    "job": "Check the real artifact before declaring the work done.",
+    "audience": "agent",
+    "voice": "advisory"
+  },
+  {
+    "skill": "principle-separate-before-serializing-shared-state",
+    "layer": "thinking",
+    "job": "Give each concurrent actor its own state before adding serialization.",
+    "audience": "agent",
+    "voice": "advisory"
+  },
+  {
+    "skill": "principle-sequence-verifiable-units",
+    "layer": "thinking",
+    "job": "Break work into small units that each end in a checkable state.",
+    "audience": "agent",
+    "voice": "advisory"
+  },
+  {
+    "skill": "principle-subtract-before-you-add",
+    "layer": "thinking",
+    "job": "Remove dead code and speculative machinery before building.",
+    "audience": "agent",
+    "voice": "advisory"
+  },
+  {
+    "skill": "principle-test-behavior-not-implementation",
+    "layer": "verification",
+    "job": "Assert what callers can observe, not how the code is built.",
+    "audience": "agent",
+    "voice": "advisory"
+  }
+]

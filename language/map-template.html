@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill atlas</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --panel: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+    --accent: #2563eb;
+    --accent-soft: #dbeafe;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 8px 24px rgba(15, 23, 42, .06);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(246, 248, 251, .88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
+  .brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .brand strong { font-size: 18px; letter-spacing: -.02em; }
+  .brand span { color: var(--muted); font-size: 12px; }
+  nav.tabs { display: flex; gap: 4px; overflow-x: auto; }
+  .tab {
+    border: 0; background: transparent; color: var(--muted);
+    padding: 8px 12px; border-radius: 999px; cursor: pointer;
+    font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap;
+  }
+  .tab:hover { color: var(--ink); background: #eef2f7; }
+  .tab.active { color: var(--ink); background: var(--panel); box-shadow: var(--shadow); }
+  main { padding: 28px 0 64px; }
+  .view { display: none; }
+  .view.active { display: block; animation: fade .18s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+  .hero { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: 4px 0 22px; }
+  .hero h1 { margin: 0 0 6px; font-size: clamp(26px, 4vw, 42px); letter-spacing: -.035em; line-height: 1.05; }
+  .hero p { margin: 0; max-width: 720px; color: var(--muted); font-size: 14px; }
+  .hero .stamp { color: var(--muted); font-size: 11px; text-align: right; white-space: nowrap; }
+  .kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 15px; box-shadow: var(--shadow); }
+  .kpi .n { font-size: 26px; font-weight: 750; letter-spacing: -.03em; line-height: 1; }
+  .kpi .l { color: var(--muted); font-size: 11px; margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+  .panel h2 { margin: 0 0 4px; font-size: 15px; letter-spacing: -.01em; }
+  .panel .sub { margin: 0 0 14px; color: var(--muted); font-size: 12px; }
+  .two { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; margin-bottom: 14px; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .lifecycle { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .stage { position: relative; border: 1px solid var(--line); border-radius: 12px; padding: 13px; background: #fbfdff; }
+  .stage .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .stage h3 { margin: 0 0 3px; font-size: 13px; display: flex; align-items: center; }
+  .stage p { margin: 0; color: var(--muted); font-size: 11.5px; }
+  .stage .count { margin-top: 9px; font-size: 22px; font-weight: 750; letter-spacing: -.03em; }
+  .stage .count small { font-size: 10px; color: var(--muted); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .crosscut { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--muted); font-size: 11.5px; }
+  .bar-row { display: grid; grid-template-columns: 92px 1fr 58px; align-items: center; gap: 10px; margin: 8px 0; font-size: 12px; }
+  .bar-row .name { font-weight: 650; }
+  .bar { height: 9px; background: #eef2f7; border-radius: 99px; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 99px; }
+  .bar-row .val { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .conclusions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .conclusion { border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; background: #fbfdff; }
+  .conclusion h3 { margin: 0 0 4px; font-size: 13px; }
+  .conclusion p { margin: 0; color: #334155; font-size: 12.5px; }
+  .note { border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; padding: 11px 13px; color: #1e3a8a; font-size: 12.5px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+  .toolbar input, .toolbar select {
+    border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink);
+    border-radius: 9px; padding: 8px 10px; font: inherit; font-size: 12.5px; outline: none;
+  }
+  .toolbar input { min-width: 220px; }
+  .toolbar input:focus, .toolbar select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .toolbar .result { color: var(--muted); font-size: 12px; margin-left: auto; }
+  .group { margin-bottom: 26px; }
+  .group-head { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; margin-bottom: 9px; }
+  .group-head .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .group-head h2 { margin: 0; font-size: 17px; letter-spacing: -.02em; }
+  .group-head .blurb { color: var(--muted); font-size: 12px; flex: 1 1 340px; }
+  .group-head .count { color: var(--muted); font-size: 11px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 10px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px; box-shadow: var(--shadow); cursor: pointer;
+    border-top: 3px solid var(--line-strong);
+    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(15,23,42,.06), 0 14px 28px rgba(15,23,42,.10); }
+  .card h3 { margin: 0; font-size: 13px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: -.02em; }
+  .card .job { margin: 7px 0 9px; font-size: 12.5px; color: #334155; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { display: inline-flex; align-items: center; border: 1px solid var(--line); background: #f8fafc; color: #475569; border-radius: 999px; padding: 2px 7px; font-size: 10px; font-weight: 650; letter-spacing: .01em; }
+  .chip.tone { background: #f1f5f9; }
+  .chip.use { background: #eff6ff; color: #1d4ed8; border-color: #dbeafe; }
+  .card dl { margin: 9px 0 0; display: grid; grid-template-columns: 62px 1fr; gap: 3px 8px; font-size: 11.5px; }
+  .card dt { color: var(--muted); font-weight: 650; }
+  .card dd { margin: 0; color: #334155; }
+  .nearest { margin-top: 9px; color: var(--muted); font-size: 11px; }
+  .nearest button { border: 0; background: transparent; color: var(--accent); font: inherit; padding: 0 2px; cursor: pointer; }
+  .nearest button:hover { text-decoration: underline; }
+  .graph-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; align-items: start; }
+  .graph-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  .graph-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 12px; color: #334155; }
+  .graph-controls label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .graph-controls input { accent-color: var(--accent); }
+  .graph-controls button { margin-left: auto; border: 1px solid var(--line-strong); background: #fff; border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+  .graph-controls button:hover { border-color: var(--accent); color: var(--accent); }
+  #graph { display: block; width: 100%; height: min(72vh, 760px); min-height: 520px; background: radial-gradient(circle at 50% 45%, #ffffff 0%, #fbfdff 55%, #f4f8fc 100%); touch-action: none; }
+  .link { fill: none; stroke-linecap: round; transition: opacity .15s ease; }
+  .link.explicit { stroke: #334155; opacity: .30; }
+  .link.handoff { stroke-dasharray: 6 4; }
+  .link.reference { stroke-dasharray: 2 4; opacity: .22; }
+  .link.similarity { stroke: #94a3b8; opacity: .20; stroke-dasharray: 3 4; }
+  .link.dim { opacity: .03; }
+  .link.hot { opacity: .85; stroke: var(--accent); }
+  .node circle { stroke: #fff; stroke-width: 2; cursor: grab; transition: opacity .15s ease, stroke .15s ease; }
+  .node text { font-size: 8.5px; font-weight: 650; fill: #0f172a; text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: #fff; stroke-width: 2.6px; stroke-linejoin: round; }
+  .node.dim { opacity: .14; }
+  .node.hot circle { stroke: #0f172a; stroke-width: 3; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 14px; padding: 11px 14px; border-top: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .detail { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 15px; position: sticky; top: 84px; }
+  .detail h3 { margin: 0 0 7px; font-size: 14px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; word-break: break-word; }
+  .detail .job { margin: 9px 0; color: #334155; font-size: 12.5px; }
+  .detail dl { display: grid; grid-template-columns: 64px 1fr; gap: 4px 8px; font-size: 11.5px; margin: 10px 0; }
+  .detail dt { color: var(--muted); font-weight: 650; }
+  .detail dd { margin: 0; color: #334155; }
+  .detail .nearest { margin-top: 10px; }
+  .detail .nearest button { display: block; margin: 3px 0; }
+  .detail .empty { color: var(--muted); font-size: 12px; }
+  .matrix-wrap { overflow-x: auto; }
+  table.matrix { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 760px; font-size: 11px; }
+  table.matrix th { font-weight: 650; color: var(--muted); text-align: center; padding: 4px 3px; font-size: 10.5px; }
+  table.matrix th.row { text-align: right; padding-right: 7px; white-space: nowrap; }
+  table.matrix td { text-align: center; padding: 9px 4px; border-radius: 7px; color: #334155; font-variant-numeric: tabular-nums; }
+  table.matrix td.has { color: #fff; font-weight: 750; cursor: default; }
+  table.matrix td.zero { color: #cbd5e1; background: #f8fafc; }
+  .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .word-bar { display: grid; grid-template-columns: 100px 1fr 40px; gap: 8px; align-items: center; font-size: 11.5px; margin: 5px 0; }
+  .word-bar .term { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .word-bar .b { height: 7px; background: #eef2f7; border-radius: 99px; overflow: hidden; }
+  .word-bar .b i { display: block; height: 100%; background: #64748b; border-radius: 99px; }
+  .variant { border-top: 1px solid var(--line); padding: 10px 0; }
+  .variant:first-child { border-top: 0; padding-top: 0; }
+  .variant h3 { margin: 0 0 6px; font-size: 12px; }
+  .person-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  .person-table th, .person-table td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); }
+  .person-table th { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .05em; }
+  .person-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  footer { color: var(--muted); font-size: 11px; padding-top: 24px; border-top: 1px solid var(--line); margin-top: 30px; }
+  @media (max-width: 980px) {
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .two, .three, .graph-layout, .lang-grid { grid-template-columns: 1fr; }
+    .conclusions { grid-template-columns: 1fr; }
+    .detail { position: static; }
+    .hero { display: block; }
+    .hero .stamp { text-align: left; margin-top: 8px; }
+  }
+  @media (max-width: 620px) {
+    .wrap { width: min(100% - 24px, 1240px); }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .lifecycle { grid-template-columns: repeat(2, 1fr); }
+    .top-inner { display: block; padding: 10px 0; }
+    nav.tabs { margin-top: 4px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand"><strong>Skill atlas</strong><span>tone, use case, problem, and relations</span></div>
+    <nav class="tabs" aria-label="Views">
+      <button class="tab active" data-view="overview">Overview</button>
+      <button class="tab" data-view="clusters">Groups</button>
+      <button class="tab" data-view="relations">Relations</button>
+      <button class="tab" data-view="matrix">Matrix</button>
+      <button class="tab" data-view="language">Language</button>
+      <a class="tab" href="group-circles.html" style="text-decoration:none">Circles</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-overview" class="view active">
+    <div class="hero">
+      <div>
+        <h1>What the skills are for</h1>
+        <p>Every skill is labeled by layer, tone, use case, and the challenge it solves. The map below groups the 37 skills into six clusters and shows the explicit and lexical relations between them.</p>
+      </div>
+      <div class="stamp" id="stamp"></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="two">
+      <div class="panel">
+        <h2>The working loop</h2>
+        <p class="sub">Frame, build, prove, then keep the proof honest. Explain and write cut across the loop. Coordinate surrounds it.</p>
+        <div class="lifecycle" id="lifecycle"></div>
+        <div class="crosscut" id="crosscut"></div>
+      </div>
+      <div class="panel">
+        <h2>Where the words are</h2>
+        <p class="sub">Share of corpus words by cluster. Count alone hides how much text a cluster carries.</p>
+        <div id="clusterBars"></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-bottom:14px">
+      <h2>Conclusions the data supports</h2>
+      <p class="sub">These are statements about structure and language. They are not claims about which skills work.</p>
+      <div class="conclusions" id="conclusions"></div>
+    </div>
+    <div class="note">Read this as a design map, not a quality ranking. Tone and use case are labels from the skill text. Relations are explicit references plus lexical similarity. Effectiveness would need session outcomes, success rates, or review data.</div>
+  </section>
+
+  <section id="view-clusters" class="view">
+    <div class="hero">
+      <div>
+        <h1>Skill groups</h1>
+        <p>Grouped by the job the skill does. Each card names the failure it prevents, not just the activity it performs.</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search skill, problem, challenge..." aria-label="Search skills">
+      <select id="toneFilter" aria-label="Filter by tone"><option value="">All tones</option></select>
+      <select id="useFilter" aria-label="Filter by use case"><option value="">All use cases</option></select>
+      <button id="clearFilters" style="border:1px solid var(--line-strong);background:#fff;border-radius:9px;padding:8px 10px;font:inherit;font-size:12.5px;cursor:pointer">Clear</button>
+      <span class="result" id="resultCount"></span>
+    </div>
+    <div id="skillGroups"></div>
+  </section>
+
+  <section id="view-relations" class="view">
+    <div class="hero">
+      <div>
+        <h1>Relation map</h1>
+        <p>Solid lines are explicit references: a skill calls, governs, loads, or hands off to another. Dashed lines are lexical similarity from shared content words. Click a node to inspect it.</p>
+      </div>
+    </div>
+    <div class="graph-layout">
+      <div class="graph-card">
+        <div class="graph-controls">
+          <label><input id="showExplicit" type="checkbox" checked> Explicit relations</label>
+          <label><input id="showSimilarity" type="checkbox" checked> Similarity</label>
+          <button id="relayout">Re-layout</button>
+        </div>
+        <svg id="graph" viewBox="0 0 1200 800" role="img" aria-label="Skill relation graph"></svg>
+        <div class="legend" id="legend"></div>
+      </div>
+      <aside class="detail" id="detail"><div class="empty">Select a skill to see its job, challenge, problem, and nearest neighbors.</div></aside>
+    </div>
+  </section>
+
+  <section id="view-matrix" class="view">
+    <div class="hero">
+      <div>
+        <h1>Tone and use case</h1>
+        <p>A cell counts the skills that pair one tone with one use case. A concentrated row means a tone is doing one job. A spread row means it cuts across the lifecycle.</p>
+      </div>
+    </div>
+    <div class="panel" style="margin-bottom:14px">
+      <h2>Tone by use case</h2>
+      <p class="sub">Hover a filled cell to see the skills behind the count.</p>
+      <div class="matrix-wrap" id="matrixToneUse"></div>
+    </div>
+    <div class="panel">
+      <h2>Cluster by tone</h2>
+      <p class="sub">How each group delivers its rules.</p>
+      <div class="matrix-wrap" id="matrixClusterTone"></div>
+    </div>
+  </section>
+
+  <section id="view-language" class="view">
+    <div class="hero">
+      <div>
+        <h1>Language signals</h1>
+        <p>The words the corpus repeats, the term families that drift, and the current hard-rule count. The full audit is in <code>language/AUDIT.md</code>.</p>
+      </div>
+    </div>
+    <div class="kpis" id="langKpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+    <div class="lang-grid">
+      <div class="panel">
+        <h2>Most frequent content words</h2>
+        <p class="sub">Raw count across descriptions and prose.</p>
+        <div id="topWords"></div>
+      </div>
+      <div class="panel">
+        <h2>Term families</h2>
+        <p class="sub">The forms that compete inside one meaning. The full table is in the audit.</p>
+        <div id="variants"></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h2>Names for the human</h2>
+      <p class="sub">The clearest lexical drift. The statechart family keeps <code>operator</code> as a defined role; every other skill should use <code>user</code>.</p>
+      <div class="matrix-wrap"><table class="person-table" id="personTable"></table></div>
+    </div>
+  </section>
+
+  <footer>
+    Generated from <code>language/labels.json</code>, <code>language/enrichment.json</code>, <code>language/relations.json</code>, and <code>language/language-data.json</code>. Rebuild with <code>node language/build-map.mjs</code>.
+  </footer>
+</main>
+
+<script>
+const DATA = /*__DATA__*/;
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (n) => Number(n).toLocaleString("en-US");
+const skillById = new Map(DATA.skills.map((s) => [s.skill, s]));
+const clusterById = new Map(DATA.clusters.map((c) => [c.id, c]));
+const colorOf = (s) => clusterById.get(s.cluster)?.color || "#64748b";
+const shortOf = (id) => skillById.get(id)?.short || id;
+
+function chip(text, cls = "") {
+  return `<span class="chip ${cls}">${esc(text)}</span>`;
+}
+
+/* Tabs */
+function showView(name) {
+  $$(".view").forEach((v) => v.classList.toggle("active", v.id === `view-${name}`));
+  $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.view === name));
+  if (name === "relations" && !graphBuilt) buildGraph();
+  try { history.replaceState(null, "", `#${name}`); } catch {}
+}
+$$(".tab").forEach((tab) => tab.addEventListener("click", () => showView(tab.dataset.view)));
+
+/* Overview */
+$("#stamp").textContent = `Generated ${new Date(DATA.generatedAt).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}`;
+const evidence = DATA.clusters.find((c) => c.id === "evidence");
+const kpis = [
+  [DATA.totals.skills, "skills"],
+  [fmt(DATA.totals.words), "words"],
+  [DATA.clusters.length, "clusters"],
+  [DATA.totals.relations, "explicit links"],
+  [DATA.totals.similarityEdges, "similarity links"],
+  [`${Math.round((evidence.words / DATA.totals.words) * 100)}%`, "words in Prove"]
+];
+$("#kpis").innerHTML = kpis.map(([n, l]) => `<div class="kpi"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+
+const stages = [
+  { id: "frame", label: "Frame", copy: "Decide what the problem is.", count: clusterById.get("frame").count },
+  { id: "build", label: "Build", copy: "Keep the change small and shaped.", count: clusterById.get("build").count },
+  { id: "evidence", label: "Prove", copy: "Check the real thing.", count: clusterById.get("evidence").count - DATA.skills.filter((s) => s.useCase === "maintain").length },
+  { id: "evidence", label: "Maintain", copy: "Keep the check honest.", count: DATA.skills.filter((s) => s.useCase === "maintain").length }
+];
+$("#lifecycle").innerHTML = stages.map((stage) => {
+  const c = clusterById.get(stage.id);
+  return `<div class="stage"><h3><span class="dot" style="background:${c.color}"></span>${stage.label}</h3><p>${stage.copy}</p><div class="count">${stage.count} <small>skills</small></div></div>`;
+}).join("");
+$("#crosscut").innerHTML = `<span>Cross-cutting:</span>` + ["explain", "write", "coordinate"].map((id) => {
+  const c = clusterById.get(id);
+  return `<span class="chip" style="border-color:${c.color}33;color:${c.color};background:${c.color}0f">${c.name} ${c.count}</span>`;
+}).join("");
+
+const maxClusterWords = Math.max(...DATA.clusters.map((c) => c.words));
+$("#clusterBars").innerHTML = DATA.clusters.map((c) => `
+  <div class="bar-row">
+    <span class="name">${esc(c.name)}</span>
+    <span class="bar"><i style="width:${(c.words / maxClusterWords) * 100}%;background:${c.color}"></i></span>
+    <span class="val">${fmt(c.words)}</span>
+  </div>`).join("") + `<p class="sub" style="margin:10px 0 0">${DATA.clusters.map((c) => `${c.count} ${c.name}`).join(" · ")}</p>`;
+
+$("#conclusions").innerHTML = DATA.conclusions.map((c) => `<div class="conclusion"><h3>${esc(c.title)}</h3><p>${esc(c.body)}</p></div>`).join("");
+
+/* Groups */
+function fillSelect(id, rows, label) {
+  const select = $(id);
+  select.innerHTML += rows.map((r) => `<option value="${esc(r.id)}">${esc(label(r.id))} (${r.count})</option>`).join("");
+}
+fillSelect("#toneFilter", DATA.tones, (id) => id);
+fillSelect("#useFilter", DATA.useCases, (id) => id);
+
+const state = { q: "", tone: "", use: "" };
+
+function matches(s) {
+  if (state.tone && s.tone !== state.tone) return false;
+  if (state.use && s.useCase !== state.use) return false;
+  if (!state.q) return true;
+  const hay = `${s.skill} ${s.job} ${s.problem} ${s.challenge} ${s.tone} ${s.useCase} ${s.cluster}`.toLowerCase();
+  return state.q.toLowerCase().split(/\s+/).filter(Boolean).every((word) => hay.includes(word));
+}
+
+function renderGroups() {
+  const visible = DATA.skills.filter(matches);
+  $("#resultCount").textContent = `${visible.length} of ${DATA.skills.length} skills`;
+  const groups = DATA.clusterOrder.map((id) => {
+    const cluster = clusterById.get(id);
+    const rows = visible.filter((s) => s.cluster === id);
+    if (!rows.length) return "";
+    return `<section class="group">
+      <div class="group-head">
+        <span class="dot" style="background:${cluster.color}"></span>
+        <h2>${esc(cluster.name)}</h2>
+        <span class="blurb">${esc(cluster.blurb)}</span>
+        <span class="count">${rows.length} of ${cluster.count}</span>
+      </div>
+      <div class="grid">${rows.map(cardHTML).join("")}</div>
+    </section>`;
+  }).join("");
+  $("#skillGroups").innerHTML = groups || `<div class="panel"><p class="sub" style="margin:0">No skill matches those filters.</p></div>`;
+  $$("#skillGroups .card").forEach((card) => {
+    card.addEventListener("click", (event) => {
+      if (event.target.closest("button")) return;
+      selectSkill(card.dataset.skill, true);
+      showView("relations");
+    });
+  });
+  $$("#skillGroups .nearest button").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      selectSkill(button.dataset.goto, true);
+      showView("relations");
+    });
+  });
+}
+
+function cardHTML(s) {
+  const c = clusterById.get(s.cluster);
+  return `<article class="card" data-skill="${esc(s.skill)}" style="border-top-color:${c.color}">
+    <h3>${esc(s.skill)}</h3>
+    <p class="job">${esc(s.job)}</p>
+    <div class="chips">${chip(s.tone, "tone")}${chip(s.useCase, "use")}${chip(s.layer)}${chip(`${fmt(s.words)} words`)}</div>
+    <dl>
+      <dt>Challenge</dt><dd>${esc(s.challenge)}</dd>
+      <dt>Problem</dt><dd>${esc(s.problem)}</dd>
+    </dl>
+    <div class="nearest">Nearest: ${s.nearest.map((n) => `<button data-goto="${esc(n.skill)}">${esc(shortOf(n.skill))}</button>`).join(" · ") || "none"}</div>
+  </article>`;
+}
+
+$("#search").addEventListener("input", (event) => { state.q = event.target.value.trim(); renderGroups(); });
+$("#toneFilter").addEventListener("change", (event) => { state.tone = event.target.value; renderGroups(); });
+$("#useFilter").addEventListener("change", (event) => { state.use = event.target.value; renderGroups(); });
+$("#clearFilters").addEventListener("click", () => {
+  state.q = ""; state.tone = ""; state.use = "";
+  $("#search").value = ""; $("#toneFilter").value = ""; $("#useFilter").value = "";
+  renderGroups();
+});
+renderGroups();
+
+/* Relation graph */
+let graphBuilt = false;
+let selectedSkill = null;
+let pinnedSkill = null;
+let nodeGroups = new Map();
+let linkElements = [];
+let layoutNodes = [];
+
+const CENTERS = {
+  frame: { x: 330, y: 255 },
+  build: { x: 600, y: 125 },
+  evidence: { x: 900, y: 300 },
+  explain: { x: 900, y: 590 },
+  write: { x: 600, y: 700 },
+  coordinate: { x: 290, y: 555 }
+};
+
+function buildGraph() {
+  const svg = $("#graph");
+  svg.innerHTML = "";
+  linkElements = [];
+  nodeGroups = new Map();
+  const members = new Map(DATA.clusterOrder.map((id) => [id, DATA.skills.filter((s) => s.cluster === id)]));
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (name, attrs = {}) => {
+    const node = document.createElementNS(ns, name);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    return node;
+  };
+
+  layoutNodes = DATA.skills.map((s) => {
+    const list = members.get(s.cluster);
+    const idx = list.findIndex((x) => x.skill === s.skill);
+    const angle = (idx / list.length) * Math.PI * 2 + (s.cluster === "evidence" ? .3 : .8);
+    const radius = 50 + list.length * 6.5;
+    const center = CENTERS[s.cluster];
+    return {
+      ...s,
+      x: center.x + Math.cos(angle) * radius,
+      y: center.y + Math.sin(angle) * radius,
+      vx: 0, vy: 0,
+      r: 10 + Math.sqrt(s.words) / 5
+    };
+  });
+  const byId = new Map(layoutNodes.map((n) => [n.skill, n]));
+  const links = [];
+  for (const rel of DATA.relations) {
+    const a = byId.get(rel.source), b = byId.get(rel.target);
+    if (a && b) links.push({ ...rel, a, b, kind: "explicit" });
+  }
+  for (const sim of DATA.similarity) {
+    const a = byId.get(sim.source), b = byId.get(sim.target);
+    if (a && b) links.push({ ...sim, a, b, kind: "similarity" });
+  }
+
+  // Small deterministic force layout, run once.
+  for (let tick = 0; tick < 500; tick++) {
+    for (let i = 0; i < layoutNodes.length; i++) {
+      for (let j = i + 1; j < layoutNodes.length; j++) {
+        const a = layoutNodes[i], b = layoutNodes[j];
+        let dx = b.x - a.x, dy = b.y - a.y;
+        let d2 = dx * dx + dy * dy;
+        if (d2 < 1) { dx = (Math.random() - .5); dy = (Math.random() - .5); d2 = 1; }
+        const d = Math.sqrt(d2);
+        const force = 5000 / d2;
+        const fx = (dx / d) * force, fy = (dy / d) * force;
+        a.vx -= fx; a.vy -= fy; b.vx += fx; b.vy += fy;
+      }
+    }
+    for (const link of links) {
+      const a = link.a, b = link.b;
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const d = Math.sqrt(dx * dx + dy * dy) || 1;
+      const target = link.kind === "similarity" ? 105 : 145;
+      const strength = link.kind === "similarity" ? .003 : .006;
+      const f = (d - target) * strength;
+      const fx = (dx / d) * f, fy = (dy / d) * f;
+      a.vx += fx; a.vy += fy; b.vx -= fx; b.vy -= fy;
+    }
+    for (const n of layoutNodes) {
+      const center = CENTERS[n.cluster];
+      n.vx += (center.x - n.x) * .012;
+      n.vy += (center.y - n.y) * .012;
+      n.vx += (600 - n.x) * .0004;
+      n.vy += (400 - n.y) * .0004;
+      n.vx *= .82; n.vy *= .82;
+      n.x = Math.max(36, Math.min(1164, n.x + n.vx));
+      n.y = Math.max(32, Math.min(768, n.y + n.vy));
+    }
+  }
+
+  const linkLayer = el("g", { class: "links" });
+  const nodeLayer = el("g", { class: "nodes" });
+  svg.append(linkLayer, nodeLayer);
+
+  for (const link of links) {
+    const path = el("path", {
+      class: `link ${link.kind} ${link.type || ""}`,
+      d: `M${link.a.x.toFixed(1)},${link.a.y.toFixed(1)} L${link.b.x.toFixed(1)},${link.b.y.toFixed(1)}`
+    });
+    if (link.label) {
+      const title = el("title");
+      title.textContent = `${link.source} ${link.label} ${link.target}`;
+      path.append(title);
+    } else {
+      const title = el("title");
+      title.textContent = `${link.source} ~ ${link.target} (${Math.round(link.score * 100)}%)`;
+      path.append(title);
+    }
+    linkLayer.append(path);
+    linkElements.push({ path, link });
+  }
+
+  nodeGroups = new Map();
+  for (const n of layoutNodes) {
+    const group = el("g", { class: "node", transform: `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})` });
+    group.dataset.skill = n.skill;
+    group.append(el("circle", { r: n.r.toFixed(1), fill: colorOf(n) }));
+    const label = el("text", { y: (n.r + 11).toFixed(1) });
+    label.textContent = n.short;
+    group.append(label);
+    group.addEventListener("mouseenter", () => { if (!pinnedSkill) selectSkill(n.skill, false); });
+    group.addEventListener("mouseleave", () => { if (!pinnedSkill) selectSkill(null, false); });
+    group.addEventListener("click", (event) => { event.stopPropagation(); selectSkill(n.skill, true); });
+    enableDrag(group, n);
+    nodeLayer.append(group);
+    nodeGroups.set(n.skill, group);
+  }
+
+  $("#legend").innerHTML = DATA.clusters.map((c) => `<span><i style="background:${c.color}"></i>${esc(c.name)}</span>`).join("")
+    + `<span><i style="background:#334155;border-radius:2px"></i>explicit</span><span><i style="background:#94a3b8;border-radius:2px"></i>similarity</span>`;
+
+  graphBuilt = true;
+  applyLinkVisibility();
+  selectSkill(null, false);
+}
+
+function enableDrag(group, node) {
+  let dragging = false, moved = false, sx = 0, sy = 0;
+  group.addEventListener("pointerdown", (event) => {
+    dragging = true; moved = false;
+    sx = event.clientX; sy = event.clientY;
+    group.setPointerCapture(event.pointerId);
+    group.style.cursor = "grabbing";
+  });
+  group.addEventListener("pointermove", (event) => {
+    if (!dragging) return;
+    const svg = $("#graph");
+    const rect = svg.getBoundingClientRect();
+    const scale = 1200 / rect.width;
+    const dx = (event.clientX - sx) * scale, dy = (event.clientY - sy) * scale;
+    if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+    node.x += dx; node.y += dy;
+    sx = event.clientX; sy = event.clientY;
+    group.setAttribute("transform", `translate(${node.x.toFixed(1)},${node.y.toFixed(1)})`);
+    linkElements.forEach(({ path, link }) => {
+      if (link.a === node || link.b === node) {
+        path.setAttribute("d", `M${link.a.x.toFixed(1)},${link.a.y.toFixed(1)} L${link.b.x.toFixed(1)},${link.b.y.toFixed(1)}`);
+      }
+    });
+  });
+  group.addEventListener("pointerup", (event) => {
+    dragging = false;
+    group.style.cursor = "grab";
+    if (moved) event.stopPropagation();
+  });
+}
+
+function applyLinkVisibility() {
+  const showExplicit = $("#showExplicit").checked;
+  const showSimilarity = $("#showSimilarity").checked;
+  for (const { path, link } of linkElements) {
+    const visible = link.kind === "similarity" ? showSimilarity : showExplicit;
+    path.style.display = visible ? "" : "none";
+  }
+}
+
+function neighborsOf(skill) {
+  const set = new Set();
+  for (const rel of DATA.relations) {
+    if (rel.source === skill) set.add(rel.target);
+    if (rel.target === skill) set.add(rel.source);
+  }
+  for (const sim of DATA.similarity) {
+    if (sim.source === skill) set.add(sim.target);
+    if (sim.target === skill) set.add(sim.source);
+  }
+  return set;
+}
+
+function selectSkill(skill, pin) {
+  if (pin) pinnedSkill = skill;
+  selectedSkill = skill;
+  const neighbors = skill ? neighborsOf(skill) : new Set();
+  for (const [id, group] of nodeGroups) {
+    const hot = id === skill || neighbors.has(id);
+    group.classList.toggle("hot", id === skill);
+    group.classList.toggle("dim", Boolean(skill) && !hot);
+  }
+  for (const { path, link } of linkElements) {
+    const connected = skill && (link.source === skill || link.target === skill);
+    path.classList.toggle("dim", Boolean(skill) && !connected);
+    path.classList.toggle("hot", Boolean(connected));
+  }
+  renderDetail(skill);
+}
+
+function renderDetail(skill) {
+  const detail = $("#detail");
+  if (!skill) {
+    detail.innerHTML = `<div class="empty">Select a skill to see its job, challenge, problem, and nearest neighbors.
+      <div class="nearest" style="margin-top:12px"><strong>Hubs</strong>${DATA.hubs.map((h) => `<button data-goto="${esc(h.skill)}">${esc(shortOf(h.skill))} · ${h.degree}</button>`).join("")}</div>
+    </div>`;
+    $$("#detail [data-goto]").forEach((button) => button.addEventListener("click", () => selectSkill(button.dataset.goto, true)));
+    return;
+  }
+  const s = skillById.get(skill);
+  if (!s) return;
+  const c = clusterById.get(s.cluster);
+  const explicit = DATA.relations.filter((r) => r.source === skill || r.target === skill);
+  detail.innerHTML = `
+    <h3>${esc(s.skill)}</h3>
+    <div class="chips">${chip(s.tone, "tone")}${chip(s.useCase, "use")}${chip(s.layer)}${chip(c.name)}</div>
+    <p class="job">${esc(s.job)}</p>
+    <dl>
+      <dt>Challenge</dt><dd>${esc(s.challenge)}</dd>
+      <dt>Problem</dt><dd>${esc(s.problem)}</dd>
+      <dt>Length</dt><dd>${fmt(s.words)} words</dd>
+    </dl>
+    <div class="nearest"><strong>Nearest by language</strong>${s.nearest.map((n) => `<button data-goto="${esc(n.skill)}">${esc(shortOf(n.skill))} · ${Math.round(n.score * 100)}%</button>`).join("") || `<div class="empty">none</div>`}</div>
+    <div class="nearest"><strong>Explicit links</strong>${explicit.map((r) => `<div>${esc(r.source === skill ? r.target : r.source)} <span style="color:var(--muted)">${esc(r.label || r.type)}</span></div>`).join("") || `<div class="empty">none</div>`}</div>
+  `;
+  $$("#detail [data-goto]").forEach((button) => button.addEventListener("click", () => selectSkill(button.dataset.goto, true)));
+}
+
+$("#showExplicit").addEventListener("change", applyLinkVisibility);
+$("#showSimilarity").addEventListener("change", applyLinkVisibility);
+$("#relayout").addEventListener("click", () => { graphBuilt = false; buildGraph(); });
+$("#graph").addEventListener("click", () => selectSkill(null, true));
+
+/* Matrix */
+const maxCell = Math.max(1, ...Object.values(DATA.matrix).map((rows) => rows.length));
+function matrixHTML(rows, cols, getCell, labelFn = (id) => id) {
+  const head = `<tr><th></th>${cols.map((c) => `<th>${esc(labelFn(c))}</th>`).join("")}</tr>`;
+  const body = rows.map((r) => {
+    const cells = cols.map((c) => {
+      const items = getCell(r, c);
+      if (!items.length) return `<td class="zero">·</td>`;
+      const alpha = .15 + (items.length / maxCell) * .85;
+      return `<td class="has" style="background:rgba(37,99,235,${alpha.toFixed(2)})" title="${esc(items.join(', '))}">${items.length}</td>`;
+    }).join("");
+    return `<tr><th class="row">${esc(labelFn(r))}</th>${cells}</tr>`;
+  }).join("");
+  return `<table class="matrix">${head}${body}</table>`;
+}
+const toneIds = DATA.tones.map((t) => t.id);
+const useIds = DATA.useCases.map((u) => u.id);
+$("#matrixToneUse").innerHTML = matrixHTML(toneIds, useIds, (tone, use) => DATA.matrix[`${tone}|${use}`] || []);
+const clusterIds = DATA.clusterOrder;
+$("#matrixClusterTone").innerHTML = matrixHTML(clusterIds, toneIds, (cluster, tone) =>
+  DATA.skills.filter((s) => s.cluster === cluster && s.tone === tone).map((s) => s.skill),
+  (id) => clusterById.get(id)?.name || id
+);
+
+/* Language */
+const tone = DATA.tones;
+$("#langKpis").innerHTML = [
+  [DATA.totals.check, "hard-rule violations"],
+  [tone.find((t) => t.id === "advisory")?.count || 0, "advisory principles"],
+  [DATA.skills.filter((s) => s.cluster === "evidence").length, "Prove skills"],
+  [DATA.totals.words, "words scanned"]
+].map(([n, l]) => `<div class="kpi"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+
+const maxWord = Math.max(...DATA.drift.topWords.map((w) => w.count));
+$("#topWords").innerHTML = DATA.drift.topWords.map((w) => `
+  <div class="word-bar">
+    <span class="term">${esc(w.term)}</span>
+    <span class="b"><i style="width:${(w.count / maxWord) * 100}%"></i></span>
+    <span style="text-align:right;color:var(--muted)">${w.count}</span>
+  </div>`).join("");
+
+$("#variants").innerHTML = Object.entries(DATA.drift.variants).map(([group, forms]) => `
+  <div class="variant">
+    <h3>${esc(group)}</h3>
+    <div class="chips">${forms.map(([form, count]) => chip(`${form} ${count}`)).join("")}</div>
+  </div>`).join("");
+
+const person = DATA.drift.personNouns;
+$("#personTable").innerHTML = `<thead><tr><th>Skill</th><th>user</th><th>operator</th><th>human</th><th>person</th></tr></thead><tbody>${person.map((r) => `
+  <tr><td>${esc(r.skill)}</td><td class="num">${r.user || ""}</td><td class="num">${r.operator || ""}</td><td class="num">${r.human || ""}</td><td class="num">${r.person || ""}</td></tr>`).join("")}</tbody>`;
+
+/* Start on the hash view, otherwise overview. */
+const start = location.hash.replace("#", "");
+if (["overview", "clusters", "relations", "matrix", "language"].includes(start)) showView(start);
+</script>
+</body>
+</html>

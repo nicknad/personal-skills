@@ -26,7 +26,7 @@ Between checkpoints, five principles govern every batch. Read the leaf skill bef
 - `principle-laziness-protocol`: refactoring, sizing a diff, or tempted to add a layer. Take the smallest change. Delete before adding.
 - `principle-foundational-thinking`: before logic. Choose the core types and data structures first.
 - `principle-fix-root-causes`: debugging. Fix the first place the system went wrong, not the symptom.
-- `principle-prove-it-works`: before done. Run the real artifact and paste the result.
+- `principle-verify-it-works`: before done. Run the real artifact and paste the result.
 - `principle-sequence-verifiable-units`: multi-step work. One unit, one check, then the next.
 
 The Moves and Evidence sections apply the last two.

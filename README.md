@@ -30,7 +30,7 @@ skills/
   principle-laziness-protocol/        smallest diff, delete before adding
   principle-foundational-thinking/    data shape before logic
   principle-fix-root-causes/          fix the fault, not the symptom
-  principle-prove-it-works/           run the real artifact
+  principle-verify-it-works/           run the real artifact
   principle-sequence-verifiable-units/ one unit, one check
   principle-subtract-before-you-add/  remove before building
   principle-boundary-discipline/      guard the boundary, trust inside
@@ -44,6 +44,10 @@ skills/
   principle-encode-the-domain/        encode the domain in a structure
   benchmark-checklist/                vet a performance number
 ```
+
+## Language
+
+`language/LANGUAGE.md` is the shared vocabulary and voice for the skills. `language/AUDIT.md` records the current drift, and `language/labels.json` labels every skill by layer, job, audience, and voice. `language/skill-map.html` is the visual atlas: groups, tone and use-case matrix, relation graph, and conclusions. `language/group-circles.html` is the vocabulary flower: overlapping group circles with keywords, synonyms, and every pairwise overlap. Run `node language/analyze.mjs --check` to test the hard rules and print the current counts, then `node language/build-map.mjs` and `node language/build-circles.mjs` to rebuild the visual pages.
 
 ## OpenCode
 
@@ -68,7 +72,7 @@ The explicit `skills` entry has higher precedence than `~/.config/opencode/skill
 | `principle-laziness-protocol` | Refactoring, sizing a diff, tempted to add a layer | Smallest change. Delete before adding. |
 | `principle-foundational-thinking` | Before writing logic | Choose the core types and data structures first. |
 | `principle-fix-root-causes` | Debugging | Fix the first place the system went wrong. |
-| `principle-prove-it-works` | Before declaring done | Run the real artifact and paste the result. |
+| `principle-verify-it-works` | Before declaring done | Run the real artifact and paste the result. |
 | `principle-sequence-verifiable-units` | Multi-step work | One unit, one check, then the next. |
 | `principle-subtract-before-you-add` | Sequencing an addition, refactor, or rewrite | Remove dead code and stubs before building. |
 | `principle-boundary-discipline` | Wiring validation, errors, or adapters | Guard the boundary, trust internal types. |

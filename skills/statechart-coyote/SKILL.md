@@ -55,7 +55,7 @@ Give the operator the combined report, the Coyote verdict, the preserved `coyote
 
 ## References
 
-- `references/coyote.md` — what the engine does, the test shape, the trace format.
+- `references/coyote.md`: what the engine does, the test shape, the trace format.
 - `../statechart/references/evidence.md`
 - `../statechart/references/engines.md`
 - `../statechart/references/render.md`

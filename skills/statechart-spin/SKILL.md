@@ -92,7 +92,7 @@ Give the operator the combined report, the per-property Spin verdicts, the prese
 
 ## References
 
-- `references/promela.md` — modeling, ltl, end states, and `@SC_EVENT`.
+- `references/promela.md`: modeling, ltl, end states, and `@SC_EVENT`.
 - `../statechart/references/evidence.md`
 - `../statechart/references/engines.md`
 - `../statechart/references/render.md`

@@ -1,0 +1,113 @@
+{
+  "order": ["frame", "build", "evidence", "explain", "write", "coordinate"],
+  "groups": [
+    {
+      "id": "frame",
+      "name": "Frame",
+      "color": "#0ea5e9",
+      "summary": "Decide what the problem is before building.",
+      "keywords": [
+        { "term": "problem", "synonyms": ["question", "task", "goal"] },
+        { "term": "scope", "synonyms": ["boundary", "size", "limit"] },
+        { "term": "premise", "synonyms": ["assumption", "claim", "given"] },
+        { "term": "design", "synonyms": ["option", "choice", "approach"] },
+        { "term": "structure", "synonyms": ["model", "shape", "schema"] },
+        { "term": "subtract", "synonyms": ["remove", "simplify", "reduce"] },
+        { "term": "terms", "synonyms": ["words", "names", "vocabulary"] }
+      ]
+    },
+    {
+      "id": "build",
+      "name": "Build",
+      "color": "#10b981",
+      "summary": "Rules that fire while code is written.",
+      "keywords": [
+        { "term": "boundary", "synonyms": ["edge", "interface", "seam"] },
+        { "term": "domain", "synonyms": ["model", "type", "invariant"] },
+        { "term": "state", "synonyms": ["status", "mode", "phase"] },
+        { "term": "structure", "synonyms": ["shape", "schema", "order"] },
+        { "term": "smallest", "synonyms": ["minimal", "lean", "simple"] },
+        { "term": "idempotent", "synonyms": ["repeatable", "convergent", "retry-safe"] },
+        { "term": "root cause", "synonyms": ["fault", "origin", "source"] }
+      ]
+    },
+    {
+      "id": "evidence",
+      "name": "Prove",
+      "color": "#f59e0b",
+      "summary": "Establish that the work is correct.",
+      "keywords": [
+        { "term": "verify", "synonyms": ["check", "confirm", "demonstrate"] },
+        { "term": "test", "synonyms": ["spec", "case", "assertion"] },
+        { "term": "proof", "synonyms": ["theorem", "invariant", "certificate"] },
+        { "term": "model", "synonyms": ["spec", "abstraction", "state machine"] },
+        { "term": "evidence", "synonyms": ["artifact", "trace", "log"] },
+        { "term": "counterexample", "synonyms": ["failure", "witness", "bug"] },
+        { "term": "measure", "synonyms": ["benchmark", "metric", "limiter"] },
+        { "term": "drift", "synonyms": ["staleness", "mismatch", "rot"] }
+      ]
+    },
+    {
+      "id": "explain",
+      "name": "Explain",
+      "color": "#ec4899",
+      "summary": "Build understanding in a human.",
+      "keywords": [
+        { "term": "explain", "synonyms": ["clarify", "show", "illustrate"] },
+        { "term": "understand", "synonyms": ["grasp", "learn", "internalize"] },
+        { "term": "teach", "synonyms": ["tutor", "coach", "guide"] },
+        { "term": "question", "synonyms": ["ask", "probe", "quiz"] },
+        { "term": "why", "synonyms": ["rationale", "reason", "cause"] },
+        { "term": "mental model", "synonyms": ["picture", "frame", "map"] },
+        { "term": "plain", "synonyms": ["simple", "clear", "jargon-free"] }
+      ]
+    },
+    {
+      "id": "write",
+      "name": "Write",
+      "color": "#64748b",
+      "summary": "Keep prose and vocabulary consistent.",
+      "keywords": [
+        { "term": "write", "synonyms": ["draft", "compose", "revise"] },
+        { "term": "prose", "synonyms": ["text", "copy", "wording"] },
+        { "term": "term", "synonyms": ["word", "name", "vocabulary"] },
+        { "term": "glossary", "synonyms": ["dictionary", "lexicon", "definitions"] },
+        { "term": "structure", "synonyms": ["outline", "order", "flow"] },
+        { "term": "clarity", "synonyms": ["plain", "direct", "precise"] },
+        { "term": "docs", "synonyms": ["documentation", "README", "RFC"] }
+      ]
+    },
+    {
+      "id": "coordinate",
+      "name": "Coordinate",
+      "color": "#7c3aed",
+      "summary": "Run the human-agent collaboration.",
+      "keywords": [
+        { "term": "checkpoint", "synonyms": ["gate", "pause", "review"] },
+        { "term": "decision", "synonyms": ["choice", "call", "approval"] },
+        { "term": "user", "synonyms": ["human", "person", "owner"] },
+        { "term": "agent", "synonyms": ["assistant", "model", "worker"] },
+        { "term": "convention", "synonyms": ["habit", "preference", "rule"] },
+        { "term": "autonomy", "synonyms": ["trust", "permission", "scope"] },
+        { "term": "handoff", "synonyms": ["handover", "transfer", "continue"] }
+      ]
+    }
+  ],
+  "overlaps": [
+    { "a": "frame", "b": "build", "terms": ["structure", "simplify", "shape"] },
+    { "a": "frame", "b": "evidence", "terms": ["premise", "claim", "model"] },
+    { "a": "frame", "b": "explain", "terms": ["terms", "mental model", "depth"] },
+    { "a": "frame", "b": "write", "terms": ["terms", "structure", "description"] },
+    { "a": "frame", "b": "coordinate", "terms": ["scope", "decision", "goal"] },
+    { "a": "build", "b": "evidence", "terms": ["state", "behavior", "invariant"] },
+    { "a": "build", "b": "explain", "terms": ["mechanism", "state", "why"] },
+    { "a": "build", "b": "write", "terms": ["structure", "naming", "domain"] },
+    { "a": "build", "b": "coordinate", "terms": ["rules", "guardrails", "checks"] },
+    { "a": "evidence", "b": "explain", "terms": ["evidence", "trace", "rationale"] },
+    { "a": "evidence", "b": "write", "terms": ["report", "evidence", "trace"] },
+    { "a": "evidence", "b": "coordinate", "terms": ["decision", "done", "evidence"] },
+    { "a": "explain", "b": "write", "terms": ["clarity", "terms", "structure"] },
+    { "a": "explain", "b": "coordinate", "terms": ["user", "questions", "pace"] },
+    { "a": "write", "b": "coordinate", "terms": ["conventions", "user", "language"] }
+  ]
+}

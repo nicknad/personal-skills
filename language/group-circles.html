@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group vocabulary</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --panel: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+    --accent: #2563eb;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 10px 26px rgba(15, 23, 42, .06);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(1280px, calc(100% - 40px)); margin: 0 auto; }
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(246, 248, 251, .9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
+  .brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .brand strong { font-size: 19px; letter-spacing: -.02em; }
+  .brand span { color: var(--muted); font-size: 12px; }
+  nav.links { display: flex; gap: 8px; align-items: center; }
+  nav.links a {
+    color: var(--muted); text-decoration: none; font-size: 12.5px; font-weight: 650;
+    padding: 8px 12px; border-radius: 999px;
+  }
+  nav.links a:hover { color: var(--ink); background: #eef2f7; }
+  nav.links a.current { color: var(--ink); background: var(--panel); box-shadow: var(--shadow); }
+  main { padding: 28px 0 64px; }
+  .hero { margin: 4px 0 20px; }
+  .hero h1 { margin: 0 0 7px; font-size: clamp(28px, 4vw, 44px); letter-spacing: -.035em; line-height: 1.05; }
+  .hero p { margin: 0; max-width: 820px; color: var(--muted); font-size: 14px; }
+  .flower-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+  .flower-card, .side, .pair-card, .note, .method {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .flower-card { overflow: hidden; }
+  .flower-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border-bottom: 1px solid var(--line); }
+  .flower-top strong { font-size: 13px; }
+  .flower-top span { color: var(--muted); font-size: 11.5px; }
+  #flower { display: block; width: 100%; height: auto; background: radial-gradient(circle at 50% 46%, #ffffff 0%, #fbfdff 58%, #f3f8fc 100%); }
+  .bubble { cursor: pointer; transition: opacity .16s ease; }
+  .bubble circle { transition: fill-opacity .16s ease, stroke-width .16s ease; }
+  .bubble text { pointer-events: none; }
+  .bubble .group-name { font-size: 23px; font-weight: 780; letter-spacing: -.03em; }
+  .bubble .group-summary { font-size: 10.5px; fill: #475569; font-weight: 550; }
+  .bubble .kw-term { font-size: 11.5px; font-weight: 720; fill: #0f172a; }
+  .bubble .kw-syn { font-size: 9.5px; fill: #475569; }
+  .bubble.active circle { fill-opacity: .26; stroke-width: 3.5; }
+  .bubble.dim { opacity: .22; }
+  .overlap-pill { cursor: pointer; transition: opacity .16s ease; }
+  .overlap-pill rect { filter: drop-shadow(0 2px 4px rgba(15,23,42,.10)); }
+  .overlap-pill text { pointer-events: none; }
+  .overlap-pill .pill-label { font-size: 6.8px; font-weight: 750; letter-spacing: .12em; fill: #94a3b8; text-anchor: middle; }
+  .overlap-pill .pill-terms { font-size: 9.5px; font-weight: 650; fill: #334155; text-anchor: middle; }
+  .overlap-pill.dim { opacity: .18; }
+  .overlap-pill.active rect { stroke: var(--accent); stroke-width: 1.6; }
+  .side { position: sticky; top: 84px; padding: 16px; min-height: 220px; }
+  .side h2 { margin: 0 0 4px; font-size: 18px; letter-spacing: -.02em; }
+  .side .summary { margin: 0 0 11px; color: #334155; font-size: 12.5px; }
+  .side h3 { margin: 15px 0 7px; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { display: inline-flex; align-items: center; border: 1px solid var(--line); background: #f8fafc; color: #475569; border-radius: 999px; padding: 2px 7px; font-size: 10px; font-weight: 650; }
+  .chip.skill { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 9.5px; }
+  .chip.shared { background: #eff6ff; border-color: #dbeafe; color: #1d4ed8; }
+  .kw-list { display: grid; gap: 7px; }
+  .kw-row { border-bottom: 1px solid #f1f5f9; padding-bottom: 6px; }
+  .kw-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .kw-row .term { font-size: 12px; font-weight: 750; }
+  .kw-row .syn { color: var(--muted); font-size: 10.5px; }
+  .overlap-row { margin: 7px 0; }
+  .overlap-row .head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 700; }
+  .overlap-row .head span { color: var(--muted); font-weight: 500; font-size: 10.5px; }
+  .empty { color: var(--muted); font-size: 12px; }
+  .empty .chips { margin-top: 10px; }
+  .index { display: grid; gap: 3px; margin-top: 8px; }
+  .index-row { display: grid; grid-template-columns: 10px 1fr auto; gap: 8px; align-items: center; border: 0; background: transparent; padding: 7px 5px; border-radius: 8px; cursor: pointer; text-align: left; font: inherit; }
+  .index-row:hover { background: #f8fafc; }
+  .index-row .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .index-row .name { font-size: 12px; font-weight: 750; }
+  .index-row .meta { font-size: 10px; color: var(--muted); }
+  .section { margin-top: 16px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin: 0 0 10px; }
+  .section-head h2 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+  .section-head p { margin: 0; color: var(--muted); font-size: 12px; }
+  .pair-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 10px; }
+  .pair-card { padding: 13px; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease; }
+  .pair-card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(15,23,42,.06), 0 14px 28px rgba(15,23,42,.10); }
+  .pair-card.active { border-color: var(--accent); }
+  .pair-card svg { display: block; width: 100%; height: 74px; }
+  .pair-names { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 750; margin: 2px 4px 7px; }
+  .pair-names .right { text-align: right; }
+  .pair-card .chips { min-height: 22px; }
+  .note { margin-top: 16px; padding: 13px 15px; border-left: 3px solid var(--accent); background: #eff6ff; color: #1e3a8a; font-size: 12.5px; border-radius: 0 12px 12px 0; box-shadow: none; }
+  .method { margin-top: 12px; padding: 14px 16px; color: var(--muted); font-size: 11.5px; }
+  .method strong { color: var(--ink); }
+  footer { color: var(--muted); font-size: 11px; padding-top: 22px; border-top: 1px solid var(--line); margin-top: 28px; }
+  @media (max-width: 1000px) {
+    .flower-layout { grid-template-columns: 1fr; }
+    .side { position: static; }
+  }
+  @media (max-width: 620px) {
+    .wrap { width: min(100% - 24px, 1280px); }
+    .top-inner { display: block; padding: 10px 0; }
+    nav.links { margin-top: 4px; }
+    .flower-top { display: block; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand"><strong>Group vocabulary</strong><span>keywords, synonyms, and overlaps</span></div>
+    <nav class="links" aria-label="Pages">
+      <a href="skill-map.html">Atlas</a>
+      <a href="group-circles.html" class="current">Circles</a>
+      <a href="AUDIT.md">Audit</a>
+      <a href="LANGUAGE.md">Language base</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Six groups, one vocabulary</h1>
+    <p>Each circle holds the words that describe a group. The lighter line under each word gives its synonyms. Adjacent circles overlap, and the pill in each lens names the terms the two groups share. The grid below covers every pair.</p>
+  </div>
+
+  <div class="flower-layout">
+    <div class="flower-card">
+      <div class="flower-top">
+        <strong>The group flower</strong>
+        <span>Hover a circle or a shared-terms pill. Click to pin it.</span>
+      </div>
+      <svg id="flower" viewBox="-10 -10 1020 1020" role="img" aria-label="Six overlapping group circles with keywords and synonyms"></svg>
+    </div>
+    <aside class="side" id="side"></aside>
+  </div>
+
+  <div class="note">The circles are a reading aid, not a mathematical Venn diagram. Adjacent pairs get a pill in the overlap. All 15 pairs are in the grid below.</div>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Every pair</h2>
+      <p>Shared vocabulary between two groups. Hover a card to highlight both circles.</p>
+    </div>
+    <div class="pair-grid" id="pairs"></div>
+  </section>
+
+  <div class="method">
+    <strong>How this was built.</strong> Keywords and synonyms are curated from the skill jobs, challenges, and problems. The overlaps name the vocabulary two groups share. They are a design reading aid, not a frequency count. The underlying labels are in <code>labels.json</code>, <code>enrichment.json</code>, and <code>group-keywords.json</code>.
+  </div>
+
+  <footer>Generated by <code>node language/build-circles.mjs</code>. The atlas is <a href="skill-map.html">skill-map.html</a>.</footer>
+</main>
+
+<script>
+const DATA = {"generatedAt":"2026-12-03T16:56:19.021Z","totals":{"groups":6,"skills":37,"keywords":43,"overlaps":15},"order":["frame","build","evidence","explain","write","coordinate"],"groups":[{"id":"frame","name":"Frame","color":"#0ea5e9","summary":"Decide what the problem is before building.","keywords":[{"term":"problem","synonyms":["question","task","goal"]},{"term":"scope","synonyms":["boundary","size","limit"]},{"term":"premise","synonyms":["assumption","claim","given"]},{"term":"design","synonyms":["option","choice","approach"]},{"term":"structure","synonyms":["model","shape","schema"]},{"term":"subtract","synonyms":["remove","simplify","reduce"]},{"term":"terms","synonyms":["words","names","vocabulary"]}],"skills":["principle-attack-the-premise","principle-exhaust-the-design-space","principle-foundational-thinking","principle-sequence-verifiable-units","principle-subtract-before-you-add","reframe","sharpen"]},{"id":"build","name":"Build","color":"#10b981","summary":"Rules that fire while code is written.","keywords":[{"term":"boundary","synonyms":["edge","interface","seam"]},{"term":"domain","synonyms":["model","type","invariant"]},{"term":"state","synonyms":["status","mode","phase"]},{"term":"structure","synonyms":["shape","schema","order"]},{"term":"smallest","synonyms":["minimal","lean","simple"]},{"term":"idempotent","synonyms":["repeatable","convergent","retry-safe"]},{"term":"root cause","synonyms":["fault","origin","source"]}],"skills":["principle-boundary-discipline","principle-encode-lessons-in-structure","principle-encode-the-domain","principle-fix-root-causes","principle-laziness-protocol","principle-make-operations-idempotent","principle-separate-before-serializing-shared-state"]},{"id":"evidence","name":"Prove","color":"#f59e0b","summary":"Establish that the work is correct.","keywords":[{"term":"verify","synonyms":["check","confirm","demonstrate"]},{"term":"test","synonyms":["spec","case","assertion"]},{"term":"proof","synonyms":["theorem","invariant","certificate"]},{"term":"model","synonyms":["spec","abstraction","state machine"]},{"term":"evidence","synonyms":["artifact","trace","log"]},{"term":"counterexample","synonyms":["failure","witness","bug"]},{"term":"measure","synonyms":["benchmark","metric","limiter"]},{"term":"drift","synonyms":["staleness","mismatch","rot"]}],"skills":["benchmark-checklist","create-formal-verification-skill","create-verification-skill","maintain-formal-verification-skill","maintain-verification-skill","principle-explain-the-number","principle-test-behavior-not-implementation","principle-verify-it-works","statechart","statechart-coyote","statechart-lean","statechart-spin","statechart-tla"]},{"id":"explain","name":"Explain","color":"#ec4899","summary":"Build understanding in a human.","keywords":[{"term":"explain","synonyms":["clarify","show","illustrate"]},{"term":"understand","synonyms":["grasp","learn","internalize"]},{"term":"teach","synonyms":["tutor","coach","guide"]},{"term":"question","synonyms":["ask","probe","quiz"]},{"term":"why","synonyms":["rationale","reason","cause"]},{"term":"mental model","synonyms":["picture","frame","map"]},{"term":"plain","synonyms":["simple","clear","jargon-free"]}],"skills":["bro","how","socratic-tutor","teach","why"]},{"id":"write","name":"Write","color":"#64748b","summary":"Keep prose and vocabulary consistent.","keywords":[{"term":"write","synonyms":["draft","compose","revise"]},{"term":"prose","synonyms":["text","copy","wording"]},{"term":"term","synonyms":["word","name","vocabulary"]},{"term":"glossary","synonyms":["dictionary","lexicon","definitions"]},{"term":"structure","synonyms":["outline","order","flow"]},{"term":"clarity","synonyms":["plain","direct","precise"]},{"term":"docs","synonyms":["documentation","README","RFC"]}],"skills":["technical-writing","ubiquitous-language","unslop"]},{"id":"coordinate","name":"Coordinate","color":"#7c3aed","summary":"Run the human-agent collaboration.","keywords":[{"term":"checkpoint","synonyms":["gate","pause","review"]},{"term":"decision","synonyms":["choice","call","approval"]},{"term":"user","synonyms":["human","person","owner"]},{"term":"agent","synonyms":["assistant","model","worker"]},{"term":"convention","synonyms":["habit","preference","rule"]},{"term":"autonomy","synonyms":["trust","permission","scope"]},{"term":"handoff","synonyms":["handover","transfer","continue"]}],"skills":["automate-me","hitl-mode"]}],"overlaps":[{"a":"frame","b":"build","terms":["structure","simplify","shape"]},{"a":"frame","b":"evidence","terms":["premise","claim","model"]},{"a":"frame","b":"explain","terms":["terms","mental model","depth"]},{"a":"frame","b":"write","terms":["terms","structure","description"]},{"a":"frame","b":"coordinate","terms":["scope","decision","goal"]},{"a":"build","b":"evidence","terms":["state","behavior","invariant"]},{"a":"build","b":"explain","terms":["mechanism","state","why"]},{"a":"build","b":"write","terms":["structure","naming","domain"]},{"a":"build","b":"coordinate","terms":["rules","guardrails","checks"]},{"a":"evidence","b":"explain","terms":["evidence","trace","rationale"]},{"a":"evidence","b":"write","terms":["report","evidence","trace"]},{"a":"evidence","b":"coordinate","terms":["decision","done","evidence"]},{"a":"explain","b":"write","terms":["clarity","terms","structure"]},{"a":"explain","b":"coordinate","terms":["user","questions","pace"]},{"a":"write","b":"coordinate","terms":["conventions","user","language"]}],"positions":{"frame":{"x":500,"y":245,"angle":-90},"build":{"x":720.8,"y":372.5,"angle":-30},"evidence":{"x":720.8,"y":627.5,"angle":30},"explain":{"x":500,"y":755,"angle":90},"write":{"x":279.2,"y":627.5,"angle":150},"coordinate":{"x":279.2,"y":372.5,"angle":210}},"radius":210,"adjacent":[{"a":"frame","b":"build"},{"a":"build","b":"evidence"},{"a":"evidence","b":"explain"},{"a":"explain","b":"write"},{"a":"write","b":"coordinate"},{"a":"coordinate","b":"frame"}]};
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const byId = new Map(DATA.groups.map((g) => [g.id, g]));
+const svgNS = "http://www.w3.org/2000/svg";
+let pinned = null;
+let active = null;
+
+function el(name, attrs = {}) {
+  const node = document.createElementNS(svgNS, name);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  return node;
+}
+
+function overlapFor(a, b) {
+  return DATA.overlaps.find((o) => (o.a === a && o.b === b) || (o.a === b && o.b === a));
+}
+
+function overlapsFor(id) {
+  return DATA.overlaps.filter((o) => o.a === id || o.b === id);
+}
+
+function pillPoint(o) {
+  const a = DATA.positions[o.a];
+  const b = DATA.positions[o.b];
+  const mx = (a.x + b.x) / 2;
+  const my = (a.y + b.y) / 2;
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const d = Math.hypot(dx, dy) || 1;
+  const h = Math.sqrt(Math.max(0, DATA.radius * DATA.radius - (d / 2) ** 2));
+  const px = -dy / d;
+  const py = dx / d;
+  const p1 = { x: mx + px * h, y: my + py * h };
+  const p2 = { x: mx - px * h, y: my - py * h };
+  const far = Math.hypot(p1.x - 500, p1.y - 500) > Math.hypot(p2.x - 500, p2.y - 500) ? p1 : p2;
+  const len = Math.hypot(far.x - 500, far.y - 500) || 1;
+  return {
+    mx,
+    my,
+    x: far.x + ((far.x - 500) / len) * 22,
+    y: far.y + ((far.y - 500) / len) * 22
+  };
+}
+
+function renderFlower() {
+  const svg = $("#flower");
+  svg.innerHTML = "";
+
+  for (const group of DATA.groups) {
+    const p = DATA.positions[group.id];
+    const rad = (p.angle * Math.PI) / 180;
+    const tx = p.x + Math.cos(rad) * 55;
+    const ty = p.y + Math.sin(rad) * 55;
+    const g = el("g", { class: "bubble", "data-group": group.id });
+    g.append(el("circle", { cx: p.x, cy: p.y, r: DATA.radius, fill: group.color, "fill-opacity": ".13", stroke: group.color, "stroke-width": "2" }));
+
+    const panelHeight = group.keywords.length * 24 + 86;
+    g.append(el("rect", {
+      x: (tx - 118).toFixed(1),
+      y: (ty - 128).toFixed(1),
+      width: "236",
+      height: panelHeight.toFixed(1),
+      rx: "14",
+      fill: "#ffffff",
+      "fill-opacity": ".52",
+      "pointer-events": "none"
+    }));
+
+    const name = el("text", { x: tx, y: ty - 104, class: "group-name", "text-anchor": "middle", fill: group.color });
+    name.textContent = group.name;
+    g.append(name);
+
+    const summary = el("text", { x: tx, y: ty - 80, class: "group-summary", "text-anchor": "middle" });
+    summary.textContent = group.summary;
+    g.append(summary);
+
+    const start = ty - 48;
+    group.keywords.forEach((keyword, index) => {
+      const term = el("text", { x: tx, y: start + index * 24, class: "kw-term", "text-anchor": "middle" });
+      term.textContent = keyword.term;
+      g.append(term);
+      const syn = el("text", { x: tx, y: start + index * 24 + 11, class: "kw-syn", "text-anchor": "middle" });
+      syn.textContent = keyword.synonyms.join(" · ");
+      g.append(syn);
+    });
+
+    g.addEventListener("mouseenter", () => focusGroup(group.id, false));
+    g.addEventListener("mouseleave", () => restore());
+    g.addEventListener("click", (event) => { event.stopPropagation(); focusGroup(group.id, true); });
+    svg.append(g);
+  }
+
+  for (const pair of DATA.adjacent) {
+    const o = overlapFor(pair.a, pair.b);
+    if (!o) continue;
+    const point = pillPoint(o);
+    const leader = el("line", { x1: point.mx, y1: point.my, x2: point.x, y2: point.y, stroke: "#94a3b8", "stroke-width": "1.2", "stroke-dasharray": "3 3", opacity: ".6" });
+    svg.append(leader);
+    svg.append(el("circle", { cx: point.mx, cy: point.my, r: "2.6", fill: "#94a3b8", opacity: ".65" }));
+
+    const label = o.terms.join(" · ");
+    const width = Math.max(104, Math.min(178, label.length * 5.4 + 22));
+    const height = 34;
+    const g = el("g", { class: "overlap-pill", "data-a": o.a, "data-b": o.b, transform: `translate(${point.x.toFixed(1)},${point.y.toFixed(1)})` });
+    g.append(el("rect", { x: (-width / 2).toFixed(1), y: (-height / 2).toFixed(1), width: width.toFixed(1), height: height, rx: "8", fill: "#ffffff", "fill-opacity": ".96", stroke: "#cbd5e1" }));
+    const small = el("text", { x: 0, y: -4, class: "pill-label" });
+    small.textContent = "SHARED";
+    g.append(small);
+    const terms = el("text", { x: 0, y: 10, class: "pill-terms" });
+    terms.textContent = label;
+    g.append(terms);
+    g.addEventListener("mouseenter", () => focusOverlap(o.a, o.b, false));
+    g.addEventListener("mouseleave", () => restore());
+    g.addEventListener("click", (event) => { event.stopPropagation(); focusOverlap(o.a, o.b, true); });
+    svg.append(g);
+  }
+
+  svg.addEventListener("click", () => focusGroup(null, true));
+}
+
+function setHighlight(groupIds, overlapKeys) {
+  const wanted = new Set(groupIds);
+  $$("#flower .bubble").forEach((node) => {
+    node.classList.toggle("active", wanted.has(node.dataset.group));
+    node.classList.toggle("dim", wanted.size > 0 && !wanted.has(node.dataset.group));
+  });
+  $$("#flower .overlap-pill").forEach((node) => {
+    const key = [node.dataset.a, node.dataset.b].sort().join("|");
+    node.classList.toggle("active", overlapKeys.has(key));
+    node.classList.toggle("dim", wanted.size > 0 && !overlapKeys.has(key) && !(wanted.has(node.dataset.a) && wanted.has(node.dataset.b)));
+  });
+  $$(".pair-card").forEach((node) => {
+    const key = [node.dataset.a, node.dataset.b].sort().join("|");
+    node.classList.toggle("active", overlapKeys.has(key));
+  });
+}
+
+function focusGroup(id, pin) {
+  if (pin) pinned = id;
+  active = id;
+  if (!id) {
+    setHighlight([], new Set());
+    renderEmpty();
+    return;
+  }
+  const keys = new Set(overlapsFor(id).map((o) => [o.a, o.b].join("|")));
+  setHighlight([id], keys);
+  renderGroup(id);
+}
+
+function focusOverlap(a, b, pin) {
+  if (pin) pinned = `pair:${[a, b].sort().join("|")}`;
+  const key = [a, b].sort().join("|");
+  setHighlight([a, b], new Set([key]));
+  renderOverlap(a, b);
+}
+
+function restore() {
+  if (!pinned) {
+    focusGroup(null, false);
+    return;
+  }
+  if (typeof pinned === "string" && pinned.startsWith("pair:")) {
+    const [a, b] = pinned.slice(5).split("|");
+    focusOverlap(a, b, false);
+  } else {
+    focusGroup(pinned, false);
+  }
+}
+
+function renderEmpty() {
+  const side = $("#side");
+  side.innerHTML = `<div class="empty">Hover or click a circle to see its keywords and synonyms. Hover a shared-terms pill to see the overlap.</div>
+    <h3>Group index</h3>
+    <div class="index">${DATA.groups.map((g) => `<button class="index-row" data-goto="${esc(g.id)}"><span class="dot" style="background:${g.color}"></span><span class="name" style="color:${g.color}">${esc(g.name)}</span><span class="meta">${g.skills.length} skills · ${g.keywords.length} words</span></button>`).join("")}</div>`;
+  bindGoto();
+}
+
+function bindGoto() {
+  $$("#side [data-goto]").forEach((button) => button.addEventListener("click", () => focusGroup(button.dataset.goto, true)));
+}
+
+function renderGroup(id) {
+  const g = byId.get(id);
+  const side = $("#side");
+  side.innerHTML = `
+    <h2 style="color:${g.color}">${esc(g.name)}</h2>
+    <p class="summary">${esc(g.summary)}</p>
+    <h3>Skills</h3>
+    <div class="chips">${g.skills.map((s) => `<span class="chip skill">${esc(s)}</span>`).join("")}</div>
+    <h3>Keywords and synonyms</h3>
+    <div class="kw-list">${g.keywords.map((k) => `<div class="kw-row"><div class="term">${esc(k.term)}</div><div class="syn">${esc(k.synonyms.join(" · "))}</div></div>`).join("")}</div>
+    <h3>Shared with</h3>
+    ${overlapsFor(id).map((o) => {
+      const other = o.a === id ? o.b : o.a;
+      const otherGroup = byId.get(other);
+      return `<div class="overlap-row"><div class="head">${esc(otherGroup.name)} <span>${esc(o.terms.join(" · "))}</span></div></div>`;
+    }).join("")}
+  `;
+}
+
+function renderOverlap(a, b) {
+  const ga = byId.get(a);
+  const gb = byId.get(b);
+  const o = overlapFor(a, b);
+  const side = $("#side");
+  side.innerHTML = `
+    <h2><span style="color:${ga.color}">${esc(ga.name)}</span> × <span style="color:${gb.color}">${esc(gb.name)}</span></h2>
+    <p class="summary">Shared vocabulary between the two groups.</p>
+    <div class="chips">${o.terms.map((t) => `<span class="chip shared">${esc(t)}</span>`).join("")}</div>
+    <h3>${esc(ga.name)}</h3>
+    <div class="chips">${ga.skills.map((s) => `<span class="chip skill">${esc(s)}</span>`).join("")}</div>
+    <h3>${esc(gb.name)}</h3>
+    <div class="chips">${gb.skills.map((s) => `<span class="chip skill">${esc(s)}</span>`).join("")}</div>
+  `;
+}
+
+function renderPairs() {
+  const grid = $("#pairs");
+  grid.innerHTML = DATA.overlaps.map((o) => {
+    const a = byId.get(o.a);
+    const b = byId.get(o.b);
+    return `<article class="pair-card" data-a="${esc(o.a)}" data-b="${esc(o.b)}">
+      <svg viewBox="0 0 120 74" aria-hidden="true">
+        <circle cx="46" cy="37" r="31" fill="${a.color}" fill-opacity=".28" stroke="${a.color}" stroke-width="1.5" />
+        <circle cx="74" cy="37" r="31" fill="${b.color}" fill-opacity=".28" stroke="${b.color}" stroke-width="1.5" />
+      </svg>
+      <div class="pair-names"><span style="color:${a.color}">${esc(a.name)}</span><span class="right" style="color:${b.color}">${esc(b.name)}</span></div>
+      <div class="chips">${o.terms.map((t) => `<span class="chip shared">${esc(t)}</span>`).join("")}</div>
+    </article>`;
+  }).join("");
+
+  $$(".pair-card").forEach((card) => {
+    card.addEventListener("mouseenter", () => focusOverlap(card.dataset.a, card.dataset.b, false));
+    card.addEventListener("mouseleave", () => restore());
+    card.addEventListener("click", () => focusOverlap(card.dataset.a, card.dataset.b, true));
+  });
+}
+
+renderFlower();
+renderPairs();
+renderEmpty();
+</script>
+</body>
+</html>

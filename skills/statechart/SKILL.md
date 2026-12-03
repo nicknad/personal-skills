@@ -1,6 +1,6 @@
 ---
 name: statechart
-description: "Shared base for the statechart skills: the CLI, evidence tree, exit codes, doctor, replay, and chart rendering. Route TLA+ to statechart-tla, Lean 4 to statechart-lean, .NET concurrency to statechart-coyote, and Promela to statechart-spin. Use for /statechart."
+description: "Shared base for the statechart skills: the CLI, evidence tree, exit codes, doctor, replay, and chart rendering. Route TLA+ to statechart-tla, Lean 4 to statechart-lean, .NET concurrency to statechart-coyote, and Promela to statechart-spin. Use for @statechart."
 disable-model-invocation: true
 ---
 
@@ -81,8 +81,8 @@ Give the operator each chart, its Mermaid text, and the command to regenerate th
 
 ## References
 
-- `references/evidence.md` — output tree, result.json, and manifest contract.
-- `references/engines.md` — toolchain profiles and `doctor`.
-- `references/render.md` — rendering charts with Pele.
-- `example/cache-db-race/` — the shared two-engine example.
-- `prototypes/` — the measured research trail. Evidence only; never load it to do a task.
+- `references/evidence.md`: output tree, result.json, and manifest contract.
+- `references/engines.md`: toolchain profiles and `doctor`.
+- `references/render.md`: rendering charts with Pele.
+- `example/cache-db-race/`: the shared two-engine example.
+- `prototypes/`: the measured research trail. Evidence only; never load it to do a task.
