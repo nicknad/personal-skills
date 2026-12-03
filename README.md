@@ -18,7 +18,11 @@ skills/
   technical-writing/                  docs, RFCs, READMEs, PR prose
   unslop/                             cut AI tells from prose
   why/                                why the code is shaped this way
-  statechart/                         TLA+, Lean 4, Coyote, and Spin evidence
+  statechart/                         shared statechart CLI and evidence contract
+  statechart-tla/                     TLA+ models and TLC charts
+  statechart-lean/                    Lean 4 proof audit charts
+  statechart-coyote/                  .NET concurrency with Coyote
+  statechart-spin/                    Promela model checking with Spin
   create-verification-skill/          drive the app like a user
   create-formal-verification-skill/   prove a property tests cannot reach
   maintain-verification-skill/        keep the feature map honest
@@ -83,7 +87,9 @@ The explicit `skills` entry has higher precedence than `~/.config/opencode/skill
 
 ## Statechart
 
-`skills/statechart/` is the production skill. `skills/statechart/prototypes/` is the research trail: the four measured versions, the baseline report, the capability matrix, and the decisions still reserved for the operator. Prototypes are evidence. They are never loaded by an agent.
+`skills/statechart/` is the shared base: the CLI, evidence tree, exit codes, replay, and renderer. `skills/statechart-tla/`, `statechart-lean/`, `statechart-coyote/`, and `statechart-spin/` are the engine skills; each refers back to the base and holds only its own workflow. `skills/statechart/prototypes/` is the research trail: the four measured versions, the baseline report, the capability matrix, and the decisions still reserved for the operator. Prototypes are evidence. They are never loaded by an agent.
+
+The engine split is a documentation split, not a code fork. All engine code stays in `skills/statechart/scripts/`. Copying a single engine skill without the base will break it.
 
 ## Portability
 

@@ -33,8 +33,8 @@ of existing output all work in the base profile alone.
 The tool's host is built for one .NET major version; the skill runs it with
 `DOTNET_ROLL_FORWARD=Major` in the child environment so a newer runtime can
 host it. The generated harness targets `net8.0`, which every supported SDK
-can build. See references/coyote.md for what the engine does and does not
-control.
+can build. See the `statechart-coyote` skill's `references/coyote.md` for what
+the engine does and does not control.
 
 ## Spin profile (protocol model checking)
 
@@ -46,8 +46,8 @@ control.
 - A C compiler (`gcc`, `clang`, or `cc`) on PATH, or named by `CC`. Spin uses
   it to preprocess the model and to compile the generated verifier.
 
-No Java and no .NET. See references/promela.md for modeling and for the
-`@SC_EVENT` counterexample convention.
+No Java and no .NET. See the `statechart-spin` skill's `references/promela.md`
+for modeling and for the `@SC_EVENT` counterexample convention.
 
 ## TLA+ profile (optional compatibility engine)
 
