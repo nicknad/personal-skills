@@ -1,6 +1,6 @@
 # Personal skills
 
-A versioned home for the agent skills I use in OpenCode. The repo is the source of truth. The live install is a path in `~/.config/opencode/config.json`, not a copy.
+A versioned home for the agent skills I use in OpenCode. The repo is the source of truth. The live install is a path in `~/.config/opencode/opencode.json` or `opencode.jsonc`, not a copy.
 
 ## Layout
 
@@ -28,6 +28,7 @@ skills/
   maintain-verification-skill/        keep the feature map honest
   maintain-formal-verification-skill/ keep the proof about the current code
   principle-laziness-protocol/        smallest diff, delete before adding
+  principle-make-the-claim-checkable/ make the claim and evidence explicit
   principle-foundational-thinking/    data shape before logic
   principle-fix-root-causes/          fix the fault, not the symptom
   principle-verify-it-works/           run the real artifact
@@ -47,11 +48,11 @@ skills/
 
 ## Language
 
-`language/LANGUAGE.md` is the shared vocabulary and voice for the skills. `language/AUDIT.md` records the current drift, and `language/labels.json` labels every skill by layer, job, audience, and voice. `language/skill-map.html` is the visual atlas: groups, tone and use-case matrix, relation graph, and conclusions. `language/group-circles.html` is the vocabulary flower: overlapping group circles with keywords, synonyms, and every pairwise overlap. Run `node language/analyze.mjs --check` to test the hard rules and print the current counts, then `node language/build-map.mjs` and `node language/build-circles.mjs` to rebuild the visual pages.
+`language/LANGUAGE.md` is the shared vocabulary and voice for the skills. `language/AUDIT.md` records the current drift, and `language/labels.json` labels every skill by layer, job, audience, and voice. `language/skill-map.html` is the visual atlas: groups, tone and use-case matrix, relation graph, and conclusions. `language/group-circles.html` is the vocabulary flower: overlapping group circles with keywords, synonyms, and every pairwise overlap. `language/ticket-lifecycle.html` maps the current 38 skills and their keywords onto a ticket lifecycle. The proposed telemetry skills are drafted in `language/proposals/TELEMETRY.md`. Run `node language/analyze.mjs --check` to test the hard rules and print the current counts, then rebuild the pages with `node language/build-map.mjs`, `node language/build-circles.mjs`, and `node language/build-lifecycle.mjs`. Run `node --test language/build-lifecycle.test.mjs` for the lifecycle build's data guards.
 
 ## OpenCode
 
-Register the repo once in `~/.config/opencode/config.json`:
+Register the repo once in `~/.config/opencode/opencode.json` (or `opencode.jsonc`). OpenCode V2 does not read `config.json`:
 
 ```jsonc
 {
@@ -59,13 +60,13 @@ Register the repo once in `~/.config/opencode/config.json`:
 }
 ```
 
-OpenCode reloads config live. Most skills here set `disable-model-invocation: true`, so they stay out of the automatic list. Load one explicitly with `@statechart`, `@hitl-mode`, or `@automate-me`.
+OpenCode reloads config live. Most skills here set `disable-model-invocation: true`, so they stay out of the automatic list and may not appear in a skill picker. Load one explicitly by typing its exact ID, such as `@statechart`, `@hitl-mode`, or `@automate-me`.
 
-The explicit `skills` entry has higher precedence than `~/.config/opencode/skills/`. If a copy still exists in that folder, this repo wins. Remove the old copies when you are ready.
+The explicit `skills` entry has higher precedence than `~/.config/opencode/skills/`. If a copy still exists in that folder, this repo wins for the same ID. The old copies still register IDs this repo no longer has, such as `domain-modeling`, so remove them when you are ready.
 
 ## Principles
 
-`hitl-mode` runs under five default principles between checkpoints. Ten more fire only when their precondition is true. All are standalone skills, so another mode can load them too. Read the leaf before applying one.
+`hitl-mode` runs under five default principles between checkpoints. Eleven more fire only when their precondition is true. All are standalone skills, so another mode can load them too. Read the principle before applying one.
 
 | Principle | Fires when | Rule |
 |---|---|---|
@@ -79,19 +80,20 @@ The explicit `skills` entry has higher precedence than `~/.config/opencode/skill
 | `principle-test-behavior-not-implementation` | Writing, changing, or keeping a test | Assert what the caller can observe. |
 | `principle-attack-the-premise` | Two fixes sharing a premise failed the same gate | Test the premise before another fix. |
 | `principle-explain-the-number` | Before trusting or reporting a measured number | Name the limiter. |
+| `principle-make-the-claim-checkable` | Triaging a task or accepting a change | Name the check or measurement before starting. |
 | `principle-make-operations-idempotent` | Commands or loops amid crashes and retries | Converge to the same state. |
 | `principle-separate-before-serializing-shared-state` | Concurrent actors writing the same state | Give each its own; serialize only a real invariant. |
 | `principle-encode-lessons-in-structure` | The same instruction a second time, or a recurring correction | Encode it as a check, not more prose. |
 | `principle-exhaust-the-design-space` | A novel interaction or architecture with no precedent | Build two or three prototypes first. |
 | `principle-encode-the-domain` | Writing stateful or branchy code, or a repeated shape assumption | Encode the domain in a structure; make invalid states unrepresentable. |
 
-`principle-redesign-from-first-principles` is integrated directly into `hitl-mode` under **Changing an existing design**, not shipped as a separate leaf.
+`principle-redesign-from-first-principles` is integrated directly into `hitl-mode` under **Changing an existing design**, not shipped as a separate principle.
 
 `benchmark-checklist` is a dependency of `principle-explain-the-number`.
 
 ## Statechart
 
-`skills/statechart/` is the shared base: the CLI, evidence tree, exit codes, replay, and renderer. `skills/statechart-tla/`, `statechart-lean/`, `statechart-coyote/`, and `statechart-spin/` are the engine skills; each refers back to the base and holds only its own workflow. `skills/statechart/prototypes/` is the research trail: the four measured versions, the baseline report, the capability matrix, and the decisions still reserved for the operator. Prototypes are evidence. They are never loaded by an agent.
+`skills/statechart/` is the shared base: the CLI, evidence tree, exit codes, replay, and renderer. `skills/statechart-tla/`, `statechart-lean/`, `statechart-coyote/`, and `statechart-spin/` are the engine skills; each refers back to the base and holds only its own workflow. TLA+, Spin, and Lean run primarily in Docker images built from `skills/statechart/docker/`; Coyote runs primarily on the Windows host. `skills/statechart/references/decisions.md` records that split and why the other prototype directions (no-TLC preview, Coyote advisor/generator, TLA+→Promela) were rejected. The full prototype evidence remains in git history at `9b6395f`.
 
 The engine split is a documentation split, not a code fork. All engine code stays in `skills/statechart/scripts/`. Copying a single engine skill without the base will break it.
 

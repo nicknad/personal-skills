@@ -152,6 +152,14 @@
     "problem": "Non-idempotent operations"
   },
   {
+    "skill": "principle-make-the-claim-checkable",
+    "tone": "advisory",
+    "useCase": "plan",
+    "cluster": "frame",
+    "challenge": "A task has no clear check or measurement, so no result can settle it.",
+    "problem": "Uncheckable claims"
+  },
+  {
     "skill": "principle-separate-before-serializing-shared-state",
     "tone": "advisory",
     "useCase": "code",

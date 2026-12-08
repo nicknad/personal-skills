@@ -224,6 +224,13 @@
     "voice": "advisory"
   },
   {
+    "skill": "principle-make-the-claim-checkable",
+    "layer": "thinking",
+    "job": "Make the claim and its evidence explicit before accepting a task.",
+    "audience": "agent",
+    "voice": "advisory"
+  },
+  {
     "skill": "principle-verify-it-works",
     "layer": "verification",
     "job": "Check the real artifact before declaring the work done.",

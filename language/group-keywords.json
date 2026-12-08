@@ -10,6 +10,8 @@
         { "term": "problem", "synonyms": ["question", "task", "goal"] },
         { "term": "scope", "synonyms": ["boundary", "size", "limit"] },
         { "term": "premise", "synonyms": ["assumption", "claim", "given"] },
+        { "term": "claim", "synonyms": ["request", "assertion", "hypothesis"] },
+        { "term": "evidence", "synonyms": ["check", "measurement", "observation"] },
         { "term": "design", "synonyms": ["option", "choice", "approach"] },
         { "term": "structure", "synonyms": ["model", "shape", "schema"] },
         { "term": "subtract", "synonyms": ["remove", "simplify", "reduce"] },
@@ -95,7 +97,7 @@
   ],
   "overlaps": [
     { "a": "frame", "b": "build", "terms": ["structure", "simplify", "shape"] },
-    { "a": "frame", "b": "evidence", "terms": ["premise", "claim", "model"] },
+    { "a": "frame", "b": "evidence", "terms": ["premise", "claim", "evidence"] },
     { "a": "frame", "b": "explain", "terms": ["terms", "mental model", "depth"] },
     { "a": "frame", "b": "write", "terms": ["terms", "structure", "description"] },
     { "a": "frame", "b": "coordinate", "terms": ["scope", "decision", "goal"] },

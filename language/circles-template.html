@@ -25,7 +25,7 @@
     line-height: 1.45;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { width: min(1280px, calc(100% - 40px)); margin: 0 auto; }
+  .wrap { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
   header.top {
     position: sticky; top: 0; z-index: 20;
     background: rgba(246, 248, 251, .9);
@@ -33,16 +33,21 @@
     border-bottom: 1px solid var(--line);
   }
   .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
-  .brand { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .brand {
+    display: flex; align-items: baseline; gap: 10px; white-space: nowrap;
+    color: inherit; text-decoration: none; flex: 0 0 auto;
+  }
   .brand strong { font-size: 19px; letter-spacing: -.02em; }
   .brand span { color: var(--muted); font-size: 12px; }
-  nav.links { display: flex; gap: 8px; align-items: center; }
-  nav.links a {
-    color: var(--muted); text-decoration: none; font-size: 12.5px; font-weight: 650;
-    padding: 8px 12px; border-radius: 999px;
+  nav.nav { display: flex; gap: 4px; align-items: center; flex: 1 1 auto; min-width: 0; justify-content: flex-end; overflow-x: auto; scrollbar-width: none; }
+  nav.nav::-webkit-scrollbar { display: none; }
+  .nav-link {
+    border: 0; background: transparent; color: var(--muted); text-decoration: none;
+    padding: 8px 12px; border-radius: 999px; cursor: pointer; font: inherit;
+    font-size: 13px; font-weight: 650; white-space: nowrap;
   }
-  nav.links a:hover { color: var(--ink); background: #eef2f7; }
-  nav.links a.current { color: var(--ink); background: var(--panel); box-shadow: var(--shadow); }
+  .nav-link:hover { color: var(--ink); background: #eef2f7; }
+  .nav-link.current, .nav-link.active { color: var(--ink); background: var(--panel); box-shadow: var(--shadow); }
   main { padding: 28px 0 64px; }
   .hero { margin: 4px 0 20px; }
   .hero h1 { margin: 0 0 7px; font-size: clamp(28px, 4vw, 44px); letter-spacing: -.035em; line-height: 1.05; }
@@ -116,10 +121,15 @@
     .flower-layout { grid-template-columns: 1fr; }
     .side { position: static; }
   }
+  @media (max-width: 720px) {
+    .top-inner { gap: 12px; }
+    .brand span { display: none; }
+    .brand strong { font-size: 17px; }
+    nav.nav { justify-content: flex-start; gap: 2px; }
+    .nav-link { padding: 7px 8px; font-size: 12px; }
+  }
   @media (max-width: 620px) {
-    .wrap { width: min(100% - 24px, 1280px); }
-    .top-inner { display: block; padding: 10px 0; }
-    nav.links { margin-top: 4px; }
+    .wrap { width: min(100% - 24px, 1240px); }
     .flower-top { display: block; }
   }
 </style>
@@ -127,12 +137,13 @@
 <body>
 <header class="top">
   <div class="wrap top-inner">
-    <div class="brand"><strong>Group vocabulary</strong><span>keywords, synonyms, and overlaps</span></div>
-    <nav class="links" aria-label="Pages">
-      <a href="skill-map.html">Atlas</a>
-      <a href="group-circles.html" class="current">Circles</a>
-      <a href="AUDIT.md">Audit</a>
-      <a href="LANGUAGE.md">Language base</a>
+    <a class="brand" href="skill-map.html"><strong>Group vocabulary</strong><span>keywords, synonyms, and overlaps</span></a>
+    <nav class="nav" aria-label="Visualizations">
+      <a class="nav-link" href="skill-map.html">Atlas</a>
+      <a class="nav-link current" href="group-circles.html" aria-current="page">Circles</a>
+      <a class="nav-link" href="ticket-lifecycle.html">Lifecycle</a>
+      <a class="nav-link" href="AUDIT.md">Audit</a>
+      <a class="nav-link" href="LANGUAGE.md">Language base</a>
     </nav>
   </div>
 </header>

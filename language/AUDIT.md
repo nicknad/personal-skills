@@ -1,21 +1,21 @@
 # Language audit
 
-**Corpus:** 37 skills, 15,566 words, 14,315 of them in prose.
-**Hard-rule check:** 14 violations.
+**Corpus:** 38 skills, 15,740 words, 14,446 of them in prose.
+**Hard-rule check:** 13 violations.
 **Verdict:** the tone is already coherent. The drift is in nouns, not voice. Three term families carry most of it: the person, the run, and the verification. The statechart and maintenance skills are the largest single sources.
 
 ## What I measured
 
-- Every `skills/*/SKILL.md`, not the nested `references/`, `example/`, or `prototypes/` copies.
+- Every `skills/*/SKILL.md`, not the nested `references/` or `example/` files.
 - Frontmatter descriptions and body prose. Code fences, inline code, and URLs are stripped.
 - Content-word frequency, document frequency, bigrams, trigrams, and a TF-IDF-style distinctiveness score per skill.
 - Variant groups for the terms that carry meaning in this repo: people, verification, findings, evidence, work items, code containers, skill kinds, runs, reporting, change, measurement, and formal nouns.
 - Style signals: em dashes, semicolons, headings, second person, modality, banned words, sentence length, and the first sentence.
-- Labels for all 37 skills in `language/labels.json`.
+- Labels for all 38 skills in `language/labels.json`.
 
 The raw data is in `language/language-data.json`. The canonical terms and the scoring rubric are in `language/LANGUAGE.md`. The visual atlas is `language/skill-map.html`.
 
-The 14 hard-rule violations break down as:
+The 13 hard-rule violations break down as:
 
 | Rule | Violations |
 |---|---:|
@@ -23,16 +23,15 @@ The 14 hard-rule violations break down as:
 | `verify skill` | 3 |
 | `pass` noun | 2 |
 | `real artifact` | 2 |
-| `leaf skill` | 1 |
 
 ## Corpus in numbers
 
 | Layer | Skills | Words | Members |
 |---|---:|---:|---|
-| mode | 2 | 1,661 | `automate-me`, `hitl-mode` |
+| mode | 2 | 1,675 | `automate-me`, `hitl-mode` |
 | measurement | 2 | 1,005 | `benchmark-checklist`, `principle-explain-the-number` |
 | explanation | 5 | 2,004 | `bro`, `how`, `socratic-tutor`, `teach`, `why` |
-| thinking | 14 | 1,826 | 12 principles, `reframe`, `sharpen` |
+| thinking | 15 | 1,986 | 13 principles, `reframe`, `sharpen` |
 | writing | 3 | 1,474 | `technical-writing`, `ubiquitous-language`, `unslop` |
 | verification | 6 | 4,227 | four create/maintain skills, two principles |
 | model-checking | 5 | 3,369 | `statechart` and four engines |
@@ -41,16 +40,16 @@ The 20 most frequent content words:
 
 | Word | Count | Skills | Word | Count | Skills |
 |---|---:|---:|---|---:|---:|
-| `one` | 140 | 27 | `first` | 41 | 20 |
-| `code` | 111 | 24 | `name` | 41 | 16 |
-| `skill` | 108 | 16 | `never` | 41 | 17 |
-| `run` | 84 | 18 | `write` | 39 | 20 |
-| `every` | 71 | 24 | `step` | 38 | 10 |
-| `state` | 71 | 20 | `keep` | 36 | 15 |
-| `user` | 70 | 13 | `say` | 35 | 12 |
-| `check` | 60 | 16 | `evidence` | 34 | 14 |
-| `use` | 59 | 21 | `read` | 34 | 20 |
-| `change` | 48 | 16 | `chart` | 32 | 4 |
+| `one` | 141 | 28 | `model` | 47 | 10 |
+| `code` | 111 | 24 | `verification` | 46 | 8 |
+| `skill` | 108 | 16 | `name` | 43 | 17 |
+| `run` | 84 | 18 | `write` | 42 | 21 |
+| `every` | 71 | 24 | `first` | 41 | 20 |
+| `state` | 71 | 20 | `never` | 41 | 17 |
+| `user` | 71 | 14 | `step` | 38 | 10 |
+| `check` | 63 | 17 | `evidence` | 37 | 15 |
+| `use` | 61 | 22 | `keep` | 36 | 15 |
+| `change` | 51 | 17 | `say` | 35 | 12 |
 
 The most frequent bigrams are `the user` (57 in 10 skills), `the code` (48 in 11), and `the operator` (21 in 6). `one`, `every`, and `never` are the house voice: one unit, every case, never claim. That is a signature, not drift.
 
@@ -62,9 +61,9 @@ This is the clearest drift in the corpus.
 
 | Name | Uses | Skills | Where |
 |---|---:|---:|---|
-| `user` | 74 | 12 | Most skills |
+| `user` | 75 | 12 | Most skills |
 | `operator` | 18 | 5 | `statechart` 3, `statechart-tla` 10, `statechart-lean` 2, `statechart-spin` 2, `statechart-coyote` 1 |
-| `human` | 7 | 6 | `hitl-mode` 2, `automate-me`, `bro`, `create-verification-skill`, `principle-verify-it-works`, `teach` |
+| `human` | 6 | 6 | `hitl-mode` 1, `automate-me`, `bro`, `create-verification-skill`, `principle-verify-it-works`, `teach` |
 | `person` | 3 | 1 | `teach` |
 | `reader` | 8 | 6 | Mostly `technical-writing` |
 | `learner` | 1 | 1 | `technical-writing` |
@@ -77,7 +76,7 @@ Fix: keep `operator` only in the statechart family and define it in the base. Re
 
 Files: `hitl-mode`, `automate-me`, `create-verification-skill`, `principle-verify-it-works`, `teach`.
 
-Effort: 9 replacements in 5 files.
+Effort: 8 replacements in 5 files.
 
 ### P0. `pass` is both a routine and a success
 
@@ -121,16 +120,16 @@ Effort: 7 edits. Soft rule, not in the hard check.
 
 | Term | Count | Canonical use |
 |---|---:|---|
-| `check` | 56 | One comparison or execution that can pass or fail |
+| `check` | 58 | One comparison or execution that can pass or fail |
 | `verification` | 40 | The discipline or a project-local skill |
 | `test` | 25 | An automated check of code behavior |
-| `verify` | 16 | Establish a claim by observing the real thing |
+| `verify` | 17 | Establish a claim by observing the real thing |
 | `proof` | 15 | Formal proof only |
 | `confirm` | 8 | Repeat a check to remove doubt |
 | `prove` | 7 | Formal proof only |
 | `validate` | 1 | Reject malformed data at a boundary |
 
-The canonical umbrella `verify` appears one quarter as often as `check`. Two uses are actively misleading:
+The canonical umbrella `verify` appears about one third as often as `check`. Two uses are actively misleading:
 
 - The old `principle-prove-it-works`, now `principle-verify-it-works`, meant "run the feature and read the value", not "prove a theorem". Its body already says `Verify every output`.
 - `create-verification-skill` says `prove UI/CLI/service behavior` and `proves it works`, but the skill drives the app and captures evidence. That is verification, not proof.
@@ -153,7 +152,7 @@ Resolved in this pass. All 16 H1s are sentence case, including the renamed princ
 ### P0. The corpus breaks its own unslop rules
 
 - There were 31 em dashes in 6 skills: `maintain-verification-skill` 11, `socratic-tutor` 9, `statechart` 5, `create-verification-skill` 4, `statechart-coyote` 1, `statechart-spin` 1. This pass removed all of them, plus one in the `create-verification-skill` description that the checker does not scan.
-- 41 semicolons remain in 10 skills. `technical-writing` says use periods. This is still a soft failure.
+- 40 semicolons remain in 10 skills. `technical-writing` says use periods. This is still a soft failure.
 - `create-verification-skill` uses `scaffolding`, which `unslop` rule 26 lists as an abstract metaphor noun.
 - `bro` uses `simply`, which `technical-writing` bans in procedures.
 
@@ -163,14 +162,13 @@ Fix: the em dashes are gone. The two banned words and the semicolons remain for 
 
 ### P1. Skill taxonomy is undefined
 
-`skill` appears 108 times, `agent` 21, `mode` 17, `engine` 14, `base` 13. The corpus also uses `leaf skill`, `verify skill`, `project-local skill`, `generated skill`, and `child`. None are defined.
+`skill` appears 108 times, `agent` 21, `mode` 16, `engine` 14, `base` 13. The corpus also uses `verify skill`, `project-local skill`, `generated skill`, and `child`. None are defined.
 
-- `leaf skill` appears in `hitl-mode` and `README.md`. It means a principle.
 - `verify skill` appears 9 times in 3 skills. It means a verification skill.
 - `child` appears in `maintain-verification-skill` for a subagent.
 - `generated skill` and `project-local skill` are used for the same thing.
 
-Fix: use the seven-term taxonomy in `LANGUAGE.md`: skill, mode skill, principle, base skill, engine skill, project-local skill, verification skill. Replace `leaf` with `principle`, `verify skill` with `verification skill`, and `child` with `subagent`.
+Fix: use the seven-term taxonomy in `LANGUAGE.md`: skill, mode skill, principle, base skill, engine skill, project-local skill, verification skill. Replace `verify skill` with `verification skill`, and `child` with `subagent`.
 
 ### P1. Evidence words overlap
 
@@ -225,17 +223,17 @@ Counts are body prose only. Descriptions are excluded here and included in the k
 
 | Family | Top forms |
 |---|---|
-| Person noun | user 73, operator 19, reader 8, human 7, person 3, users 2, learner 1 |
-| Verify | check 56, verification 40, test 25, verify 16, proof 15, checks 14, confirm 8, prove 7 |
+| Person noun | user 75, operator 18, reader 8, human 6, person 3, users 2, learner 1 |
+| Verify | check 58, verification 40, test 25, verify 17, proof 15, checks 14, confirm 8, prove 7 |
 | Finding | bug 22, drift 14, fails 12, failure 11, failed 8, gap 7, findings 5 |
-| Evidence | evidence 32, result 22, output 16, proof 15, artifact 4, results 2, artifacts 2 |
-| Work item | question 18, questions 15, description 10, task 4, instructions 6, goal 6, prompt 4, request 3 |
+| Evidence | evidence 34, result 23, output 16, proof 15, artifact 4, results 2, artifacts 2 |
+| Work item | question 18, questions 15, description 10, task 8, instructions 6, goal 6, prompt 4, request 3 |
 | Code container | code 101, repo 18, project 11, codebase 5, checkout 3, workspace 2, repository 2 |
-| Skill kind | skill 108, agent 21, mode 17, engine 14, skills 13, base 13, subagent 5 |
+| Skill kind | skill 108, agent 21, mode 16, engine 14, skills 13, base 13, subagent 5 |
 | Run | run 81, pass 25, runs 23, session 10, passes 6, iteration 2 |
 | Report | state 65, say 34, report 24, states 23, tell 15, hand off 7, present 4 |
-| Change | change 44, fix 27, changed 16, changes 11, update 11, edit 10, diff 6 |
-| Measure | number 12, performance 6, measured 5, benchmark 2, measure 2, metric 1 |
+| Change | change 46, fix 27, changed 16, changes 11, update 11, edit 10, diff 6 |
+| Measure | number 13, performance 7, measured 5, benchmark 2, measure 2, measurement 3, metric 3 |
 | Formal | model 42, property 21, verifier 8, theorem 7, invariant 5, checker 5 |
 
 ## Keyword fingerprints
@@ -264,6 +262,7 @@ The six most distinctive terms per skill after removing corpus-wide common words
 | `principle-laziness-protocol` | solves, smallest, diff, problem, evaluating, abstractions |
 | `principle-make-operations-idempotent` | previous, wherever, converge, temporary, run, stopped |
 | `principle-verify-it-works` | inspect, compiles, actual, script, output, feature |
+| `principle-make-the-claim-checkable` | claim, settle, measurement, task, observation, checkable |
 | `principle-separate-before-serializing-shared-state` | shared, object, key, might, structurally, writer |
 | `principle-sequence-verifiable-units` | units, similar, verifiable, edits, order, work |
 | `principle-subtract-before-you-add` | validators, stub, simpler, speculative, remove, redundant |
@@ -302,13 +301,13 @@ Two fingerprints reveal a label problem. `teach` is labeled "teach through `how`
 2. `principle-prove-it-works` is now `principle-verify-it-works`.
 3. Headings are sentence case.
 
-**Phase 1, safe formatting, done.** All 16 H1s, 14 slash references, and 32 em dashes are fixed. The check fell from 49 to 14.
+**Phase 1, safe formatting, done.** All 16 H1s, 14 slash references, and 32 em dashes are fixed. The check fell from 49 to 13.
 
-**Phase 2, term pass, remaining.** Replace 9 human and person uses, 3 `verify skill`, 2 `real artifact`, 2 `pass` nouns, and 1 `leaf skill`. Then apply the evidence nouns, `variance` for benchmark drift, the description patterns, the rule/property mapping, and the code container split.
+**Phase 2, term pass, remaining.** Replace 8 human and person uses, 3 `verify skill`, 2 `real artifact`, and 2 `pass` nouns. Then apply the evidence nouns, `variance` for benchmark drift, the description patterns, the rule/property mapping, and the code container split.
 
 **Phase 3, P2.** Task/prompt/request, `name: hitl-mode`, and `verified-unreachable`.
 
-**Target.** `node language/analyze.mjs --check` exits 0. The manual score in `LANGUAGE.md` is 22 or higher for every skill. The 41 semicolons are a separate soft pass.
+**Target.** `node language/analyze.mjs --check` exits 0. The manual score in `LANGUAGE.md` is 22 or higher for every skill. The 40 semicolons are a separate soft pass.
 
 ## Re-run
 
@@ -317,6 +316,6 @@ node language/analyze.mjs
 node language/analyze.mjs --check
 ```
 
-`--check` exits 1 while a hard-rule violation remains. It currently reports 14. To change a label, edit `language/labels.json` and re-run. To change a canonical term, edit `language/LANGUAGE.md`, then update the checker in `language/analyze.mjs` so the rule and the base stay in step.
+`--check` exits 1 while a hard-rule violation remains. It currently reports 13. To change a label, edit `language/labels.json` and re-run. To change a canonical term, edit `language/LANGUAGE.md`, then update the checker in `language/analyze.mjs` so the rule and the base stay in step.
 
-The checker covers the rules that can be detected without judgment: person nouns, em dashes, heading case, slash references, `real artifact`, `verify skill`, `leaf skill`, and `## Pass`. It does not cover `state` as a verb, `pass` in the statechart engines, or the description patterns. Those stay in the manual score. `operator` is allowed in skills whose names start with `statechart`.
+The checker covers the rules that can be detected without judgment: person nouns, em dashes, heading case, slash references, `real artifact`, `verify skill`, and `## Pass`. It does not cover `state` as a verb, `pass` in the statechart engines, or the description patterns. Those stay in the manual score. `operator` is allowed in skills whose names start with `statechart`.

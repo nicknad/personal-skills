@@ -8,12 +8,25 @@ disable-model-invocation: true
 
 Audits a Lean 4 proof and draws what it found. The CLI, evidence tree, exit codes, replay, and rendering rules are in the `statechart` base skill. `<skill dir>` below is that base skill's directory. Lean is its own mode, not a concurrency engine.
 
+## Where it runs
+
+Primary execution is the `statechart-lean:4.34.1` Docker image. It carries Node 24 and the pinned Lean v4.34.1 toolchain. Do not install Lean on the host for normal use.
+
+Build the image once per machine, then run from the directory that holds the Lean file:
+
+```powershell
+docker build -f "<skill dir>\docker\lean.Dockerfile" -t statechart-lean:4.34.1 "<skill dir>\docker"
+<skill dir>\docker\run.ps1 -Engine lean Foo.lean MyTheorem --out out-lean
+```
+
+On macOS or Linux, use `<skill dir>/docker/run.sh lean Foo.lean MyTheorem --out out-lean`. The runner mounts `<skill dir>` read-only at `/skill` and the current directory at `/work`. Pass paths relative to the current directory; a Windows path such as `C:\work\Foo.lean` does not exist inside the container.
+
 ## Run
 
 Run against a `.lean` file pinned to Lean `v4.34.1`, or a standalone `.lean` file with no `lean-toolchain`:
 
 ```sh
-<skill dir>/scripts/statechart FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]
+<skill dir>/docker/run.ps1 -Engine lean FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]
 ```
 
 - `THEOREM` takes a full declaration name or a unique dotted suffix in `FILE.lean`. Unsafe declarations and non-theorem definitions exit 2.
@@ -21,8 +34,8 @@ Run against a `.lean` file pinned to Lean `v4.34.1`, or a standalone `.lean` fil
 - `--view FILE` applies a plain-English view module to `lemmas.mmd` and `proof.mmd`.
 - `--tactics` shows raw Lean tactic lines inside `proof.mmd` boxes.
 - `--config` applies only to TLA+ specs and exits 2 on `.lean` inputs.
-- Toolchain lookup checks `LEAN_SYSROOT`, then `lean` and `lake` on `PATH` from the package root, then a pinned `mise` `http:lean` install for `v4.34.1`. Every resolved binary must report `v4.34.1`. Any other pin or version exits 2.
-- Runs on a Lake package call `lake setup-file` in place. `lake setup-file` writes the gitignored `.lake/` folder and may create `lake-manifest.json` when the package has none. Copy the Lake package into a temporary folder first so `.lake/` stays out of your checkout.
+- The image sets `LEAN_SYSROOT` to the pinned `v4.34.1` toolchain. Host fallback checks `LEAN_SYSROOT`, then `lean` and `lake` on `PATH` from the package root, then a pinned `mise` `http:lean` install for `v4.34.1`. Every resolved binary must report `v4.34.1`. Any other pin or version exits 2.
+- Runs on a Lake package call `lake setup-file` in place. `lake setup-file` writes the gitignored `.lake/` folder and may create `lake-manifest.json` when the package has none. Copy the Lake package into a temporary folder first so `.lake/` stays out of your checkout. Inside the container, that folder must be under the mounted `/work` directory.
 
 ## What one run writes
 
@@ -71,3 +84,4 @@ Give the operator each chart, its Mermaid text, and the command to regenerate th
 - `../statechart/references/evidence.md`
 - `../statechart/references/engines.md`
 - `../statechart/references/render.md`
+- `../statechart/docker/README.md`

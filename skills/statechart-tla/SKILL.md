@@ -8,15 +8,36 @@ disable-model-invocation: true
 
 Writes and reads the TLA+ product. The CLI, evidence tree, exit codes, replay, and rendering rules are in the `statechart` base skill. `<skill dir>` below is that base skill's directory.
 
+## Where it runs
+
+Primary execution is the `statechart-tla:1.7.4` Docker image. It carries Node 24, Temurin JDK 25, and tla2tools 1.7.4. Do not install TLC on the host for normal use.
+
+Build the image once per machine, then run from the directory that holds the spec:
+
+```powershell
+docker build -f "<skill dir>\docker\tla.Dockerfile" -t statechart-tla:1.7.4 "<skill dir>\docker"
+<skill dir>\docker\run.ps1 -Engine tla Spec.tla --config Spec.cfg --out out-tla
+```
+
+On macOS or Linux, use `<skill dir>/docker/run.sh tla Spec.tla --config Spec.cfg --out out-tla`. The runner mounts `<skill dir>` read-only at `/skill` and the current directory at `/work`. Pass paths relative to the current directory; do not pass a Windows path such as `C:\work\Spec.tla`, because that path does not exist inside the container.
+
 ## Run
 
 Work in a scratch folder outside the repo, write a TLA+ spec and its config, and run:
 
 ```sh
+<skill dir>/docker/run.ps1 -Engine tla SPEC.tla [--config FILE] [--view FILE] [--out DIR]
+```
+
+The image has TLC and Java; it does not install anything at run time. `--tactics` applies only to `.lean` files and exits 2 on `.tla` inputs. Point `--out` at a scratch folder outside the repo.
+
+Host fallback, only when Docker is unavailable:
+
+```sh
 <skill dir>/scripts/statechart SPEC.tla [--config FILE] [--view FILE] [--out DIR]
 ```
 
-The first TLA+ run installs TLC and Java with mise and needs network access. `--tactics` applies only to `.lean` files and exits 2 on `.tla` inputs. Point `--out` at a scratch folder outside the repo.
+The first host run installs TLC and Java with mise and needs network access.
 
 ## Write the spec
 
@@ -81,4 +102,5 @@ When a TLA+ model describes code, replay each bug path against the real code as 
 - `../statechart/references/evidence.md`
 - `../statechart/references/engines.md`
 - `../statechart/references/render.md`
+- `../statechart/docker/README.md`
 - `../statechart/example/cache-db-race/`

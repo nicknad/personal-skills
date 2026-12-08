@@ -4,7 +4,7 @@ The shared vocabulary and voice for the skills in this repo. Use it to judge whe
 
 This base governs the prose in `skills/*/SKILL.md` and the skill descriptions in frontmatter. It does not govern product UI copy, code identifiers, or quoted material.
 
-The visual atlas is in `language/skill-map.html`. It groups the skills by cluster, tone, use case, and problem, and draws the explicit and lexical relations between them. The vocabulary flower is in `language/group-circles.html`. It shows each cluster as an overlapping circle with its keywords, synonyms, and shared terms.
+The visual atlas is in `language/skill-map.html`. It groups the skills by cluster, tone, use case, and problem, and draws the explicit and lexical relations between them. The vocabulary flower is in `language/group-circles.html`. It shows each cluster as an overlapping circle with its keywords, synonyms, and shared terms. The ticket lifecycle is in `language/ticket-lifecycle.html`. It maps the current skills and keywords onto seven states and five branches.
 
 If a skill conflicts with this base, the base wins for a shared term. A skill may add a domain term, but it must define that term on first use.
 
@@ -46,6 +46,7 @@ Every skill gets one layer, one job, one audience, and one voice.
 | `principle-fix-root-causes` | thinking | Fix the first place the system went wrong, not the symptom. | agent | advisory |
 | `principle-foundational-thinking` | thinking | Choose core types and data structures before writing logic. | agent | advisory |
 | `principle-laziness-protocol` | thinking | Make the smallest change and delete before adding. | agent | advisory |
+| `principle-make-the-claim-checkable` | thinking | Make the claim and its evidence explicit before accepting a task. | agent | advisory |
 | `principle-make-operations-idempotent` | thinking | Make state-changing operations converge from any stopping point. | agent | advisory |
 | `principle-separate-before-serializing-shared-state` | thinking | Give each concurrent actor its own state before adding serialization. | agent | advisory |
 | `principle-sequence-verifiable-units` | thinking | Break work into small units that each end in a checkable state. | agent | advisory |
@@ -65,7 +66,7 @@ Every skill gets one layer, one job, one audience, and one voice.
 | `statechart-coyote` | model-checking | Test .NET concurrency under Coyote's scheduler and replay failures. | agent | imperative |
 | `statechart-spin` | model-checking | Check a Promela model with Spin and name counterexample steps. | agent | imperative |
 
-Layer sizes: 2 mode, 2 measurement, 5 explanation, 14 thinking, 3 writing, 6 verification, 5 model-checking.
+Layer sizes: 2 mode, 2 measurement, 5 explanation, 15 thinking, 3 writing, 6 verification, 5 model-checking.
 
 ## Canonical terms
 
@@ -239,12 +240,17 @@ A hard rule is a 0 on any of checks 1, 2, 5, 7, 9, or 10. Fix a hard rule before
 - `enrichment.json`: tone, use case, cluster, challenge, and problem for every skill.
 - `relations.json`: explicit calls, governs, loads, and handoff edges.
 - `group-keywords.json`: group keywords, synonyms, and pairwise overlaps.
+- `ticket-lifecycle.json`: lifecycle states, skills, keywords, and transitions.
 - `analyze.mjs`: measures the corpus and checks the hard rules.
 - `build-map.mjs`: joins the label files and writes the atlas.
 - `build-circles.mjs`: writes the overlapping-circle vocabulary page.
+- `build-lifecycle.mjs`: writes the ticket lifecycle page.
+- `build-lifecycle.test.mjs`: node:test guards for the lifecycle build.
 - `language-data.json`: generated counts, variants, and per-skill terms.
 - `skill-map.html`: the visual atlas.
 - `group-circles.html`: the group vocabulary flower.
+- `ticket-lifecycle.html`: the ticket lifecycle map.
+- `proposals/TELEMETRY.md`: the draft telemetry skills proposal.
 
 ## Decisions
 

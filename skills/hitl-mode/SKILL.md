@@ -21,7 +21,7 @@ At a checkpoint, state the decision, give two or three options with the tradeoff
 
 ## Default policy
 
-Between checkpoints, five principles govern every batch. Read the leaf skill before you apply one.
+Between checkpoints, five principles govern every batch. Read the principle before you apply one.
 
 - `principle-laziness-protocol`: refactoring, sizing a diff, or tempted to add a layer. Take the smallest change. Delete before adding.
 - `principle-foundational-thinking`: before logic. Choose the core types and data structures first.
@@ -33,8 +33,9 @@ The Moves and Evidence sections apply the last two.
 
 ## Conditional principles
 
-Ten more principles are available. A context does not trigger one; a precondition does. Load the leaf when its condition is true, not by default.
+Eleven more principles are available. A context does not trigger one; a precondition does. Load the principle when its condition is true, not by default.
 
+- `principle-make-the-claim-checkable`: triaging a task or accepting a change. Write the claim and the evidence that would settle it before starting.
 - `principle-encode-the-domain`: writing stateful or branchy code, or a repeated shape assumption. Encode the domain in a structure so invalid states are unrepresentable.
 - `principle-subtract-before-you-add`: sequencing an addition, refactor, or rewrite. Remove dead code and stubs before building.
 - `principle-boundary-discipline`: wiring validation, errors, or adapters. Guard the boundary, trust internal types, keep logic pure.
@@ -77,8 +78,8 @@ Ask only what the user owns: preference, scope, and irreversible tradeoffs. Find
 
 Record each user decision in the reply: the choice, the reason, and what it rules out. Read the log before proposing the next move.
 
-## Overrides
+## Blocking
 
-This mode overrides the usual "do not block on the human" default. Blocking at a declared checkpoint is the point.
+Blocking at a declared checkpoint is the point. Do not trade a checkpoint for unblocked progress.
 
 The default and conditional principles above still govern every claim and every batch.

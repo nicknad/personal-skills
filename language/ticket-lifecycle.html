@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket lifecycle</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --panel: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+    --accent: #2563eb;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 10px 26px rgba(15, 23, 42, .06);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(246, 248, 251, .9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
+  .brand {
+    display: flex; align-items: baseline; gap: 10px; white-space: nowrap;
+    color: inherit; text-decoration: none; flex: 0 0 auto;
+  }
+  .brand strong { font-size: 19px; letter-spacing: -.02em; }
+  .brand span { color: var(--muted); font-size: 12px; }
+  nav.nav { display: flex; gap: 4px; align-items: center; flex: 1 1 auto; min-width: 0; justify-content: flex-end; overflow-x: auto; scrollbar-width: none; }
+  nav.nav::-webkit-scrollbar { display: none; }
+  .nav-link {
+    border: 0; background: transparent; color: var(--muted); text-decoration: none;
+    padding: 8px 12px; border-radius: 999px; cursor: pointer; font: inherit;
+    font-size: 13px; font-weight: 650; white-space: nowrap;
+  }
+  .nav-link:hover { color: var(--ink); background: #eef2f7; }
+  .nav-link.current, .nav-link.active { color: var(--ink); background: var(--panel); box-shadow: var(--shadow); }
+  main { padding: 28px 0 64px; }
+  .hero { margin: 4px 0 20px; }
+  .hero h1 { margin: 0 0 7px; font-size: clamp(28px, 4vw, 44px); letter-spacing: -.035em; line-height: 1.05; }
+  .hero p { margin: 0; max-width: 850px; color: var(--muted); font-size: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 15px; box-shadow: var(--shadow); }
+  .kpi .n { font-size: 25px; font-weight: 760; letter-spacing: -.03em; line-height: 1; }
+  .kpi .l { color: var(--muted); font-size: 10.5px; margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+  .panel h2 { margin: 0 0 4px; font-size: 15px; letter-spacing: -.01em; }
+  .panel .sub { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+  #topology { display: block; width: 100%; height: auto; }
+  .topo-node { cursor: pointer; }
+  .topo-node rect { transition: fill .14s ease, stroke .14s ease; }
+  .topo-node:hover rect { fill: #eff6ff; stroke: var(--accent); }
+  .topo-node.active rect { fill: #dbeafe; stroke: var(--accent); stroke-width: 2; }
+  .topo-node text { pointer-events: none; }
+  .topo-name { font-size: 11px; font-weight: 750; fill: #0f172a; text-anchor: middle; }
+  .topo-meta { font-size: 8.5px; fill: #64748b; text-anchor: middle; }
+  .note { margin: 12px 0 18px; padding: 12px 14px; border-left: 3px solid var(--accent); background: #eff6ff; color: #1e3a8a; font-size: 12.5px; border-radius: 0 12px 12px 0; }
+  .spine-flow { margin-top: 16px; }
+  .stage-row { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; align-items: start; }
+  .stage-row.no-branch { grid-template-columns: 1fr; }
+  .stage-card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 17px 19px; box-shadow: var(--shadow); border-left: 4px solid var(--accent);
+    scroll-margin-top: 90px; transition: box-shadow .2s ease, border-color .2s ease;
+  }
+  .stage-card.flash { box-shadow: 0 0 0 4px #dbeafe, var(--shadow); border-color: var(--accent); }
+  .stage-card.branch { border-left: 4px dashed #f59e0b; background: #fffdf8; }
+  .stage-head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .stage-head .index {
+    width: 25px; height: 25px; border-radius: 8px; background: #0f172a; color: #fff;
+    font-size: 11px; font-weight: 750; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .stage-card.branch .stage-head .index { background: #b45309; }
+  .stage-head h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+  .badge { border: 1px solid var(--line); background: #f8fafc; color: var(--muted); border-radius: 999px; padding: 2px 7px; font-size: 9.5px; font-weight: 750; text-transform: uppercase; letter-spacing: .05em; }
+  .badge.branch { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+  .badge.parent { background: #f1f5f9; }
+  .stage-summary { margin: 7px 0 12px; color: #334155; font-size: 12.5px; }
+  .block { margin-top: 11px; }
+  .block-head { display: flex; align-items: baseline; gap: 7px; margin-bottom: 6px; }
+  .block-head h3 { margin: 0; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+  .block-head .count { color: var(--muted); font-size: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .skill-chip, .kw-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    border: 1px solid var(--line); border-radius: 8px; padding: 3px 7px;
+    font-size: 10.5px; font-weight: 650; color: #334155; background: #f8fafc;
+  }
+  .skill-chip { border-left: 3px solid var(--line-strong); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10px; }
+  .skill-chip i { width: 6px; height: 6px; border-radius: 50%; flex: 0 0 auto; }
+  .skill-chip b, .kw-chip b { font-size: 9px; font-weight: 800; color: #1d4ed8; background: #dbeafe; border-radius: 999px; padding: 0 4px; }
+  .kw-chip { background: #ffffff; }
+  .flow { margin-top: 12px; padding-top: 9px; border-top: 1px solid #f1f5f9; color: var(--muted); font-size: 10.5px; }
+  .flow span { display: inline-block; margin-right: 12px; }
+  .flow b { color: #334155; }
+  .spine-arrow { display: flex; align-items: center; gap: 8px; padding: 7px 0 7px 18px; color: var(--muted); font-size: 10px; }
+  .spine-arrow .line { width: 2px; height: 20px; background: var(--line-strong); }
+  .spine-arrow .label { font-weight: 650; color: #475569; }
+  .branch-stack { display: grid; gap: 10px; }
+  .branch-stack .stage-card { padding: 14px 15px; }
+  .branch-stack .stage-head h2 { font-size: 15px; }
+  .branch-stack .stage-summary { font-size: 11.5px; }
+  .reuse-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+  .reuse-row { display: grid; grid-template-columns: minmax(0, 220px) 44px 1fr; gap: 8px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; }
+  .reuse-row:last-child { border-bottom: 0; }
+  .reuse-row .name { font-weight: 700; }
+  .reuse-row .name.mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10.5px; }
+  .reuse-row .count { color: #1d4ed8; font-weight: 800; font-size: 10px; }
+  .reuse-row .where { color: var(--muted); font-size: 10.5px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 14px; color: var(--muted); font-size: 11px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  footer { color: var(--muted); font-size: 11px; padding-top: 22px; border-top: 1px solid var(--line); margin-top: 28px; }
+  @media (max-width: 1000px) {
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .stage-row { grid-template-columns: 1fr; }
+    .branch-stack { margin-left: 22px; }
+    .reuse-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .top-inner { gap: 12px; }
+    .brand span { display: none; }
+    .brand strong { font-size: 17px; }
+    nav.nav { justify-content: flex-start; gap: 2px; }
+    .nav-link { padding: 7px 8px; font-size: 12px; }
+  }
+  @media (max-width: 620px) {
+    .wrap { width: min(100% - 24px, 1240px); }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .reuse-row { grid-template-columns: 1fr 40px; }
+    .reuse-row .where { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="skill-map.html"><strong>Ticket lifecycle</strong><span>states, skills, and keywords</span></a>
+    <nav class="nav" aria-label="Visualizations">
+      <a class="nav-link" href="skill-map.html">Atlas</a>
+      <a class="nav-link" href="group-circles.html">Circles</a>
+      <a class="nav-link current" href="ticket-lifecycle.html" aria-current="page">Lifecycle</a>
+      <a class="nav-link" href="AUDIT.md">Audit</a>
+      <a class="nav-link" href="LANGUAGE.md">Language base</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>One ticket, seven states</h1>
+    <p>Each state shows the skills and keywords that fire there. A skill or keyword can appear in more than one state. The <b>×N</b> badge means it repeats, and the reuse panels at the bottom list every repeat.</p>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="panel">
+    <h2>State map</h2>
+    <p class="sub">Click a state to jump to its card. Branches sit under the state they leave and return to.</p>
+    <svg id="topology" viewBox="0 0 1200 300" role="img" aria-label="Ticket lifecycle state map"></svg>
+  </div>
+
+  <div class="note">A state is a moment in the ticket, not a partition of the corpus. Skills and keywords repeat by design. This page uses the current 38 skills. The proposed telemetry skills are drafted in <code>proposals/TELEMETRY.md</code> and are not included.</div>
+
+  <div class="spine-flow" id="board"></div>
+
+  <div class="reuse-grid">
+    <div class="panel">
+      <h2>Skills used more than once</h2>
+      <p class="sub">A repeated skill is a load-bearing piece of the lifecycle.</p>
+      <div id="reuseSkills"></div>
+    </div>
+    <div class="panel">
+      <h2>Keywords used more than once</h2>
+      <p class="sub">Repeated words show where the same concern returns.</p>
+      <div id="reuseKeywords"></div>
+    </div>
+  </div>
+
+  <div class="legend" id="legend"></div>
+
+  <footer>Generated by <code>node language/build-lifecycle.mjs</code>. The atlas is <a href="skill-map.html">skill-map.html</a>. The vocabulary flower is <a href="group-circles.html">group-circles.html</a>.</footer>
+</main>
+
+<script>
+const DATA = {"totals":{"states":12,"spine":7,"branches":5,"skills":38,"keywords":57,"repeatedSkills":23,"repeatedKeywords":14},"states":[{"id":"intake","name":"Intake","kind":"state","summary":"The request arrives. Restate it, name the context, and check the terms before judging it.","skills":["how","bro","ubiquitous-language"],"keywords":["request","goal","context","terms","restate","audience"],"parentName":null,"skillMeta":[{"id":"how","cluster":"explain","clusterName":"Explain","color":"#ec4899","tone":"explanatory","useCase":"explain","job":"Explain how a subsystem works and where code belongs.","layer":"explanation"},{"id":"bro","cluster":"explain","clusterName":"Explain","color":"#ec4899","tone":"explanatory","useCase":"explain","job":"Restate the last reply in plain language.","layer":"explanation"},{"id":"ubiquitous-language","cluster":"write","clusterName":"Write","color":"#64748b","tone":"directive","useCase":"write","job":"Build and sharpen the project's glossary and ADRs.","layer":"writing"}],"transitions":[{"from":"intake","to":"triage","label":"request","fromName":"Intake","toName":"Triage"}]},{"id":"triage","name":"Triage","kind":"state","summary":"Decide whether the request is clear, worth doing, checkable, and small enough to frame.","skills":["sharpen","principle-make-the-claim-checkable","reframe","principle-attack-the-premise"],"keywords":["scope","clarity","claim","evidence","check","measurement","effect","premise","decision"],"parentName":null,"skillMeta":[{"id":"sharpen","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"directive","useCase":"plan","job":"Deepen a task and rewrite the prompt to ask for the deeper version.","layer":"thinking"},{"id":"principle-make-the-claim-checkable","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"advisory","useCase":"plan","job":"Make the claim and its evidence explicit before accepting a task.","layer":"thinking"},{"id":"reframe","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"directive","useCase":"plan","job":"Name the expert terms for what the user is building and rewrite the description.","layer":"thinking"},{"id":"principle-attack-the-premise","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"advisory","useCase":"plan","job":"Test the premise shared by failed fixes before writing another fix.","layer":"thinking"}],"transitions":[{"from":"intake","to":"triage","label":"request","fromName":"Intake","toName":"Triage"},{"from":"triage","to":"needs-info","label":"unclear","fromName":"Triage","toName":"NeedsInfo"},{"from":"needs-info","to":"triage","label":"answered","fromName":"NeedsInfo","toName":"Triage"},{"from":"triage","to":"frame","label":"clear","fromName":"Triage","toName":"Frame"},{"from":"reopened","to":"triage","label":"retriage","fromName":"Reopened","toName":"Triage"}]},{"id":"needs-info","name":"NeedsInfo","kind":"branch","parent":"triage","summary":"The request is missing a fact, a term, or a decision. Ask only what the user owns.","skills":["how","reframe","ubiquitous-language","sharpen"],"keywords":["question","context","terms","assumption","gap"],"parentName":"Triage","skillMeta":[{"id":"how","cluster":"explain","clusterName":"Explain","color":"#ec4899","tone":"explanatory","useCase":"explain","job":"Explain how a subsystem works and where code belongs.","layer":"explanation"},{"id":"reframe","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"directive","useCase":"plan","job":"Name the expert terms for what the user is building and rewrite the description.","layer":"thinking"},{"id":"ubiquitous-language","cluster":"write","clusterName":"Write","color":"#64748b","tone":"directive","useCase":"write","job":"Build and sharpen the project's glossary and ADRs.","layer":"writing"},{"id":"sharpen","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"directive","useCase":"plan","job":"Deepen a task and rewrite the prompt to ask for the deeper version.","layer":"thinking"}],"transitions":[{"from":"triage","to":"needs-info","label":"unclear","fromName":"Triage","toName":"NeedsInfo"},{"from":"needs-info","to":"triage","label":"answered","fromName":"NeedsInfo","toName":"Triage"}]},{"id":"frame","name":"Frame","kind":"state","summary":"Define the problem, the data shape, the option space, and the decision the work serves.","skills":["sharpen","reframe","principle-foundational-thinking","principle-exhaust-the-design-space","principle-subtract-before-you-add","principle-sequence-verifiable-units","principle-encode-the-domain","ubiquitous-language"],"keywords":["problem","scope","structure","design","sequence","subtraction","metric","decision"],"parentName":null,"skillMeta":[{"id":"sharpen","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"directive","useCase":"plan","job":"Deepen a task and rewrite the prompt to ask for the deeper version.","layer":"thinking"},{"id":"reframe","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"directive","useCase":"plan","job":"Name the expert terms for what the user is building and rewrite the description.","layer":"thinking"},{"id":"principle-foundational-thinking","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"advisory","useCase":"plan","job":"Choose core types and data structures before writing logic.","layer":"thinking"},{"id":"principle-exhaust-the-design-space","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"advisory","useCase":"plan","job":"Prototype competing designs before committing to a novel one.","layer":"thinking"},{"id":"principle-subtract-before-you-add","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"advisory","useCase":"plan","job":"Remove dead code and speculative machinery before building.","layer":"thinking"},{"id":"principle-sequence-verifiable-units","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"advisory","useCase":"plan","job":"Break work into small units that each end in a checkable state.","layer":"thinking"},{"id":"principle-encode-the-domain","cluster":"build","clusterName":"Build","color":"#10b981","tone":"advisory","useCase":"code","job":"Encode the domain in a structure that makes invalid states unrepresentable.","layer":"thinking"},{"id":"ubiquitous-language","cluster":"write","clusterName":"Write","color":"#64748b","tone":"directive","useCase":"write","job":"Build and sharpen the project's glossary and ADRs.","layer":"writing"}],"transitions":[{"from":"triage","to":"frame","label":"clear","fromName":"Triage","toName":"Frame"},{"from":"frame","to":"spike","label":"novel choice","fromName":"Frame","toName":"Spike"},{"from":"spike","to":"frame","label":"learned","fromName":"Spike","toName":"Frame"},{"from":"frame","to":"build","label":"scoped","fromName":"Frame","toName":"Build"}]},{"id":"spike","name":"Spike","kind":"branch","parent":"frame","summary":"A novel choice needs evidence. Prototype the options, then return to the frame.","skills":["principle-exhaust-the-design-space","principle-attack-the-premise","principle-foundational-thinking","reframe"],"keywords":["option","prototype","premise","tradeoff","evidence","design"],"parentName":"Frame","skillMeta":[{"id":"principle-exhaust-the-design-space","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"advisory","useCase":"plan","job":"Prototype competing designs before committing to a novel one.","layer":"thinking"},{"id":"principle-attack-the-premise","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"advisory","useCase":"plan","job":"Test the premise shared by failed fixes before writing another fix.","layer":"thinking"},{"id":"principle-foundational-thinking","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"advisory","useCase":"plan","job":"Choose core types and data structures before writing logic.","layer":"thinking"},{"id":"reframe","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"directive","useCase":"plan","job":"Name the expert terms for what the user is building and rewrite the description.","layer":"thinking"}],"transitions":[{"from":"frame","to":"spike","label":"novel choice","fromName":"Frame","toName":"Spike"},{"from":"spike","to":"frame","label":"learned","fromName":"Spike","toName":"Frame"}]},{"id":"build","name":"Build","kind":"state","summary":"Implement in small checkable units. Guard the boundary, encode the domain, and keep the diff small.","skills":["hitl-mode","principle-laziness-protocol","principle-boundary-discipline","principle-encode-the-domain","principle-make-operations-idempotent","principle-separate-before-serializing-shared-state","principle-fix-root-causes","principle-sequence-verifiable-units","principle-encode-lessons-in-structure"],"keywords":["boundary","state","domain","structure","smallest","idempotent","unit","check"],"parentName":null,"skillMeta":[{"id":"hitl-mode","cluster":"coordinate","clusterName":"Coordinate","color":"#7c3aed","tone":"orchestration","useCase":"coordinate","job":"Pair one verifiable move at a time and stop at declared checkpoints.","layer":"mode"},{"id":"principle-laziness-protocol","cluster":"build","clusterName":"Build","color":"#10b981","tone":"advisory","useCase":"code","job":"Make the smallest change and delete before adding.","layer":"thinking"},{"id":"principle-boundary-discipline","cluster":"build","clusterName":"Build","color":"#10b981","tone":"advisory","useCase":"code","job":"Guard data at system boundaries and trust internal types.","layer":"thinking"},{"id":"principle-encode-the-domain","cluster":"build","clusterName":"Build","color":"#10b981","tone":"advisory","useCase":"code","job":"Encode the domain in a structure that makes invalid states unrepresentable.","layer":"thinking"},{"id":"principle-make-operations-idempotent","cluster":"build","clusterName":"Build","color":"#10b981","tone":"advisory","useCase":"code","job":"Make state-changing operations converge from any stopping point.","layer":"thinking"},{"id":"principle-separate-before-serializing-shared-state","cluster":"build","clusterName":"Build","color":"#10b981","tone":"advisory","useCase":"code","job":"Give each concurrent actor its own state before adding serialization.","layer":"thinking"},{"id":"principle-fix-root-causes","cluster":"build","clusterName":"Build","color":"#10b981","tone":"advisory","useCase":"debug","job":"Fix the first place the system went wrong, not the symptom.","layer":"thinking"},{"id":"principle-sequence-verifiable-units","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"advisory","useCase":"plan","job":"Break work into small units that each end in a checkable state.","layer":"thinking"},{"id":"principle-encode-lessons-in-structure","cluster":"build","clusterName":"Build","color":"#10b981","tone":"advisory","useCase":"code","job":"Encode a recurring correction as a structural check.","layer":"thinking"}],"transitions":[{"from":"frame","to":"build","label":"scoped","fromName":"Frame","toName":"Build"},{"from":"build","to":"verify","label":"ready","fromName":"Build","toName":"Verify"},{"from":"debug","to":"build","label":"root cause fixed","fromName":"Debug","toName":"Build"},{"from":"rework","to":"build","label":"revised","fromName":"Rework","toName":"Build"}]},{"id":"verify","name":"Verify","kind":"state","summary":"Drive the real thing, check the behavior, measure the number, and model the hard cases.","skills":["create-verification-skill","create-formal-verification-skill","principle-verify-it-works","principle-test-behavior-not-implementation","benchmark-checklist","principle-explain-the-number","statechart","statechart-tla","statechart-lean","statechart-coyote","statechart-spin"],"keywords":["verify","test","proof","evidence","limiter","benchmark","counterexample","behavior","check"],"parentName":null,"skillMeta":[{"id":"create-verification-skill","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"procedural","useCase":"verify","job":"Generate a project-local skill that drives the app like a user.","layer":"verification"},{"id":"create-formal-verification-skill","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"procedural","useCase":"model","job":"Generate a project-local skill that formally verifies a property.","layer":"verification"},{"id":"principle-verify-it-works","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"advisory","useCase":"verify","job":"Check the real artifact before declaring the work done.","layer":"verification"},{"id":"principle-test-behavior-not-implementation","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"advisory","useCase":"verify","job":"Assert what callers can observe, not how the code is built.","layer":"verification"},{"id":"benchmark-checklist","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"diagnostic","useCase":"measure","job":"Vet a performance number before reporting or acting on it.","layer":"measurement"},{"id":"principle-explain-the-number","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"advisory","useCase":"measure","job":"Name the limiter before trusting or reporting a measured number.","layer":"measurement"},{"id":"statechart","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"reference","useCase":"model","job":"Provide the shared CLI, evidence contract, and engine routing.","layer":"model-checking"},{"id":"statechart-tla","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"procedural","useCase":"model","job":"Model a system in TLA+ and chart TLC's state graph.","layer":"model-checking"},{"id":"statechart-lean","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"procedural","useCase":"model","job":"Audit a Lean 4 proof and chart its dependencies.","layer":"model-checking"},{"id":"statechart-coyote","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"procedural","useCase":"model","job":"Test .NET concurrency under Coyote's scheduler and replay failures.","layer":"model-checking"},{"id":"statechart-spin","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"procedural","useCase":"model","job":"Check a Promela model with Spin and name counterexample steps.","layer":"model-checking"}],"transitions":[{"from":"build","to":"verify","label":"ready","fromName":"Build","toName":"Verify"},{"from":"verify","to":"debug","label":"failed","fromName":"Verify","toName":"Debug"},{"from":"verify","to":"review","label":"passed","fromName":"Verify","toName":"Review"}]},{"id":"debug","name":"Debug","kind":"branch","parent":"verify","summary":"A check failed. Reproduce it, find the first wrong decision, and fix the pattern.","skills":["principle-fix-root-causes","principle-attack-the-premise","how","why","benchmark-checklist","principle-explain-the-number","principle-verify-it-works"],"keywords":["root cause","symptom","premise","evidence","trace","limiter"],"parentName":"Verify","skillMeta":[{"id":"principle-fix-root-causes","cluster":"build","clusterName":"Build","color":"#10b981","tone":"advisory","useCase":"debug","job":"Fix the first place the system went wrong, not the symptom.","layer":"thinking"},{"id":"principle-attack-the-premise","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"advisory","useCase":"plan","job":"Test the premise shared by failed fixes before writing another fix.","layer":"thinking"},{"id":"how","cluster":"explain","clusterName":"Explain","color":"#ec4899","tone":"explanatory","useCase":"explain","job":"Explain how a subsystem works and where code belongs.","layer":"explanation"},{"id":"why","cluster":"explain","clusterName":"Explain","color":"#ec4899","tone":"explanatory","useCase":"explain","job":"Explain why the code is shaped this way, from the record.","layer":"explanation"},{"id":"benchmark-checklist","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"diagnostic","useCase":"measure","job":"Vet a performance number before reporting or acting on it.","layer":"measurement"},{"id":"principle-explain-the-number","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"advisory","useCase":"measure","job":"Name the limiter before trusting or reporting a measured number.","layer":"measurement"},{"id":"principle-verify-it-works","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"advisory","useCase":"verify","job":"Check the real artifact before declaring the work done.","layer":"verification"}],"transitions":[{"from":"verify","to":"debug","label":"failed","fromName":"Verify","toName":"Debug"},{"from":"debug","to":"build","label":"root cause fixed","fromName":"Debug","toName":"Build"}]},{"id":"review","name":"Review","kind":"state","summary":"Write the change up, explain the why, and make the diff easy to accept or reject.","skills":["technical-writing","unslop","ubiquitous-language","why","teach","how","bro","socratic-tutor","automate-me","hitl-mode","principle-encode-lessons-in-structure"],"keywords":["clarity","structure","docs","rationale","terms","explanation"],"parentName":null,"skillMeta":[{"id":"technical-writing","cluster":"write","clusterName":"Write","color":"#64748b","tone":"editorial","useCase":"write","job":"Apply a layered technical-writing standard to docs and PR prose.","layer":"writing"},{"id":"unslop","cluster":"write","clusterName":"Write","color":"#64748b","tone":"editorial","useCase":"write","job":"Cut AI tells from prose.","layer":"writing"},{"id":"ubiquitous-language","cluster":"write","clusterName":"Write","color":"#64748b","tone":"directive","useCase":"write","job":"Build and sharpen the project's glossary and ADRs.","layer":"writing"},{"id":"why","cluster":"explain","clusterName":"Explain","color":"#ec4899","tone":"explanatory","useCase":"explain","job":"Explain why the code is shaped this way, from the record.","layer":"explanation"},{"id":"teach","cluster":"explain","clusterName":"Explain","color":"#ec4899","tone":"pedagogical","useCase":"explain","job":"Teach a body of work through the how and why skills.","layer":"explanation"},{"id":"how","cluster":"explain","clusterName":"Explain","color":"#ec4899","tone":"explanatory","useCase":"explain","job":"Explain how a subsystem works and where code belongs.","layer":"explanation"},{"id":"bro","cluster":"explain","clusterName":"Explain","color":"#ec4899","tone":"explanatory","useCase":"explain","job":"Restate the last reply in plain language.","layer":"explanation"},{"id":"socratic-tutor","cluster":"explain","clusterName":"Explain","color":"#ec4899","tone":"pedagogical","useCase":"explain","job":"Tutor a topic to mastery by questioning.","layer":"explanation"},{"id":"automate-me","cluster":"coordinate","clusterName":"Coordinate","color":"#7c3aed","tone":"orchestration","useCase":"coordinate","job":"Draft a personal -mode skill from the user's working conventions.","layer":"mode"},{"id":"hitl-mode","cluster":"coordinate","clusterName":"Coordinate","color":"#7c3aed","tone":"orchestration","useCase":"coordinate","job":"Pair one verifiable move at a time and stop at declared checkpoints.","layer":"mode"},{"id":"principle-encode-lessons-in-structure","cluster":"build","clusterName":"Build","color":"#10b981","tone":"advisory","useCase":"code","job":"Encode a recurring correction as a structural check.","layer":"thinking"}],"transitions":[{"from":"verify","to":"review","label":"passed","fromName":"Verify","toName":"Review"},{"from":"review","to":"rework","label":"changes requested","fromName":"Review","toName":"Rework"},{"from":"review","to":"done","label":"accepted","fromName":"Review","toName":"Done"}]},{"id":"rework","name":"Rework","kind":"branch","parent":"review","summary":"Review asked for changes. Cut what does not earn its place, then rebuild the small unit.","skills":["sharpen","principle-subtract-before-you-add","principle-laziness-protocol","technical-writing","unslop"],"keywords":["scope","diff","subtraction","clarity","change","review"],"parentName":"Review","skillMeta":[{"id":"sharpen","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"directive","useCase":"plan","job":"Deepen a task and rewrite the prompt to ask for the deeper version.","layer":"thinking"},{"id":"principle-subtract-before-you-add","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"advisory","useCase":"plan","job":"Remove dead code and speculative machinery before building.","layer":"thinking"},{"id":"principle-laziness-protocol","cluster":"build","clusterName":"Build","color":"#10b981","tone":"advisory","useCase":"code","job":"Make the smallest change and delete before adding.","layer":"thinking"},{"id":"technical-writing","cluster":"write","clusterName":"Write","color":"#64748b","tone":"editorial","useCase":"write","job":"Apply a layered technical-writing standard to docs and PR prose.","layer":"writing"},{"id":"unslop","cluster":"write","clusterName":"Write","color":"#64748b","tone":"editorial","useCase":"write","job":"Cut AI tells from prose.","layer":"writing"}],"transitions":[{"from":"review","to":"rework","label":"changes requested","fromName":"Review","toName":"Rework"},{"from":"rework","to":"build","label":"revised","fromName":"Rework","toName":"Build"}]},{"id":"done","name":"Done","kind":"state","summary":"Accept the result, show the evidence, hand off the upkeep, and keep the check honest.","skills":["hitl-mode","principle-verify-it-works","maintain-verification-skill","maintain-formal-verification-skill","technical-writing","why"],"keywords":["evidence","checkpoint","done","maintain","drift","handoff"],"parentName":null,"skillMeta":[{"id":"hitl-mode","cluster":"coordinate","clusterName":"Coordinate","color":"#7c3aed","tone":"orchestration","useCase":"coordinate","job":"Pair one verifiable move at a time and stop at declared checkpoints.","layer":"mode"},{"id":"principle-verify-it-works","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"advisory","useCase":"verify","job":"Check the real artifact before declaring the work done.","layer":"verification"},{"id":"maintain-verification-skill","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"procedural","useCase":"maintain","job":"Keep a verification skill and its feature map honest.","layer":"verification"},{"id":"maintain-formal-verification-skill","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"procedural","useCase":"maintain","job":"Bring a formal verification back in line with changed code.","layer":"verification"},{"id":"technical-writing","cluster":"write","clusterName":"Write","color":"#64748b","tone":"editorial","useCase":"write","job":"Apply a layered technical-writing standard to docs and PR prose.","layer":"writing"},{"id":"why","cluster":"explain","clusterName":"Explain","color":"#ec4899","tone":"explanatory","useCase":"explain","job":"Explain why the code is shaped this way, from the record.","layer":"explanation"}],"transitions":[{"from":"review","to":"done","label":"accepted","fromName":"Review","toName":"Done"},{"from":"done","to":"reopened","label":"regression","fromName":"Done","toName":"Reopened"}]},{"id":"reopened","name":"Reopened","kind":"branch","parent":"done","summary":"A regression or stale check reopened the ticket. Retriage with the new evidence.","skills":["maintain-verification-skill","maintain-formal-verification-skill","principle-fix-root-causes","why","how","principle-attack-the-premise"],"keywords":["regression","drift","bug","root cause","evidence","sync"],"parentName":"Done","skillMeta":[{"id":"maintain-verification-skill","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"procedural","useCase":"maintain","job":"Keep a verification skill and its feature map honest.","layer":"verification"},{"id":"maintain-formal-verification-skill","cluster":"evidence","clusterName":"Prove","color":"#f59e0b","tone":"procedural","useCase":"maintain","job":"Bring a formal verification back in line with changed code.","layer":"verification"},{"id":"principle-fix-root-causes","cluster":"build","clusterName":"Build","color":"#10b981","tone":"advisory","useCase":"debug","job":"Fix the first place the system went wrong, not the symptom.","layer":"thinking"},{"id":"why","cluster":"explain","clusterName":"Explain","color":"#ec4899","tone":"explanatory","useCase":"explain","job":"Explain why the code is shaped this way, from the record.","layer":"explanation"},{"id":"how","cluster":"explain","clusterName":"Explain","color":"#ec4899","tone":"explanatory","useCase":"explain","job":"Explain how a subsystem works and where code belongs.","layer":"explanation"},{"id":"principle-attack-the-premise","cluster":"frame","clusterName":"Frame","color":"#0ea5e9","tone":"advisory","useCase":"plan","job":"Test the premise shared by failed fixes before writing another fix.","layer":"thinking"}],"transitions":[{"from":"done","to":"reopened","label":"regression","fromName":"Done","toName":"Reopened"},{"from":"reopened","to":"triage","label":"retriage","fromName":"Reopened","toName":"Triage"}]}],"transitions":[{"from":"intake","to":"triage","label":"request"},{"from":"triage","to":"needs-info","label":"unclear"},{"from":"needs-info","to":"triage","label":"answered"},{"from":"triage","to":"frame","label":"clear"},{"from":"frame","to":"spike","label":"novel choice"},{"from":"spike","to":"frame","label":"learned"},{"from":"frame","to":"build","label":"scoped"},{"from":"build","to":"verify","label":"ready"},{"from":"verify","to":"debug","label":"failed"},{"from":"debug","to":"build","label":"root cause fixed"},{"from":"verify","to":"review","label":"passed"},{"from":"review","to":"rework","label":"changes requested"},{"from":"rework","to":"build","label":"revised"},{"from":"review","to":"done","label":"accepted"},{"from":"done","to":"reopened","label":"regression"},{"from":"reopened","to":"triage","label":"retriage"}],"colors":{"frame":"#0ea5e9","build":"#10b981","evidence":"#f59e0b","explain":"#ec4899","write":"#64748b","coordinate":"#7c3aed"},"clusterNames":{"frame":"Frame","build":"Build","evidence":"Prove","explain":"Explain","write":"Write","coordinate":"Coordinate"},"reuse":{"skills":[{"id":"how","count":5,"states":["intake","needs-info","debug","review","reopened"],"stateNames":["Intake","NeedsInfo","Debug","Review","Reopened"],"cluster":"explain","color":"#ec4899","job":"Explain how a subsystem works and where code belongs."},{"id":"principle-attack-the-premise","count":4,"states":["triage","spike","debug","reopened"],"stateNames":["Triage","Spike","Debug","Reopened"],"cluster":"frame","color":"#0ea5e9","job":"Test the premise shared by failed fixes before writing another fix."},{"id":"reframe","count":4,"states":["triage","needs-info","frame","spike"],"stateNames":["Triage","NeedsInfo","Frame","Spike"],"cluster":"frame","color":"#0ea5e9","job":"Name the expert terms for what the user is building and rewrite the description."},{"id":"sharpen","count":4,"states":["triage","needs-info","frame","rework"],"stateNames":["Triage","NeedsInfo","Frame","Rework"],"cluster":"frame","color":"#0ea5e9","job":"Deepen a task and rewrite the prompt to ask for the deeper version."},{"id":"ubiquitous-language","count":4,"states":["intake","needs-info","frame","review"],"stateNames":["Intake","NeedsInfo","Frame","Review"],"cluster":"write","color":"#64748b","job":"Build and sharpen the project's glossary and ADRs."},{"id":"why","count":4,"states":["debug","review","done","reopened"],"stateNames":["Debug","Review","Done","Reopened"],"cluster":"explain","color":"#ec4899","job":"Explain why the code is shaped this way, from the record."},{"id":"hitl-mode","count":3,"states":["build","review","done"],"stateNames":["Build","Review","Done"],"cluster":"coordinate","color":"#7c3aed","job":"Pair one verifiable move at a time and stop at declared checkpoints."},{"id":"principle-fix-root-causes","count":3,"states":["build","debug","reopened"],"stateNames":["Build","Debug","Reopened"],"cluster":"build","color":"#10b981","job":"Fix the first place the system went wrong, not the symptom."},{"id":"principle-verify-it-works","count":3,"states":["verify","debug","done"],"stateNames":["Verify","Debug","Done"],"cluster":"evidence","color":"#f59e0b","job":"Check the real artifact before declaring the work done."},{"id":"technical-writing","count":3,"states":["review","rework","done"],"stateNames":["Review","Rework","Done"],"cluster":"write","color":"#64748b","job":"Apply a layered technical-writing standard to docs and PR prose."},{"id":"benchmark-checklist","count":2,"states":["verify","debug"],"stateNames":["Verify","Debug"],"cluster":"evidence","color":"#f59e0b","job":"Vet a performance number before reporting or acting on it."},{"id":"bro","count":2,"states":["intake","review"],"stateNames":["Intake","Review"],"cluster":"explain","color":"#ec4899","job":"Restate the last reply in plain language."},{"id":"maintain-formal-verification-skill","count":2,"states":["done","reopened"],"stateNames":["Done","Reopened"],"cluster":"evidence","color":"#f59e0b","job":"Bring a formal verification back in line with changed code."},{"id":"maintain-verification-skill","count":2,"states":["done","reopened"],"stateNames":["Done","Reopened"],"cluster":"evidence","color":"#f59e0b","job":"Keep a verification skill and its feature map honest."},{"id":"principle-encode-lessons-in-structure","count":2,"states":["build","review"],"stateNames":["Build","Review"],"cluster":"build","color":"#10b981","job":"Encode a recurring correction as a structural check."},{"id":"principle-encode-the-domain","count":2,"states":["frame","build"],"stateNames":["Frame","Build"],"cluster":"build","color":"#10b981","job":"Encode the domain in a structure that makes invalid states unrepresentable."},{"id":"principle-exhaust-the-design-space","count":2,"states":["frame","spike"],"stateNames":["Frame","Spike"],"cluster":"frame","color":"#0ea5e9","job":"Prototype competing designs before committing to a novel one."},{"id":"principle-explain-the-number","count":2,"states":["verify","debug"],"stateNames":["Verify","Debug"],"cluster":"evidence","color":"#f59e0b","job":"Name the limiter before trusting or reporting a measured number."},{"id":"principle-foundational-thinking","count":2,"states":["frame","spike"],"stateNames":["Frame","Spike"],"cluster":"frame","color":"#0ea5e9","job":"Choose core types and data structures before writing logic."},{"id":"principle-laziness-protocol","count":2,"states":["build","rework"],"stateNames":["Build","Rework"],"cluster":"build","color":"#10b981","job":"Make the smallest change and delete before adding."},{"id":"principle-sequence-verifiable-units","count":2,"states":["frame","build"],"stateNames":["Frame","Build"],"cluster":"frame","color":"#0ea5e9","job":"Break work into small units that each end in a checkable state."},{"id":"principle-subtract-before-you-add","count":2,"states":["frame","rework"],"stateNames":["Frame","Rework"],"cluster":"frame","color":"#0ea5e9","job":"Remove dead code and speculative machinery before building."},{"id":"unslop","count":2,"states":["review","rework"],"stateNames":["Review","Rework"],"cluster":"write","color":"#64748b","job":"Cut AI tells from prose."},{"id":"automate-me","count":1,"states":["review"],"stateNames":["Review"],"cluster":"coordinate","color":"#7c3aed","job":"Draft a personal -mode skill from the user's working conventions."},{"id":"create-formal-verification-skill","count":1,"states":["verify"],"stateNames":["Verify"],"cluster":"evidence","color":"#f59e0b","job":"Generate a project-local skill that formally verifies a property."},{"id":"create-verification-skill","count":1,"states":["verify"],"stateNames":["Verify"],"cluster":"evidence","color":"#f59e0b","job":"Generate a project-local skill that drives the app like a user."},{"id":"principle-boundary-discipline","count":1,"states":["build"],"stateNames":["Build"],"cluster":"build","color":"#10b981","job":"Guard data at system boundaries and trust internal types."},{"id":"principle-make-operations-idempotent","count":1,"states":["build"],"stateNames":["Build"],"cluster":"build","color":"#10b981","job":"Make state-changing operations converge from any stopping point."},{"id":"principle-make-the-claim-checkable","count":1,"states":["triage"],"stateNames":["Triage"],"cluster":"frame","color":"#0ea5e9","job":"Make the claim and its evidence explicit before accepting a task."},{"id":"principle-separate-before-serializing-shared-state","count":1,"states":["build"],"stateNames":["Build"],"cluster":"build","color":"#10b981","job":"Give each concurrent actor its own state before adding serialization."},{"id":"principle-test-behavior-not-implementation","count":1,"states":["verify"],"stateNames":["Verify"],"cluster":"evidence","color":"#f59e0b","job":"Assert what callers can observe, not how the code is built."},{"id":"socratic-tutor","count":1,"states":["review"],"stateNames":["Review"],"cluster":"explain","color":"#ec4899","job":"Tutor a topic to mastery by questioning."},{"id":"statechart","count":1,"states":["verify"],"stateNames":["Verify"],"cluster":"evidence","color":"#f59e0b","job":"Provide the shared CLI, evidence contract, and engine routing."},{"id":"statechart-coyote","count":1,"states":["verify"],"stateNames":["Verify"],"cluster":"evidence","color":"#f59e0b","job":"Test .NET concurrency under Coyote's scheduler and replay failures."},{"id":"statechart-lean","count":1,"states":["verify"],"stateNames":["Verify"],"cluster":"evidence","color":"#f59e0b","job":"Audit a Lean 4 proof and chart its dependencies."},{"id":"statechart-spin","count":1,"states":["verify"],"stateNames":["Verify"],"cluster":"evidence","color":"#f59e0b","job":"Check a Promela model with Spin and name counterexample steps."},{"id":"statechart-tla","count":1,"states":["verify"],"stateNames":["Verify"],"cluster":"evidence","color":"#f59e0b","job":"Model a system in TLA+ and chart TLC's state graph."},{"id":"teach","count":1,"states":["review"],"stateNames":["Review"],"cluster":"explain","color":"#ec4899","job":"Teach a body of work through the how and why skills."}],"keywords":[{"term":"evidence","count":6,"states":["triage","spike","verify","debug","done","reopened"],"stateNames":["Triage","Spike","Verify","Debug","Done","Reopened"]},{"term":"check","count":3,"states":["triage","build","verify"],"stateNames":["Triage","Build","Verify"]},{"term":"clarity","count":3,"states":["triage","review","rework"],"stateNames":["Triage","Review","Rework"]},{"term":"premise","count":3,"states":["triage","spike","debug"],"stateNames":["Triage","Spike","Debug"]},{"term":"scope","count":3,"states":["triage","frame","rework"],"stateNames":["Triage","Frame","Rework"]},{"term":"structure","count":3,"states":["frame","build","review"],"stateNames":["Frame","Build","Review"]},{"term":"terms","count":3,"states":["intake","needs-info","review"],"stateNames":["Intake","NeedsInfo","Review"]},{"term":"context","count":2,"states":["intake","needs-info"],"stateNames":["Intake","NeedsInfo"]},{"term":"decision","count":2,"states":["triage","frame"],"stateNames":["Triage","Frame"]},{"term":"design","count":2,"states":["frame","spike"],"stateNames":["Frame","Spike"]},{"term":"drift","count":2,"states":["done","reopened"],"stateNames":["Done","Reopened"]},{"term":"limiter","count":2,"states":["verify","debug"],"stateNames":["Verify","Debug"]},{"term":"root cause","count":2,"states":["debug","reopened"],"stateNames":["Debug","Reopened"]},{"term":"subtraction","count":2,"states":["frame","rework"],"stateNames":["Frame","Rework"]},{"term":"assumption","count":1,"states":["needs-info"],"stateNames":["NeedsInfo"]},{"term":"audience","count":1,"states":["intake"],"stateNames":["Intake"]},{"term":"behavior","count":1,"states":["verify"],"stateNames":["Verify"]},{"term":"benchmark","count":1,"states":["verify"],"stateNames":["Verify"]},{"term":"boundary","count":1,"states":["build"],"stateNames":["Build"]},{"term":"bug","count":1,"states":["reopened"],"stateNames":["Reopened"]},{"term":"change","count":1,"states":["rework"],"stateNames":["Rework"]},{"term":"checkpoint","count":1,"states":["done"],"stateNames":["Done"]},{"term":"claim","count":1,"states":["triage"],"stateNames":["Triage"]},{"term":"counterexample","count":1,"states":["verify"],"stateNames":["Verify"]},{"term":"diff","count":1,"states":["rework"],"stateNames":["Rework"]},{"term":"docs","count":1,"states":["review"],"stateNames":["Review"]},{"term":"domain","count":1,"states":["build"],"stateNames":["Build"]},{"term":"done","count":1,"states":["done"],"stateNames":["Done"]},{"term":"effect","count":1,"states":["triage"],"stateNames":["Triage"]},{"term":"explanation","count":1,"states":["review"],"stateNames":["Review"]},{"term":"gap","count":1,"states":["needs-info"],"stateNames":["NeedsInfo"]},{"term":"goal","count":1,"states":["intake"],"stateNames":["Intake"]},{"term":"handoff","count":1,"states":["done"],"stateNames":["Done"]},{"term":"idempotent","count":1,"states":["build"],"stateNames":["Build"]},{"term":"maintain","count":1,"states":["done"],"stateNames":["Done"]},{"term":"measurement","count":1,"states":["triage"],"stateNames":["Triage"]},{"term":"metric","count":1,"states":["frame"],"stateNames":["Frame"]},{"term":"option","count":1,"states":["spike"],"stateNames":["Spike"]},{"term":"problem","count":1,"states":["frame"],"stateNames":["Frame"]},{"term":"proof","count":1,"states":["verify"],"stateNames":["Verify"]},{"term":"prototype","count":1,"states":["spike"],"stateNames":["Spike"]},{"term":"question","count":1,"states":["needs-info"],"stateNames":["NeedsInfo"]},{"term":"rationale","count":1,"states":["review"],"stateNames":["Review"]},{"term":"regression","count":1,"states":["reopened"],"stateNames":["Reopened"]},{"term":"request","count":1,"states":["intake"],"stateNames":["Intake"]},{"term":"restate","count":1,"states":["intake"],"stateNames":["Intake"]},{"term":"review","count":1,"states":["rework"],"stateNames":["Rework"]},{"term":"sequence","count":1,"states":["frame"],"stateNames":["Frame"]},{"term":"smallest","count":1,"states":["build"],"stateNames":["Build"]},{"term":"state","count":1,"states":["build"],"stateNames":["Build"]},{"term":"symptom","count":1,"states":["debug"],"stateNames":["Debug"]},{"term":"sync","count":1,"states":["reopened"],"stateNames":["Reopened"]},{"term":"test","count":1,"states":["verify"],"stateNames":["Verify"]},{"term":"trace","count":1,"states":["debug"],"stateNames":["Debug"]},{"term":"tradeoff","count":1,"states":["spike"],"stateNames":["Spike"]},{"term":"unit","count":1,"states":["build"],"stateNames":["Build"]},{"term":"verify","count":1,"states":["verify"],"stateNames":["Verify"]}]}};
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const byId = new Map(DATA.states.map((s) => [s.id, s]));
+const spine = DATA.states.filter((s) => s.kind === "state");
+const branches = DATA.states.filter((s) => s.kind === "branch");
+const skillReuse = new Map(DATA.reuse.skills.map((s) => [s.id, s]));
+const keywordReuse = new Map(DATA.reuse.keywords.map((k) => [k.term, k]));
+
+function skillChip(skill) {
+  const reuse = skillReuse.get(skill.id);
+  return `<span class="skill-chip" style="border-left-color:${skill.color};background:${skill.color}12" title="${esc(skill.job)}">`
+    + `<i style="background:${skill.color}"></i>${esc(skill.id)}`
+    + `${reuse.count > 1 ? `<b>×${reuse.count}</b>` : ""}</span>`;
+}
+
+function keywordChip(term) {
+  const reuse = keywordReuse.get(term);
+  return `<span class="kw-chip" title="Used in: ${esc(reuse.stateNames.join(", "))}">${esc(term)}`
+    + `${reuse.count > 1 ? `<b>×${reuse.count}</b>` : ""}</span>`;
+}
+
+function outgoing(state) {
+  return DATA.transitions.filter((t) => t.from === state.id);
+}
+
+function flowFor(state) {
+  const out = outgoing(state);
+  if (!out.length) return "";
+  return `<div class="flow">${out.map((t) => `<span>→ <b>${esc(t.toName || byId.get(t.to).name)}</b> ${esc(t.label)}</span>`).join("")}</div>`;
+}
+
+function branchFlow(state) {
+  const returns = DATA.transitions.filter((t) => t.from === state.id);
+  const from = DATA.transitions.find((t) => t.to === state.id);
+  const bits = [];
+  if (from) bits.push(`<span>from <b>${esc(byId.get(from.from).name)}</b> ${esc(from.label)}</span>`);
+  for (const t of returns) bits.push(`<span>↩ <b>${esc(byId.get(t.to).name)}</b> ${esc(t.label)}</span>`);
+  return bits.length ? `<div class="flow">${bits.join("")}</div>` : "";
+}
+
+function stateCard(state, index) {
+  return `<article class="stage-card" id="state-${esc(state.id)}">
+    <div class="stage-head"><span class="index">${index}</span><h2>${esc(state.name)}</h2><span class="badge">state</span></div>
+    <p class="stage-summary">${esc(state.summary)}</p>
+    <div class="block"><div class="block-head"><h3>Skills</h3><span class="count">${state.skillMeta.length}</span></div>
+      <div class="chips">${state.skillMeta.map(skillChip).join("")}</div></div>
+    <div class="block"><div class="block-head"><h3>Keywords</h3><span class="count">${state.keywords.length}</span></div>
+      <div class="chips">${state.keywords.map(keywordChip).join("")}</div></div>
+    ${flowFor(state)}
+  </article>`;
+}
+
+function branchCard(state, index) {
+  return `<article class="stage-card branch" id="state-${esc(state.id)}">
+    <div class="stage-head"><span class="index">${index}</span><h2>${esc(state.name)}</h2><span class="badge branch">branch</span><span class="badge parent">from ${esc(state.parentName || "")}</span></div>
+    <p class="stage-summary">${esc(state.summary)}</p>
+    <div class="block"><div class="block-head"><h3>Skills</h3><span class="count">${state.skillMeta.length}</span></div>
+      <div class="chips">${state.skillMeta.map(skillChip).join("")}</div></div>
+    <div class="block"><div class="block-head"><h3>Keywords</h3><span class="count">${state.keywords.length}</span></div>
+      <div class="chips">${state.keywords.map(keywordChip).join("")}</div></div>
+    ${branchFlow(state)}
+  </article>`;
+}
+
+function renderKpis() {
+  const maxSkill = DATA.reuse.skills[0];
+  const maxKeyword = DATA.reuse.keywords[0];
+  const rows = [
+    [DATA.totals.states, "states"],
+    [DATA.totals.spine, "spine"],
+    [DATA.totals.branches, "branches"],
+    [DATA.totals.skills, "skills"],
+    [DATA.totals.keywords, "keywords"],
+    [`${maxSkill.count} / ${maxKeyword.count}`, "skill / keyword max"]
+  ];
+  $("#kpis").innerHTML = rows.map(([n, l]) => `<div class="kpi"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+}
+
+function renderBoard() {
+  $("#board").innerHTML = spine.map((state, index) => {
+    const children = branches.filter((b) => b.parent === state.id);
+    const branchesHtml = children.length ? `<div class="branch-stack">${children.map((b) => branchCard(b, `${index + 1}.${children.indexOf(b) + 1}`)).join("")}</div>` : "";
+    const arrow = index < spine.length - 1
+      ? `<div class="spine-arrow"><div class="line"></div><span class="label">${esc(outgoing(state).find((t) => t.to === spine[index + 1].id)?.label || "")}</span><div class="line"></div></div>`
+      : "";
+    return `<section class="stage-row ${children.length ? "" : "no-branch"}">${stateCard(state, index + 1)}${branchesHtml}</section>${arrow}`;
+  }).join("");
+}
+
+function renderReuse() {
+  const skills = DATA.reuse.skills.filter((s) => s.count > 1);
+  $("#reuseSkills").innerHTML = skills.map((s) => `<div class="reuse-row">
+    <div class="name mono"><span style="color:${s.color}">●</span> ${esc(s.id)}</div>
+    <div class="count">×${s.count}</div>
+    <div class="where">${esc(s.stateNames.join(", "))}</div>
+  </div>`).join("") || `<div class="where">No skill repeats.</div>`;
+
+  const keywords = DATA.reuse.keywords.filter((k) => k.count > 1);
+  $("#reuseKeywords").innerHTML = keywords.map((k) => `<div class="reuse-row">
+    <div class="name">${esc(k.term)}</div>
+    <div class="count">×${k.count}</div>
+    <div class="where">${esc(k.stateNames.join(", "))}</div>
+  </div>`).join("") || `<div class="where">No keyword repeats.</div>`;
+}
+
+function renderLegend() {
+  const ids = Object.keys(DATA.clusterNames);
+  $("#legend").innerHTML = `<span><b>Cluster color</b></span>` + ids.map((id) => `<span><i style="background:${DATA.colors[id]}"></i>${esc(DATA.clusterNames[id])}</span>`).join("");
+}
+
+function renderTopology() {
+  const svg = $("#topology");
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (name, attrs = {}) => {
+    const node = document.createElementNS(ns, name);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    return node;
+  };
+  const defs = el("defs");
+  const marker = el("marker", { id: "arrow", viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse" });
+  marker.append(el("path", { d: "M 0 0 L 10 5 L 0 10 z", fill: "#94a3b8" }));
+  defs.append(marker);
+  svg.append(defs);
+
+  const width = 145;
+  const height = 54;
+  const gap = 20;
+  const startX = 40;
+  const y = 48;
+  const step = width + gap;
+  const totalWidth = startX * 2 + spine.length * width + Math.max(0, spine.length - 1) * gap;
+  svg.setAttribute("viewBox", `0 0 ${totalWidth} 300`);
+  const pos = new Map();
+  spine.forEach((state, index) => pos.set(state.id, { x: startX + index * step, y, w: width, h: height }));
+
+  for (let i = 0; i < spine.length - 1; i++) {
+    const a = pos.get(spine[i].id);
+    const b = pos.get(spine[i + 1].id);
+    svg.append(el("line", { x1: a.x + a.w, y1: a.y + a.h / 2, x2: b.x - 2, y2: b.y + b.h / 2, stroke: "#94a3b8", "stroke-width": "1.5", "marker-end": "url(#arrow)" }));
+  }
+
+  for (const branch of branches) {
+    const parent = pos.get(branch.parent);
+    if (!parent) continue;
+    const by = 188;
+    const bx = parent.x;
+    pos.set(branch.id, { x: bx, y: by, w: width, h: 44 });
+    svg.append(el("line", { x1: parent.x + parent.w / 2, y1: parent.y + parent.h, x2: bx + width / 2, y2: by - 2, stroke: "#f59e0b", "stroke-width": "1.3", "stroke-dasharray": "4 3", "marker-end": "url(#arrow)" }));
+  }
+
+  for (const state of DATA.states) {
+    const p = pos.get(state.id);
+    if (!p) continue;
+    const g = el("g", { class: "topo-node", "data-state": state.id });
+    const isBranch = state.kind === "branch";
+    g.append(el("rect", { x: p.x, y: p.y, width: p.w, height: p.h, rx: "10", fill: isBranch ? "#fffbeb" : "#ffffff", stroke: isBranch ? "#fde68a" : "#cbd5e1", "stroke-width": "1.3", "stroke-dasharray": isBranch ? "4 3" : "0" }));
+    const name = el("text", { x: p.x + p.w / 2, y: p.y + 21, class: "topo-name" });
+    name.textContent = state.name;
+    g.append(name);
+    const meta = el("text", { x: p.x + p.w / 2, y: p.y + 35, class: "topo-meta" });
+    meta.textContent = isBranch ? `from ${state.parentName}` : `${state.skillMeta.length} skills · ${state.keywords.length} keywords`;
+    g.append(meta);
+    g.addEventListener("click", () => {
+      const card = $(`#state-${state.id}`);
+      if (!card) return;
+      $$(".topo-node").forEach((n) => n.classList.toggle("active", n.dataset.state === state.id));
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.add("flash");
+      setTimeout(() => card.classList.remove("flash"), 1600);
+    });
+    svg.append(g);
+  }
+}
+
+renderKpis();
+renderTopology();
+renderBoard();
+renderReuse();
+renderLegend();
+</script>
+</body>
+</html>

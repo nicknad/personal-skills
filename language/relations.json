@@ -8,6 +8,7 @@
   { "source": "create-formal-verification-skill", "target": "statechart", "type": "calls", "label": "reads results with" },
   { "source": "create-verification-skill", "target": "maintain-verification-skill", "type": "handoff", "label": "hands off" },
   { "source": "create-formal-verification-skill", "target": "maintain-formal-verification-skill", "type": "handoff", "label": "hands off" },
+  { "source": "hitl-mode", "target": "principle-make-the-claim-checkable", "type": "governs", "label": "loads" },
   { "source": "hitl-mode", "target": "principle-laziness-protocol", "type": "governs", "label": "loads" },
   { "source": "hitl-mode", "target": "principle-foundational-thinking", "type": "governs", "label": "loads" },
   { "source": "hitl-mode", "target": "principle-fix-root-causes", "type": "governs", "label": "loads" },

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-03T16:27:52.883Z",
-  "skillCount": 37,
+  "generatedAt": "2026-12-08T09:50:05.982Z",
+  "skillCount": 38,
   "skills": [
     {
       "skill": "automate-me",
@@ -83,9 +83,9 @@
           "docFreq": 9
         },
         {
-          "term": "user",
-          "count": 14,
-          "docFreq": 13
+          "term": "mode",
+          "count": 9,
+          "docFreq": 7
         },
         {
           "term": "conventions",
@@ -113,9 +113,9 @@
           "docFreq": 1
         },
         {
-          "term": "mode",
-          "count": 9,
-          "docFreq": 8
+          "term": "user",
+          "count": 14,
+          "docFreq": 14
         }
       ],
       "terms": {
@@ -674,11 +674,6 @@
           "docFreq": 2
         },
         {
-          "term": "number",
-          "count": 5,
-          "docFreq": 4
-        },
-        {
           "term": "side",
           "count": 6,
           "docFreq": 6
@@ -702,6 +697,11 @@
           "term": "request",
           "count": 3,
           "docFreq": 1
+        },
+        {
+          "term": "number",
+          "count": 5,
+          "docFreq": 5
         },
         {
           "term": "questions",
@@ -2393,8 +2393,8 @@
       },
       "name": "Human in the loop",
       "description": "Pair on code one move at a time: pause at declared checkpoints, show the artifact, and let the user decide. Load with @hitl-mode, or for 'pair with me' and requests to approve each move.",
-      "words": 683,
-      "proseWords": 649,
+      "words": 697,
+      "proseWords": 663,
       "headings": [
         {
           "level": 1,
@@ -2434,14 +2434,14 @@
         },
         {
           "level": 2,
-          "text": "Overrides"
+          "text": "Blocking"
         }
       ],
       "titleCaseHeadings": [],
       "distinctive": [
         {
           "term": "checkpoint",
-          "count": 4,
+          "count": 5,
           "docFreq": 1
         },
         {
@@ -2508,7 +2508,7 @@
         "hitl-mode": 1,
         "requests": 1,
         "approve": 1,
-        "human": 2,
+        "human": 1,
         "loop": 1,
         "owns": 3,
         "goal": 2,
@@ -2519,7 +2519,7 @@
         "agent": 1,
         "reversible": 2,
         "work": 4,
-        "evidence": 3,
+        "evidence": 4,
         "proves": 1,
         "stop": 2,
         "wait": 1,
@@ -2546,7 +2546,7 @@
         "stated": 1,
         "declaring": 1,
         "done": 3,
-        "checkpoint": 4,
+        "checkpoint": 5,
         "state": 3,
         "decision": 3,
         "give": 2,
@@ -2557,15 +2557,14 @@
         "ask": 4,
         "re-ask": 1,
         "answer": 2,
-        "default": 4,
+        "default": 3,
         "policy": 1,
         "five": 1,
         "principles": 4,
         "govern": 2,
         "batch": 2,
         "read": 3,
-        "leaf": 2,
-        "skill": 1,
+        "principle": 2,
         "apply": 2,
         "refactoring": 1,
         "sizing": 1,
@@ -2575,7 +2574,7 @@
         "layer": 1,
         "take": 1,
         "smallest": 2,
-        "change": 4,
+        "change": 5,
         "delete": 1,
         "adding": 1,
         "logic": 2,
@@ -2603,13 +2602,20 @@
         "sections": 1,
         "last": 1,
         "conditional": 2,
-        "ten": 1,
+        "eleven": 1,
         "available": 1,
         "context": 1,
         "trigger": 1,
         "precondition": 1,
         "condition": 1,
         "true": 1,
+        "triaging": 1,
+        "task": 1,
+        "accepting": 1,
+        "write": 2,
+        "claim": 3,
+        "settle": 1,
+        "starting": 1,
         "writing": 3,
         "stateful": 1,
         "branchy": 1,
@@ -2650,7 +2656,6 @@
         "premise": 2,
         "failed": 1,
         "gate": 1,
-        "write": 1,
         "another": 1,
         "trusting": 1,
         "reporting": 1,
@@ -2733,7 +2738,6 @@
         "say": 1,
         "missing": 1,
         "never": 2,
-        "claim": 2,
         "questions": 1,
         "preference": 1,
         "tradeoffs": 1,
@@ -2749,19 +2753,18 @@
         "reason": 1,
         "rules": 1,
         "proposing": 1,
-        "overrides": 2,
-        "mode": 1,
-        "usual": 1,
-        "block": 1,
-        "blocking": 1,
+        "blocking": 2,
+        "trade": 1,
+        "unblocked": 1,
+        "progress": 1,
         "still": 1
       },
       "variants": {
         "person noun": {
-          "total": 6,
+          "total": 5,
           "forms": {
             "user": 4,
-            "human": 2
+            "human": 1
           }
         },
         "verify family": {
@@ -2782,16 +2785,17 @@
           }
         },
         "evidence noun": {
-          "total": 8,
+          "total": 9,
           "forms": {
-            "evidence": 3,
+            "evidence": 4,
             "artifact": 3,
             "result": 2
           }
         },
         "work item": {
-          "total": 5,
+          "total": 6,
           "forms": {
+            "task": 1,
             "question": 1,
             "questions": 1,
             "goal": 2,
@@ -2806,11 +2810,8 @@
           }
         },
         "skill kind": {
-          "total": 5,
+          "total": 1,
           "forms": {
-            "skill": 1,
-            "mode": 1,
-            "leaf": 2,
             "agent": 1
           }
         },
@@ -2835,9 +2836,9 @@
           }
         },
         "change noun": {
-          "total": 11,
+          "total": 12,
           "forms": {
-            "change": 4,
+            "change": 5,
             "changes": 1,
             "diff": 2,
             "fix": 2,
@@ -2861,7 +2862,7 @@
       },
       "style": {
         "you": 5,
-        "imperative": 14,
+        "imperative": 15,
         "modality": {
           "must": 0,
           "should": 0,
@@ -2878,7 +2879,7 @@
         "semicolons": 2,
         "etc": 0,
         "boldLabels": 0,
-        "sentenceCount": 46,
+        "sentenceCount": 47,
         "avgSentence": 14,
         "maxSentence": 64,
         "firstSentence": "The user owns the goal, the scope, and every irreversible action. The agent owns reversible work and the evidence that proves it."
@@ -2944,11 +2945,6 @@
           "docFreq": 3
         },
         {
-          "term": "read-only",
-          "count": 2,
-          "docFreq": 3
-        },
-        {
           "term": "explanation",
           "count": 2,
           "docFreq": 3
@@ -2962,6 +2958,11 @@
           "term": "present",
           "count": 2,
           "docFreq": 3
+        },
+        {
+          "term": "questions",
+          "count": 2,
+          "docFreq": 5
         }
       ],
       "terms": {
@@ -3200,14 +3201,14 @@
           "docFreq": 24
         },
         {
-          "term": "check",
-          "count": 22,
-          "docFreq": 16
-        },
-        {
           "term": "sync",
           "count": 7,
           "docFreq": 3
+        },
+        {
+          "term": "check",
+          "count": 22,
+          "docFreq": 18
         },
         {
           "term": "describes",
@@ -3215,12 +3216,12 @@
           "docFreq": 4
         },
         {
-          "term": "now",
-          "count": 5,
-          "docFreq": 2
+          "term": "bug",
+          "count": 8,
+          "docFreq": 6
         },
         {
-          "term": "promise",
+          "term": "now",
           "count": 5,
           "docFreq": 2
         }
@@ -3662,14 +3663,14 @@
           "docFreq": 6
         },
         {
-          "term": "app",
-          "count": 5,
-          "docFreq": 2
-        },
-        {
           "term": "source",
           "count": 8,
           "docFreq": 6
+        },
+        {
+          "term": "app",
+          "count": 5,
+          "docFreq": 2
         },
         {
           "term": "proven",
@@ -5127,7 +5128,7 @@
         {
           "term": "number",
           "count": 5,
-          "docFreq": 4
+          "docFreq": 5
         },
         {
           "term": "eval",
@@ -5140,6 +5141,11 @@
           "docFreq": 2
         },
         {
+          "term": "measured",
+          "count": 2,
+          "docFreq": 3
+        },
+        {
           "term": "noise",
           "count": 2,
           "docFreq": 3
@@ -5150,27 +5156,22 @@
           "docFreq": 3
         },
         {
-          "term": "result",
-          "count": 4,
-          "docFreq": 12
-        },
-        {
-          "term": "measured",
-          "count": 2,
-          "docFreq": 4
-        },
-        {
           "term": "whether",
           "count": 3,
           "docFreq": 9
         },
         {
-          "term": "throughput",
-          "count": 1,
-          "docFreq": 1
+          "term": "result",
+          "count": 4,
+          "docFreq": 13
         },
         {
-          "term": "latency",
+          "term": "run",
+          "count": 5,
+          "docFreq": 18
+        },
+        {
+          "term": "throughput",
           "count": 1,
           "docFreq": 1
         }
@@ -6227,6 +6228,224 @@
       }
     },
     {
+      "skill": "principle-make-the-claim-checkable",
+      "label": {
+        "skill": "principle-make-the-claim-checkable",
+        "layer": "thinking",
+        "job": "Make the claim and its evidence explicit before accepting a task.",
+        "audience": "agent",
+        "voice": "advisory"
+      },
+      "name": "principle-make-the-claim-checkable",
+      "description": "Apply when triaging a task, accepting a change, or when a claim has no clear evidence. Write the claim and the observation that would settle it. If neither a check nor a measurement can settle it, narrow the task or send it back.",
+      "words": 160,
+      "proseWords": 117,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Make the claim checkable"
+        }
+      ],
+      "titleCaseHeadings": [],
+      "distinctive": [
+        {
+          "term": "claim",
+          "count": 6,
+          "docFreq": 8
+        },
+        {
+          "term": "task",
+          "count": 5,
+          "docFreq": 6
+        },
+        {
+          "term": "settle",
+          "count": 4,
+          "docFreq": 4
+        },
+        {
+          "term": "measurement",
+          "count": 3,
+          "docFreq": 2
+        },
+        {
+          "term": "observation",
+          "count": 3,
+          "docFreq": 3
+        },
+        {
+          "term": "send",
+          "count": 2,
+          "docFreq": 1
+        },
+        {
+          "term": "neither",
+          "count": 2,
+          "docFreq": 2
+        },
+        {
+          "term": "metric",
+          "count": 2,
+          "docFreq": 2
+        },
+        {
+          "term": "narrow",
+          "count": 2,
+          "docFreq": 5
+        },
+        {
+          "term": "checkable",
+          "count": 1,
+          "docFreq": 1
+        }
+      ],
+      "terms": {
+        "apply": 1,
+        "triaging": 1,
+        "task": 5,
+        "accepting": 1,
+        "change": 2,
+        "claim": 6,
+        "clear": 1,
+        "evidence": 2,
+        "write": 2,
+        "observation": 3,
+        "settle": 4,
+        "neither": 2,
+        "check": 3,
+        "measurement": 3,
+        "narrow": 2,
+        "send": 2,
+        "back": 2,
+        "make": 1,
+        "checkable": 1,
+        "accept": 1,
+        "one": 1,
+        "sentence": 1,
+        "behavior": 1,
+        "name": 2,
+        "command": 1,
+        "user": 1,
+        "path": 1,
+        "prove": 1,
+        "wrong": 1,
+        "effect": 1,
+        "metric": 2,
+        "baseline": 1,
+        "window": 1,
+        "result": 1,
+        "decision": 1,
+        "fail": 1,
+        "verified": 1,
+        "start": 1,
+        "performance": 1,
+        "number": 1,
+        "use": 2,
+        "benchmark-checklist": 1,
+        "skill": 1,
+        "product": 1,
+        "principle-explain-the-number": 1,
+        "value": 1,
+        "exists": 1
+      },
+      "variants": {
+        "person noun": {
+          "total": 1,
+          "forms": {
+            "user": 1
+          }
+        },
+        "verify family": {
+          "total": 4,
+          "forms": {
+            "verified": 1,
+            "prove": 1,
+            "check": 2
+          }
+        },
+        "finding noun": {
+          "total": 1,
+          "forms": {
+            "fail": 1
+          }
+        },
+        "evidence noun": {
+          "total": 2,
+          "forms": {
+            "evidence": 1,
+            "result": 1
+          }
+        },
+        "work item": {
+          "total": 3,
+          "forms": {
+            "task": 3
+          }
+        },
+        "code container": {
+          "total": 0,
+          "forms": {}
+        },
+        "skill kind": {
+          "total": 1,
+          "forms": {
+            "skill": 1
+          }
+        },
+        "run noun": {
+          "total": 0,
+          "forms": {}
+        },
+        "report verb": {
+          "total": 0,
+          "forms": {}
+        },
+        "change noun": {
+          "total": 1,
+          "forms": {
+            "change": 1
+          }
+        },
+        "measure noun": {
+          "total": 6,
+          "forms": {
+            "measurement": 2,
+            "metric": 2,
+            "number": 1,
+            "performance": 1
+          }
+        },
+        "formal noun": {
+          "total": 0,
+          "forms": {}
+        }
+      },
+      "style": {
+        "you": 1,
+        "imperative": 5,
+        "modality": {
+          "must": 0,
+          "should": 0,
+          "may": 0,
+          "never": 0,
+          "always": 0
+        },
+        "dashes": {
+          "em": 0,
+          "en": 0,
+          "hyphenAsDash": 0
+        },
+        "banned": {},
+        "semicolons": 0,
+        "etc": 0,
+        "boldLabels": 0,
+        "sentenceCount": 4,
+        "avgSentence": 28.3,
+        "maxSentence": 82,
+        "firstSentence": "Before you accept the task, write the claim in one sentence and the observation that would settle it."
+      }
+    },
+    {
       "skill": "principle-separate-before-serializing-shared-state",
       "label": {
         "skill": "principle-separate-before-serializing-shared-state",
@@ -6288,14 +6507,14 @@
           "docFreq": 3
         },
         {
-          "term": "need",
-          "count": 2,
-          "docFreq": 3
-        },
-        {
           "term": "branch",
           "count": 3,
           "docFreq": 7
+        },
+        {
+          "term": "concurrent",
+          "count": 2,
+          "docFreq": 4
         }
       ],
       "terms": {
@@ -6896,11 +7115,6 @@
           "docFreq": 3
         },
         {
-          "term": "behavior",
-          "count": 4,
-          "docFreq": 6
-        },
-        {
           "term": "internals",
           "count": 2,
           "docFreq": 1
@@ -6921,6 +7135,11 @@
           "docFreq": 1
         },
         {
+          "term": "behavior",
+          "count": 4,
+          "docFreq": 7
+        },
+        {
           "term": "assert",
           "count": 2,
           "docFreq": 2
@@ -6928,7 +7147,7 @@
         {
           "term": "value",
           "count": 3,
-          "docFreq": 6
+          "docFreq": 7
         },
         {
           "term": "observe",
@@ -7185,12 +7404,12 @@
           "docFreq": 5
         },
         {
-          "term": "value",
-          "count": 2,
-          "docFreq": 6
+          "term": "completing",
+          "count": 1,
+          "docFreq": 1
         },
         {
-          "term": "completing",
+          "term": "proxy",
           "count": 1,
           "docFreq": 1
         }
@@ -7601,11 +7820,6 @@
           "docFreq": 1
         },
         {
-          "term": "task",
-          "count": 3,
-          "docFreq": 5
-        },
-        {
           "term": "deeper",
           "count": 2,
           "docFreq": 2
@@ -7616,9 +7830,14 @@
           "docFreq": 2
         },
         {
+          "term": "task",
+          "count": 3,
+          "docFreq": 6
+        },
+        {
           "term": "settle",
           "count": 2,
-          "docFreq": 2
+          "docFreq": 4
         },
         {
           "term": "rewriting",
@@ -7828,14 +8047,14 @@
           "docFreq": 1
         },
         {
-          "term": "user",
-          "count": 20,
-          "docFreq": 13
-        },
-        {
           "term": "level",
           "count": 7,
           "docFreq": 2
+        },
+        {
+          "term": "user",
+          "count": 20,
+          "docFreq": 14
         },
         {
           "term": "topic",
@@ -8281,8 +8500,8 @@
       },
       "name": "statechart",
       "description": "Shared base for the statechart skills: the CLI, evidence tree, exit codes, doctor, replay, and chart rendering. Route TLA+ to statechart-tla, Lean 4 to statechart-lean, .NET concurrency to statechart-coyote, and Promela to statechart-spin. Use for @statechart.",
-      "words": 476,
-      "proseWords": 441,
+      "words": 707,
+      "proseWords": 672,
       "headings": [
         {
           "level": 1,
@@ -8291,6 +8510,10 @@
         {
           "level": 2,
           "text": "Route"
+        },
+        {
+          "level": 2,
+          "text": "Where it runs"
         },
         {
           "level": 2,
@@ -8325,53 +8548,53 @@
       "distinctive": [
         {
           "term": "engines",
-          "count": 6,
+          "count": 8,
           "docFreq": 1
         },
         {
           "term": "engine",
-          "count": 9,
-          "docFreq": 4
-        },
-        {
-          "term": "lean",
-          "count": 4,
-          "docFreq": 2
-        },
-        {
-          "term": "contract",
-          "count": 3,
-          "docFreq": 1
-        },
-        {
-          "term": "node",
-          "count": 4,
-          "docFreq": 3
-        },
-        {
-          "term": "concurrency",
-          "count": 5,
-          "docFreq": 6
-        },
-        {
-          "term": "chart",
-          "count": 4,
+          "count": 12,
           "docFreq": 4
         },
         {
           "term": "coyote",
-          "count": 3,
+          "count": 9,
+          "docFreq": 2
+        },
+        {
+          "term": "lean",
+          "count": 8,
           "docFreq": 2
         },
         {
           "term": "spin",
-          "count": 3,
+          "count": 8,
           "docFreq": 2
         },
         {
-          "term": "tree",
+          "term": "host",
+          "count": 11,
+          "docFreq": 5
+        },
+        {
+          "term": "tla",
+          "count": 8,
+          "docFreq": 4
+        },
+        {
+          "term": "images",
           "count": 5,
-          "docFreq": 7
+          "docFreq": 2
+        },
+        {
+          "term": "docker",
+          "count": 7,
+          "docFreq": 5
+        },
+        {
+          "term": "windows",
+          "count": 7,
+          "docFreq": 5
         }
       ],
       "terms": {
@@ -8379,7 +8602,7 @@
         "base": 3,
         "statechart": 3,
         "skills": 4,
-        "cli": 2,
+        "cli": 3,
         "evidence": 5,
         "tree": 5,
         "exit": 4,
@@ -8389,57 +8612,88 @@
         "chart": 4,
         "rendering": 3,
         "route": 2,
-        "tla": 3,
+        "tla": 8,
         "statechart-tla": 1,
-        "lean": 4,
+        "lean": 8,
         "statechart-lean": 1,
-        "net": 2,
+        "net": 3,
         "concurrency": 5,
         "statechart-coyote": 1,
         "promela": 2,
         "statechart-spin": 1,
-        "use": 2,
-        "one": 5,
+        "use": 8,
+        "one": 6,
         "contract": 3,
-        "split": 2,
+        "split": 3,
         "across": 1,
         "four": 2,
-        "engine": 9,
+        "engine": 12,
         "owns": 1,
         "mechanics": 1,
         "running": 1,
         "tool": 2,
         "output": 2,
-        "load": 3,
-        "skill": 3,
+        "load": 2,
+        "skill": 4,
         "workflow": 1,
         "spec": 1,
-        "tlc": 1,
+        "tlc": 2,
         "file": 1,
         "theorem": 1,
-        "project": 1,
+        "project": 2,
         "method": 1,
-        "coyote": 3,
+        "coyote": 9,
         "model": 2,
-        "spin": 3,
+        "spin": 8,
         "feature": 1,
         "checked": 2,
-        "two": 3,
-        "engines": 6,
+        "two": 6,
+        "engines": 8,
+        "runs": 6,
+        "host": 11,
+        "fallback": 3,
         "stays": 1,
         "explicitly": 1,
         "selected": 2,
         "mode": 2,
         "proof": 1,
         "audit": 1,
-        "run": 3,
-        "runs": 2,
-        "node": 4,
-        "later": 4,
+        "run": 8,
+        "primary": 4,
+        "execution": 2,
+        "image": 4,
+        "docker": 7,
+        "windows": 7,
+        "none": 1,
+        "toolchain": 2,
+        "carries": 1,
+        "node": 5,
+        "directory": 2,
+        "mounted": 2,
+        "read-only": 1,
+        "holding": 1,
+        "inputs": 2,
+        "elsewhere": 1,
+        "build": 2,
+        "images": 5,
+        "per": 2,
+        "machine": 1,
+        "commands": 3,
+        "builds": 1,
+        "sdk": 1,
+        "invokes": 1,
+        "toolchains": 2,
+        "remain": 1,
+        "unavailable": 1,
+        "lists": 2,
+        "paths": 4,
+        "needs": 1,
+        "later": 3,
         "bun": 1,
         "deno": 1,
-        "native": 1,
-        "windows": 1,
+        "setup": 2,
+        "supply": 1,
+        "supplies": 1,
         "first": 1,
         "positional": 1,
         "argument": 1,
@@ -8449,16 +8703,29 @@
         "new": 2,
         "empty": 1,
         "every": 3,
-        "command": 2,
-        "lives": 1,
+        "command": 3,
+        "lives": 2,
         "folder": 2,
         "point": 2,
         "verify": 2,
-        "inputs": 1,
-        "reports": 1,
+        "reports": 2,
         "combined": 1,
         "verdict": 2,
-        "means": 3,
+        "different": 1,
+        "places": 1,
+        "environment": 2,
+        "macos": 1,
+        "linux": 1,
+        "arguments": 1,
+        "passed": 1,
+        "container": 1,
+        "separators": 1,
+        "even": 1,
+        "process": 1,
+        "need": 1,
+        "separately": 1,
+        "compare": 1,
+        "installed": 1,
         "writes": 1,
         "raw": 1,
         "artifacts": 1,
@@ -8477,9 +8744,7 @@
         "get": 1,
         "folders": 1,
         "documents": 1,
-        "lists": 1,
         "profile": 1,
-        "install": 1,
         "complete": 1,
         "worked": 1,
         "example": 2,
@@ -8499,10 +8764,11 @@
         "sigint": 1,
         "sigterm": 1,
         "incomplete": 1,
-        "never": 2,
+        "never": 1,
         "reported": 1,
         "verified": 1,
         "pass": 2,
+        "means": 2,
         "systematic": 1,
         "testing": 1,
         "within": 1,
@@ -8519,10 +8785,8 @@
         "show": 1,
         "render": 1,
         "pele": 2,
-        "per": 1,
         "operator": 3,
         "asks": 2,
-        "image": 1,
         "large": 1,
         "read": 1,
         "text": 2,
@@ -8540,13 +8804,15 @@
         "result": 1,
         "json": 1,
         "manifest": 1,
-        "toolchain": 1,
         "profiles": 1,
-        "two-engine": 1,
-        "measured": 1,
-        "research": 1,
-        "trail": 1,
-        "task": 1
+        "shipped": 1,
+        "shape": 1,
+        "rejected": 1,
+        "prototype": 1,
+        "directions": 1,
+        "git": 1,
+        "history": 1,
+        "two-engine": 1
       },
       "variants": {
         "person noun": {
@@ -8581,43 +8847,42 @@
           }
         },
         "work item": {
-          "total": 1,
-          "forms": {
-            "task": 1
-          }
+          "total": 0,
+          "forms": {}
         },
         "code container": {
-          "total": 1,
+          "total": 2,
           "forms": {
-            "project": 1
+            "project": 2
           }
         },
         "skill kind": {
-          "total": 25,
+          "total": 31,
           "forms": {
-            "skill": 4,
+            "skill": 5,
             "skills": 2,
             "mode": 2,
-            "engine": 10,
-            "engines": 5,
+            "engine": 13,
+            "engines": 7,
             "base": 2
           }
         },
         "run noun": {
-          "total": 9,
+          "total": 19,
           "forms": {
-            "run": 3,
-            "runs": 2,
+            "run": 8,
+            "runs": 6,
             "ran": 1,
             "running": 1,
-            "pass": 2
+            "pass": 2,
+            "passed": 1
           }
         },
         "report verb": {
-          "total": 6,
+          "total": 7,
           "forms": {
             "report": 2,
-            "reports": 1,
+            "reports": 2,
             "reported": 1,
             "hand off": 1,
             "says": 1
@@ -8628,10 +8893,8 @@
           "forms": {}
         },
         "measure noun": {
-          "total": 1,
-          "forms": {
-            "measured": 1
-          }
+          "total": 0,
+          "forms": {}
         },
         "formal noun": {
           "total": 4,
@@ -8643,13 +8906,13 @@
         }
       },
       "style": {
-        "you": 2,
-        "imperative": 8,
+        "you": 4,
+        "imperative": 19,
         "modality": {
           "must": 1,
           "should": 0,
           "may": 0,
-          "never": 2,
+          "never": 1,
           "always": 0
         },
         "dashes": {
@@ -8658,12 +8921,12 @@
           "hyphenAsDash": 0
         },
         "banned": {},
-        "semicolons": 2,
+        "semicolons": 6,
         "etc": 0,
         "boldLabels": 0,
-        "sentenceCount": 22,
-        "avgSentence": 20,
-        "maxSentence": 44,
+        "sentenceCount": 34,
+        "avgSentence": 19.8,
+        "maxSentence": 46,
         "firstSentence": "One CLI and one evidence contract, split across four engine skills. This base owns the shared mechanics: running the tool, the output tree, exit codes, replay, and rendering. Load the engine skill for the workflow."
       }
     },
@@ -8678,12 +8941,16 @@
       },
       "name": "statechart-coyote",
       "description": "Systematically test a .NET implementation under Coyote's controlled scheduler and replay the failing schedule. Load after the statechart base skill. Use for .NET concurrency verification with Coyote.",
-      "words": 475,
-      "proseWords": 448,
+      "words": 571,
+      "proseWords": 544,
       "headings": [
         {
           "level": 1,
           "text": "Statechart: Coyote"
+        },
+        {
+          "level": 2,
+          "text": "Where it runs"
         },
         {
           "level": 2,
@@ -8714,13 +8981,23 @@
       "distinctive": [
         {
           "term": "coyote",
-          "count": 9,
+          "count": 10,
+          "docFreq": 2
+        },
+        {
+          "term": "net",
+          "count": 5,
           "docFreq": 2
         },
         {
           "term": "schedule",
           "count": 4,
           "docFreq": 1
+        },
+        {
+          "term": "host",
+          "count": 7,
+          "docFreq": 5
         },
         {
           "term": "replay",
@@ -8738,35 +9015,25 @@
           "docFreq": 1
         },
         {
+          "term": "project",
+          "count": 5,
+          "docFreq": 6
+        },
+        {
           "term": "budget",
           "count": 4,
           "docFreq": 4
         },
         {
-          "term": "net",
+          "term": "sdk",
           "count": 3,
           "docFreq": 2
-        },
-        {
-          "term": "database",
-          "count": 3,
-          "docFreq": 2
-        },
-        {
-          "term": "within",
-          "count": 3,
-          "docFreq": 3
-        },
-        {
-          "term": "cache",
-          "count": 3,
-          "docFreq": 3
         }
       ],
       "terms": {
         "systematically": 2,
-        "test": 4,
-        "net": 3,
+        "test": 6,
+        "net": 5,
         "implementation": 2,
         "coyotes": 3,
         "controlled": 2,
@@ -8778,15 +9045,15 @@
         "statechart": 2,
         "base": 3,
         "skill": 3,
-        "use": 1,
+        "use": 2,
         "concurrency": 2,
         "verification": 1,
-        "coyote": 9,
+        "coyote": 10,
         "tests": 2,
         "exploring": 1,
         "scheduling": 3,
         "decisions": 2,
-        "cli": 1,
+        "cli": 3,
         "evidence": 1,
         "tree": 1,
         "exit": 2,
@@ -8795,8 +9062,37 @@
         "rendering": 1,
         "rules": 1,
         "skills": 2,
-        "directory": 1,
-        "run": 8,
+        "directory": 2,
+        "runs": 2,
+        "primary": 1,
+        "execution": 1,
+        "windows": 1,
+        "host": 7,
+        "run": 11,
+        "engine": 2,
+        "docker": 1,
+        "builds": 2,
+        "project": 5,
+        "sdk": 3,
+        "invokes": 1,
+        "container": 1,
+        "see": 1,
+        "projects": 1,
+        "nuget": 1,
+        "state": 2,
+        "needs": 3,
+        "node": 2,
+        "later": 2,
+        "put": 1,
+        "clis": 1,
+        "tool": 2,
+        "repository": 1,
+        "holds": 1,
+        "fallback": 1,
+        "macos": 1,
+        "linux": 1,
+        "command": 2,
+        "separators": 1,
         "method-name": 1,
         "suffix": 1,
         "matching": 1,
@@ -8821,9 +9117,7 @@
         "budget": 4,
         "proof": 2,
         "path": 1,
-        "builds": 1,
         "target": 1,
-        "project": 3,
         "scratch": 2,
         "folder": 2,
         "rewrites": 1,
@@ -8838,18 +9132,16 @@
         "missing": 1,
         "toolchain": 1,
         "clear": 1,
-        "tool": 1,
         "install": 1,
         "instructions": 1,
         "reports": 2,
-        "readiness": 1,
+        "readiness": 2,
         "without": 2,
         "installing": 1,
         "anything": 1,
         "must": 1,
         "look": 1,
         "like": 1,
-        "needs": 2,
         "static": 1,
         "method": 2,
         "annotated": 1,
@@ -8871,7 +9163,6 @@
         "cache": 3,
         "network": 1,
         "seams": 2,
-        "runs": 1,
         "synchronously": 1,
         "nothing": 2,
         "thrown": 1,
@@ -8926,6 +9217,7 @@
         "adds": 1,
         "failure": 2,
         "modes": 1,
+        "check": 1,
         "rebuilds": 1,
         "replays": 1,
         "preserved": 2,
@@ -8952,12 +9244,9 @@
         "operator": 1,
         "combined": 1,
         "verdict": 1,
-        "command": 1,
-        "state": 1,
         "iteration": 1,
         "everything": 1,
         "references": 1,
-        "engine": 1,
         "shape": 1,
         "trace": 1
       },
@@ -8969,11 +9258,12 @@
           }
         },
         "verify family": {
-          "total": 10,
+          "total": 13,
           "forms": {
             "prove": 2,
             "proof": 2,
-            "test": 3,
+            "check": 1,
+            "test": 5,
             "tests": 2,
             "testing": 1
           }
@@ -9000,37 +9290,38 @@
           }
         },
         "code container": {
-          "total": 6,
+          "total": 10,
           "forms": {
-            "project": 3,
+            "repository": 1,
+            "project": 6,
             "code": 3
           }
         },
         "skill kind": {
-          "total": 8,
+          "total": 9,
           "forms": {
             "skill": 4,
             "modes": 1,
-            "engine": 1,
+            "engine": 2,
             "base": 2
           }
         },
         "run noun": {
-          "total": 10,
+          "total": 14,
           "forms": {
-            "run": 8,
-            "runs": 1,
+            "run": 11,
+            "runs": 2,
             "iteration": 1
           }
         },
         "report verb": {
-          "total": 7,
+          "total": 8,
           "forms": {
             "report": 2,
             "reports": 2,
             "hand off": 1,
             "says": 1,
-            "state": 1
+            "state": 2
           }
         },
         "change noun": {
@@ -9054,8 +9345,8 @@
         }
       },
       "style": {
-        "you": 1,
-        "imperative": 10,
+        "you": 2,
+        "imperative": 15,
         "modality": {
           "must": 1,
           "should": 0,
@@ -9066,14 +9357,14 @@
         "dashes": {
           "em": 0,
           "en": 0,
-          "hyphenAsDash": 1
+          "hyphenAsDash": 0
         },
         "banned": {},
-        "semicolons": 4,
+        "semicolons": 5,
         "etc": 0,
         "boldLabels": 0,
-        "sentenceCount": 24,
-        "avgSentence": 18.7,
+        "sentenceCount": 29,
+        "avgSentence": 18.8,
         "maxSentence": 57,
         "firstSentence": "Systematically tests a .NET implementation by exploring scheduling decisions. The CLI, evidence tree, exit codes, replay mechanics, and rendering rules are in the `statechart` base skill. `<skill dir>` below is that base skill's directory."
       }
@@ -9089,12 +9380,16 @@
       },
       "name": "statechart-lean",
       "description": "Audit a Lean 4 proof and draw its lemma dependency graph and proof tree as Mermaid, with trust classes, unproven paths, and tactic detail. Load after the statechart base skill. Use for Lean 4 proofs.",
-      "words": 731,
-      "proseWords": 698,
+      "words": 826,
+      "proseWords": 793,
       "headings": [
         {
           "level": 1,
           "text": "Statechart: Lean 4"
+        },
+        {
+          "level": 2,
+          "text": "Where it runs"
         },
         {
           "level": 2,
@@ -9129,7 +9424,7 @@
       "distinctive": [
         {
           "term": "lean",
-          "count": 12,
+          "count": 15,
           "docFreq": 2
         },
         {
@@ -9180,7 +9475,7 @@
       ],
       "terms": {
         "audit": 3,
-        "lean": 12,
+        "lean": 15,
         "proof": 5,
         "draw": 1,
         "lemma": 7,
@@ -9191,14 +9486,14 @@
         "trust": 4,
         "classes": 3,
         "unproven": 6,
-        "paths": 3,
+        "paths": 4,
         "tactic": 6,
         "detail": 1,
         "load": 1,
         "statechart": 2,
         "base": 4,
         "skill": 2,
-        "use": 1,
+        "use": 3,
         "proofs": 2,
         "audits": 1,
         "draws": 3,
@@ -9211,13 +9506,41 @@
         "rendering": 1,
         "rules": 2,
         "skills": 2,
-        "directory": 1,
+        "directory": 5,
         "mode": 1,
         "concurrency": 1,
         "engine": 1,
-        "run": 5,
-        "file": 3,
-        "pinned": 2,
+        "runs": 2,
+        "primary": 1,
+        "execution": 1,
+        "docker": 1,
+        "image": 4,
+        "carries": 2,
+        "node": 4,
+        "pinned": 4,
+        "toolchain": 2,
+        "install": 2,
+        "host": 2,
+        "normal": 1,
+        "build": 2,
+        "per": 3,
+        "machine": 1,
+        "run": 6,
+        "holds": 1,
+        "file": 4,
+        "macos": 1,
+        "linux": 1,
+        "runner": 1,
+        "mounts": 1,
+        "read-only": 1,
+        "current": 2,
+        "pass": 1,
+        "relative": 1,
+        "windows": 1,
+        "path": 2,
+        "exist": 1,
+        "inside": 3,
+        "container": 2,
         "standalone": 2,
         "takes": 1,
         "full": 2,
@@ -9232,7 +9555,7 @@
         "definitions": 2,
         "point": 1,
         "scratch": 1,
-        "folder": 4,
+        "folder": 5,
         "outside": 1,
         "repo": 1,
         "charts": 2,
@@ -9249,26 +9572,23 @@
         "shows": 1,
         "raw": 3,
         "lines": 1,
-        "inside": 1,
         "boxes": 3,
         "tla": 1,
         "specs": 1,
         "exits": 3,
         "inputs": 1,
-        "toolchain": 1,
-        "lookup": 1,
+        "sets": 1,
+        "fallback": 1,
         "checks": 1,
         "package": 5,
         "root": 1,
-        "install": 1,
         "every": 1,
         "resolved": 1,
         "binary": 1,
-        "must": 1,
+        "must": 2,
         "report": 1,
         "pin": 2,
         "version": 1,
-        "runs": 1,
         "lake": 2,
         "call": 1,
         "place": 1,
@@ -9281,6 +9601,7 @@
         "temporary": 1,
         "first": 1,
         "stays": 1,
+        "mounted": 1,
         "one": 3,
         "elaborates": 2,
         "four": 1,
@@ -9344,7 +9665,6 @@
         "untruncated": 1,
         "hypotheses": 1,
         "goals": 2,
-        "per": 2,
         "block": 1,
         "statements": 1,
         "diagnostics": 1,
@@ -9370,8 +9690,6 @@
         "title": 1,
         "replace": 2,
         "proof-tree": 1,
-        "node": 3,
-        "carries": 1,
         "stable": 1,
         "values": 1,
         "plus": 1,
@@ -9446,7 +9764,6 @@
         "nothing": 1,
         "extraction": 1,
         "explain": 1,
-        "build": 1,
         "verification": 1,
         "gate": 1,
         "lead": 1,
@@ -9457,14 +9774,12 @@
         "pele": 1,
         "operator": 2,
         "asks": 1,
-        "image": 1,
         "large": 1,
         "read": 1,
         "text": 2,
         "hand": 1,
         "give": 1,
         "regenerate": 1,
-        "path": 1,
         "note": 1,
         "references": 1
       },
@@ -9528,10 +9843,11 @@
           }
         },
         "run noun": {
-          "total": 6,
+          "total": 9,
           "forms": {
-            "run": 5,
-            "runs": 1
+            "run": 6,
+            "runs": 2,
+            "pass": 1
           }
         },
         "report verb": {
@@ -9561,9 +9877,9 @@
       },
       "style": {
         "you": 2,
-        "imperative": 11,
+        "imperative": 16,
         "modality": {
-          "must": 1,
+          "must": 2,
           "should": 0,
           "may": 1,
           "never": 2,
@@ -9575,11 +9891,11 @@
           "hyphenAsDash": 1
         },
         "banned": {},
-        "semicolons": 0,
+        "semicolons": 1,
         "etc": 0,
         "boldLabels": 0,
-        "sentenceCount": 28,
-        "avgSentence": 24.9,
+        "sentenceCount": 36,
+        "avgSentence": 22,
         "maxSentence": 82,
         "firstSentence": "Audits a Lean 4 proof and draws what it found. The CLI, evidence tree, exit codes, replay, and rendering rules are in the `statechart` base skill. `<skill dir>` below is that base skill's directory. Lean is its own mode, not a concurrency engine."
       }
@@ -9595,12 +9911,16 @@
       },
       "name": "statechart-spin",
       "description": "Exhaustively check a Promela model with Spin, name counterexample steps in the operator's words, and replay the trail. Load after the statechart base skill. Use for protocol model checking with Spin.",
-      "words": 555,
-      "proseWords": 524,
+      "words": 648,
+      "proseWords": 617,
       "headings": [
         {
           "level": 1,
           "text": "Statechart: Spin"
+        },
+        {
+          "level": 2,
+          "text": "Where it runs"
         },
         {
           "level": 2,
@@ -9634,29 +9954,29 @@
       "titleCaseHeadings": [],
       "distinctive": [
         {
+          "term": "spin",
+          "count": 9,
+          "docFreq": 2
+        },
+        {
           "term": "ltl",
           "count": 5,
           "docFreq": 1
         },
         {
-          "term": "spin",
-          "count": 6,
-          "docFreq": 2
-        },
-        {
           "term": "trail",
           "count": 7,
-          "docFreq": 4
+          "docFreq": 3
+        },
+        {
+          "term": "model",
+          "count": 11,
+          "docFreq": 10
         },
         {
           "term": "event",
           "count": 4,
           "docFreq": 1
-        },
-        {
-          "term": "model",
-          "count": 10,
-          "docFreq": 10
         },
         {
           "term": "replay",
@@ -9688,8 +10008,8 @@
         "exhaustively": 2,
         "check": 2,
         "promela": 3,
-        "model": 10,
-        "spin": 6,
+        "model": 11,
+        "spin": 9,
         "name": 3,
         "counterexample": 5,
         "steps": 3,
@@ -9701,7 +10021,7 @@
         "statechart": 2,
         "base": 3,
         "skill": 2,
-        "use": 3,
+        "use": 5,
         "protocol": 2,
         "checking": 1,
         "checks": 3,
@@ -9714,14 +10034,45 @@
         "rendering": 1,
         "rules": 2,
         "skills": 1,
-        "directory": 1,
-        "run": 2,
+        "directory": 4,
+        "runs": 3,
+        "primary": 1,
+        "execution": 2,
+        "docker": 2,
+        "image": 2,
+        "carries": 1,
+        "node": 1,
+        "compiler": 1,
+        "needs": 1,
+        "install": 1,
+        "host": 3,
+        "normal": 1,
+        "build": 1,
+        "per": 2,
+        "machine": 1,
+        "run": 3,
+        "holds": 2,
+        "macos": 1,
+        "linux": 1,
+        "runner": 1,
+        "mounts": 1,
+        "read-only": 1,
+        "current": 2,
+        "pass": 6,
+        "paths": 1,
+        "relative": 1,
+        "windows": 1,
+        "path": 1,
+        "exist": 1,
+        "inside": 1,
+        "container": 1,
+        "fallback": 2,
+        "unavailable": 1,
         "engine": 2,
         "order": 3,
         "copies": 1,
         "scratch": 1,
         "folder": 1,
-        "runs": 2,
         "preprocesses": 1,
         "compilers": 1,
         "preprocessor": 1,
@@ -9733,13 +10084,11 @@
         "inline": 3,
         "properties": 3,
         "acceptance": 2,
-        "pass": 5,
         "assertions": 1,
         "invalid": 2,
         "end": 7,
         "states": 4,
         "one": 4,
-        "per": 1,
         "ltl": 5,
         "property": 3,
         "reads": 1,
@@ -9770,13 +10119,11 @@
         "fails": 1,
         "explored": 1,
         "interleaving": 1,
-        "execution": 1,
         "ends": 1,
         "process": 2,
         "stuck": 1,
         "waiting": 1,
         "forever": 1,
-        "holds": 1,
         "every": 2,
         "behavior": 1,
         "stops": 2,
@@ -9870,12 +10217,12 @@
         "lines": 1,
         "means": 1,
         "reproduced": 1,
+        "command": 2,
         "hand": 1,
         "give": 1,
         "operator": 1,
         "combined": 1,
         "per-property": 1,
-        "command": 1,
         "depth": 1,
         "memory": 1,
         "budgets": 1,
@@ -9933,11 +10280,11 @@
           }
         },
         "run noun": {
-          "total": 9,
+          "total": 12,
           "forms": {
-            "run": 2,
-            "runs": 2,
-            "pass": 5
+            "run": 3,
+            "runs": 3,
+            "pass": 6
           }
         },
         "report verb": {
@@ -9963,9 +10310,9 @@
           }
         },
         "formal noun": {
-          "total": 18,
+          "total": 19,
           "forms": {
-            "model": 9,
+            "model": 10,
             "property": 3,
             "properties": 3,
             "verifier": 3
@@ -9974,7 +10321,7 @@
       },
       "style": {
         "you": 1,
-        "imperative": 10,
+        "imperative": 14,
         "modality": {
           "must": 0,
           "should": 0,
@@ -9988,11 +10335,11 @@
           "hyphenAsDash": 0
         },
         "banned": {},
-        "semicolons": 4,
+        "semicolons": 5,
         "etc": 0,
         "boldLabels": 0,
-        "sentenceCount": 25,
-        "avgSentence": 21,
+        "sentenceCount": 32,
+        "avgSentence": 19.3,
         "maxSentence": 49,
         "firstSentence": "Exhaustively checks a Promela model of a protocol. The CLI, evidence tree, exit codes, replay mechanics, and rendering rules are in the `statechart` base skill. `<skill dir>` below is that base skill's directory."
       }
@@ -10008,12 +10355,16 @@
       },
       "name": "statechart-tla",
       "description": "Model a system in TLA+, check it with TLC, and draw the explored state graph as a Mermaid statechart with shortest bug paths. Load after the statechart base skill. Use for TLA+ models and TLC charts.",
-      "words": 1132,
-      "proseWords": 1096,
+      "words": 1233,
+      "proseWords": 1197,
       "headings": [
         {
           "level": 1,
           "text": "Statechart: TLA+"
+        },
+        {
+          "level": 2,
+          "text": "Where it runs"
         },
         {
           "level": 2,
@@ -10053,7 +10404,7 @@
         },
         {
           "term": "tlc",
-          "count": 14,
+          "count": 16,
           "docFreq": 2
         },
         {
@@ -10062,24 +10413,24 @@
           "docFreq": 9
         },
         {
-          "term": "arrow",
-          "count": 6,
-          "docFreq": 1
-        },
-        {
           "term": "states",
           "count": 13,
           "docFreq": 7
         },
         {
-          "term": "tla",
-          "count": 9,
-          "docFreq": 4
+          "term": "arrow",
+          "count": 6,
+          "docFreq": 1
         },
         {
           "term": "rules",
           "count": 12,
           "docFreq": 8
+        },
+        {
+          "term": "tla",
+          "count": 8,
+          "docFreq": 4
         },
         {
           "term": "mark",
@@ -10100,9 +10451,9 @@
       "terms": {
         "model": 11,
         "system": 1,
-        "tla": 9,
+        "tla": 8,
         "check": 4,
-        "tlc": 14,
+        "tlc": 16,
         "draw": 2,
         "explored": 1,
         "state": 24,
@@ -10111,11 +10462,11 @@
         "statechart": 3,
         "shortest": 3,
         "bug": 9,
-        "paths": 2,
+        "paths": 3,
         "load": 1,
         "base": 4,
         "skill": 2,
-        "use": 1,
+        "use": 3,
         "models": 1,
         "charts": 1,
         "writes": 2,
@@ -10130,28 +10481,62 @@
         "rendering": 1,
         "rules": 12,
         "skills": 2,
-        "directory": 1,
-        "run": 5,
+        "directory": 4,
+        "runs": 3,
+        "primary": 1,
+        "execution": 1,
+        "docker": 2,
+        "image": 4,
+        "carries": 1,
+        "node": 1,
+        "temurin": 1,
+        "jdk": 1,
+        "tla2tools": 1,
+        "install": 2,
+        "host": 3,
+        "normal": 1,
+        "build": 1,
+        "per": 8,
+        "machine": 1,
+        "run": 7,
+        "holds": 3,
+        "spec": 3,
+        "macos": 1,
+        "linux": 1,
+        "runner": 1,
+        "mounts": 1,
+        "read-only": 1,
+        "current": 2,
+        "pass": 2,
+        "relative": 1,
+        "windows": 1,
+        "path": 10,
+        "exist": 1,
+        "inside": 2,
+        "container": 1,
         "work": 1,
         "scratch": 2,
         "folder": 3,
         "outside": 2,
         "repo": 2,
         "write": 6,
-        "spec": 2,
         "config": 5,
-        "first": 4,
-        "installs": 1,
-        "java": 2,
-        "mise": 1,
-        "needs": 2,
-        "network": 1,
-        "access": 1,
+        "java": 3,
+        "anything": 1,
+        "time": 1,
         "applies": 1,
         "files": 2,
         "exits": 1,
         "inputs": 1,
         "point": 2,
+        "fallback": 1,
+        "unavailable": 1,
+        "first": 4,
+        "installs": 1,
+        "mise": 1,
+        "needs": 2,
+        "network": 1,
+        "access": 1,
         "rule": 16,
         "operator": 7,
         "agrees": 1,
@@ -10206,7 +10591,6 @@
         "one": 9,
         "parallel": 1,
         "region": 2,
-        "per": 7,
         "key": 1,
         "sees": 2,
         "cares": 1,
@@ -10273,7 +10657,6 @@
         "omits": 3,
         "steps": 7,
         "stay": 1,
-        "inside": 1,
         "split": 1,
         "must": 1,
         "see": 1,
@@ -10343,14 +10726,12 @@
         "explore": 1,
         "deadlock": 1,
         "past-bound": 1,
-        "path": 8,
         "ends": 2,
         "gives": 2,
         "excluded": 2,
         "another": 1,
         "reaches": 1,
         "next": 1,
-        "runs": 2,
         "worker": 1,
         "written": 3,
         "drops": 1,
@@ -10372,7 +10753,6 @@
         "tlcs": 2,
         "order": 1,
         "counterexample": 1,
-        "holds": 2,
         "output": 3,
         "found": 1,
         "repeats": 1,
@@ -10387,7 +10767,6 @@
         "render": 1,
         "pele": 1,
         "asks": 1,
-        "image": 1,
         "large": 1,
         "text": 2,
         "hand": 1,
@@ -10459,10 +10838,11 @@
           }
         },
         "run noun": {
-          "total": 7,
+          "total": 12,
           "forms": {
-            "run": 5,
-            "runs": 2
+            "run": 7,
+            "runs": 3,
+            "pass": 2
           }
         },
         "report verb": {
@@ -10495,7 +10875,7 @@
       },
       "style": {
         "you": 4,
-        "imperative": 23,
+        "imperative": 29,
         "modality": {
           "must": 1,
           "should": 0,
@@ -10509,11 +10889,11 @@
           "hyphenAsDash": 2
         },
         "banned": {},
-        "semicolons": 0,
+        "semicolons": 2,
         "etc": 0,
         "boldLabels": 0,
-        "sentenceCount": 61,
-        "avgSentence": 17.9,
+        "sentenceCount": 68,
+        "avgSentence": 17.5,
         "maxSentence": 58,
         "firstSentence": "Writes and reads the TLA+ product. The CLI, evidence tree, exit codes, replay, and rendering rules are in the `statechart` base skill. `<skill dir>` below is that base skill's directory."
       }
@@ -11059,7 +11439,7 @@
         {
           "term": "sentence",
           "count": 10,
-          "docFreq": 10
+          "docFreq": 11
         },
         {
           "term": "taxis",
@@ -11930,14 +12310,14 @@
           "docFreq": 2
         },
         {
-          "term": "sentence",
-          "count": 4,
-          "docFreq": 10
-        },
-        {
           "term": "phrases",
           "count": 2,
           "docFreq": 3
+        },
+        {
+          "term": "sentence",
+          "count": 4,
+          "docFreq": 11
         }
       ],
       "terms": {
@@ -12433,13 +12813,13 @@
       }
     }
   ],
-  "totalWords": 15566,
-  "totalProseWords": 14315,
+  "totalWords": 16356,
+  "totalProseWords": 15062,
   "frequency": [
     {
       "term": "one",
-      "count": 140,
-      "docFreq": 27
+      "count": 142,
+      "docFreq": 28
     },
     {
       "term": "code",
@@ -12448,13 +12828,23 @@
     },
     {
       "term": "skill",
-      "count": 108,
+      "count": 109,
       "docFreq": 16
     },
     {
       "term": "run",
-      "count": 84,
+      "count": 96,
       "docFreq": 18
+    },
+    {
+      "term": "use",
+      "count": 74,
+      "docFreq": 22
+    },
+    {
+      "term": "state",
+      "count": 72,
+      "docFreq": 20
     },
     {
       "term": "every",
@@ -12462,33 +12852,23 @@
       "docFreq": 24
     },
     {
-      "term": "state",
-      "count": 71,
-      "docFreq": 20
-    },
-    {
       "term": "user",
-      "count": 70,
-      "docFreq": 13
+      "count": 71,
+      "docFreq": 14
     },
     {
       "term": "check",
-      "count": 60,
-      "docFreq": 16
-    },
-    {
-      "term": "use",
-      "count": 59,
-      "docFreq": 21
+      "count": 64,
+      "docFreq": 18
     },
     {
       "term": "change",
-      "count": 48,
-      "docFreq": 16
+      "count": 51,
+      "docFreq": 17
     },
     {
       "term": "model",
-      "count": 47,
+      "count": 48,
       "docFreq": 10
     },
     {
@@ -12497,24 +12877,24 @@
       "docFreq": 8
     },
     {
+      "term": "name",
+      "count": 43,
+      "docFreq": 17
+    },
+    {
+      "term": "write",
+      "count": 42,
+      "docFreq": 21
+    },
+    {
       "term": "first",
       "count": 41,
       "docFreq": 20
     },
     {
-      "term": "name",
-      "count": 41,
-      "docFreq": 16
-    },
-    {
       "term": "never",
-      "count": 41,
+      "count": 40,
       "docFreq": 17
-    },
-    {
-      "term": "write",
-      "count": 39,
-      "docFreq": 20
     },
     {
       "term": "step",
@@ -12522,9 +12902,19 @@
       "docFreq": 10
     },
     {
+      "term": "evidence",
+      "count": 37,
+      "docFreq": 15
+    },
+    {
       "term": "keep",
       "count": 36,
       "docFreq": 15
+    },
+    {
+      "term": "per",
+      "count": 36,
+      "docFreq": 10
     },
     {
       "term": "say",
@@ -12532,14 +12922,14 @@
       "docFreq": 12
     },
     {
-      "term": "evidence",
-      "count": 34,
-      "docFreq": 14
-    },
-    {
       "term": "read",
       "count": 34,
       "docFreq": 20
+    },
+    {
+      "term": "runs",
+      "count": 34,
+      "docFreq": 13
     },
     {
       "term": "chart",
@@ -12547,14 +12937,14 @@
       "docFreq": 4
     },
     {
-      "term": "per",
-      "count": 32,
-      "docFreq": 10
-    },
-    {
       "term": "work",
       "count": 32,
       "docFreq": 15
+    },
+    {
+      "term": "test",
+      "count": 31,
+      "docFreq": 12
     },
     {
       "term": "fix",
@@ -12562,14 +12952,14 @@
       "docFreq": 11
     },
     {
+      "term": "pass",
+      "count": 30,
+      "docFreq": 11
+    },
+    {
       "term": "commit",
       "count": 29,
       "docFreq": 8
-    },
-    {
-      "term": "test",
-      "count": 29,
-      "docFreq": 12
     },
     {
       "term": "new",
@@ -12582,9 +12972,19 @@
       "docFreq": 9
     },
     {
+      "term": "two",
+      "count": 28,
+      "docFreq": 15
+    },
+    {
       "term": "feature",
       "count": 27,
       "docFreq": 5
+    },
+    {
+      "term": "file",
+      "count": 27,
+      "docFreq": 16
     },
     {
       "term": "real",
@@ -12597,14 +12997,14 @@
       "docFreq": 12
     },
     {
-      "term": "file",
+      "term": "host",
       "count": 26,
-      "docFreq": 16
+      "docFreq": 5
     },
     {
-      "term": "pass",
+      "term": "path",
       "count": 26,
-      "docFreq": 9
+      "docFreq": 13
     },
     {
       "term": "rule",
@@ -12612,9 +13012,9 @@
       "docFreq": 9
     },
     {
-      "term": "runs",
+      "term": "sentence",
       "count": 26,
-      "docFreq": 13
+      "docFreq": 11
     },
     {
       "term": "ask",
@@ -12632,14 +13032,9 @@
       "docFreq": 6
     },
     {
-      "term": "sentence",
-      "count": 25,
-      "docFreq": 10
-    },
-    {
-      "term": "two",
-      "count": 25,
-      "docFreq": 15
+      "term": "result",
+      "count": 24,
+      "docFreq": 13
     },
     {
       "term": "rules",
@@ -12657,23 +13052,28 @@
       "docFreq": 8
     },
     {
-      "term": "point",
-      "count": 23,
-      "docFreq": 13
-    },
-    {
-      "term": "result",
-      "count": 23,
-      "docFreq": 12
-    },
-    {
       "term": "apply",
-      "count": 22,
-      "docFreq": 19
+      "count": 23,
+      "docFreq": 20
+    },
+    {
+      "term": "command",
+      "count": 23,
+      "docFreq": 11
+    },
+    {
+      "term": "lean",
+      "count": 23,
+      "docFreq": 2
     },
     {
       "term": "make",
-      "count": 22,
+      "count": 23,
+      "docFreq": 14
+    },
+    {
+      "term": "point",
+      "count": 23,
       "docFreq": 13
     },
     {
@@ -12687,9 +13087,9 @@
       "docFreq": 7
     },
     {
-      "term": "path",
+      "term": "build",
       "count": 21,
-      "docFreq": 11
+      "docFreq": 12
     },
     {
       "term": "property",
@@ -12702,12 +13102,22 @@
       "docFreq": 6
     },
     {
+      "term": "start",
+      "count": 21,
+      "docFreq": 13
+    },
+    {
       "term": "without",
       "count": 21,
       "docFreq": 13
     },
     {
       "term": "data",
+      "count": 20,
+      "docFreq": 8
+    },
+    {
+      "term": "directory",
       "count": 20,
       "docFreq": 8
     },
@@ -12722,24 +13132,29 @@
       "docFreq": 11
     },
     {
-      "term": "start",
-      "count": 20,
-      "docFreq": 12
-    },
-    {
       "term": "base",
       "count": 19,
       "docFreq": 7
     },
     {
-      "term": "command",
+      "term": "claim",
       "count": 19,
-      "docFreq": 10
+      "docFreq": 8
+    },
+    {
+      "term": "coyote",
+      "count": 19,
+      "docFreq": 2
     },
     {
       "term": "exit",
       "count": 19,
       "docFreq": 6
+    },
+    {
+      "term": "tla",
+      "count": 19,
+      "docFreq": 4
     },
     {
       "term": "verify",
@@ -12762,9 +13177,9 @@
       "docFreq": 11
     },
     {
-      "term": "mode",
+      "term": "paths",
       "count": 18,
-      "docFreq": 8
+      "docFreq": 9
     },
     {
       "term": "question",
@@ -12782,14 +13197,34 @@
       "docFreq": 10
     },
     {
+      "term": "tlc",
+      "count": 18,
+      "docFreq": 2
+    },
+    {
       "term": "end",
       "count": 17,
       "docFreq": 7
     },
     {
+      "term": "engine",
+      "count": 17,
+      "docFreq": 4
+    },
+    {
       "term": "harness",
       "count": 17,
       "docFreq": 5
+    },
+    {
+      "term": "mode",
+      "count": 17,
+      "docFreq": 7
+    },
+    {
+      "term": "must",
+      "count": 17,
+      "docFreq": 10
     },
     {
       "term": "proof",
@@ -12807,6 +13242,16 @@
       "docFreq": 11
     },
     {
+      "term": "spin",
+      "count": 17,
+      "docFreq": 2
+    },
+    {
+      "term": "tool",
+      "count": 17,
+      "docFreq": 6
+    },
+    {
       "term": "writing",
       "count": 17,
       "docFreq": 10
@@ -12817,14 +13262,14 @@
       "docFreq": 8
     },
     {
-      "term": "build",
-      "count": 16,
-      "docFreq": 9
-    },
-    {
       "term": "changed",
       "count": 16,
       "docFreq": 5
+    },
+    {
+      "term": "current",
+      "count": 16,
+      "docFreq": 9
     },
     {
       "term": "drive",
@@ -12837,29 +13282,14 @@
       "docFreq": 10
     },
     {
-      "term": "lean",
-      "count": 16,
-      "docFreq": 2
-    },
-    {
-      "term": "means",
-      "count": 16,
-      "docFreq": 9
-    },
-    {
-      "term": "must",
-      "count": 16,
-      "docFreq": 10
-    },
-    {
       "term": "output",
       "count": 16,
       "docFreq": 9
     },
     {
-      "term": "tool",
+      "term": "shape",
       "count": 16,
-      "docFreq": 6
+      "docFreq": 12
     },
     {
       "term": "way",
@@ -12867,14 +13297,14 @@
       "docFreq": 8
     },
     {
+      "term": "cli",
+      "count": 15,
+      "docFreq": 7
+    },
+    {
       "term": "codes",
       "count": 15,
       "docFreq": 9
-    },
-    {
-      "term": "default",
-      "count": 15,
-      "docFreq": 7
     },
     {
       "term": "drift",
@@ -12882,14 +13312,19 @@
       "docFreq": 3
     },
     {
+      "term": "image",
+      "count": 15,
+      "docFreq": 5
+    },
+    {
+      "term": "means",
+      "count": 15,
+      "docFreq": 9
+    },
+    {
       "term": "repo",
       "count": 15,
       "docFreq": 7
-    },
-    {
-      "term": "shape",
-      "count": 15,
-      "docFreq": 11
     },
     {
       "term": "side",
@@ -12900,16 +13335,6 @@
       "term": "tell",
       "count": 15,
       "docFreq": 6
-    },
-    {
-      "term": "tla",
-      "count": 15,
-      "docFreq": 4
-    },
-    {
-      "term": "tlc",
-      "count": 15,
-      "docFreq": 2
     },
     {
       "term": "another",
@@ -12932,6 +13357,11 @@
       "docFreq": 6
     },
     {
+      "term": "default",
+      "count": 14,
+      "docFreq": 7
+    },
+    {
       "term": "explain",
       "count": 14,
       "docFreq": 5
@@ -12940,6 +13370,16 @@
       "term": "instead",
       "count": 14,
       "docFreq": 10
+    },
+    {
+      "term": "node",
+      "count": 14,
+      "docFreq": 6
+    },
+    {
+      "term": "number",
+      "count": 14,
+      "docFreq": 5
     },
     {
       "term": "operator",
@@ -12952,106 +13392,46 @@
       "docFreq": 8
     },
     {
-      "term": "engine",
+      "term": "anything",
       "count": 13,
-      "docFreq": 4
+      "docFreq": 10
+    },
+    {
+      "term": "behavior",
+      "count": 13,
+      "docFreq": 7
+    },
+    {
+      "term": "commands",
+      "count": 13,
+      "docFreq": 8
+    },
+    {
+      "term": "docker",
+      "count": 13,
+      "docFreq": 5
     },
     {
       "term": "fails",
       "count": 13,
       "docFreq": 8
-    },
-    {
-      "term": "language",
-      "count": 13,
-      "docFreq": 6
-    },
-    {
-      "term": "load",
-      "count": 13,
-      "docFreq": 8
-    },
-    {
-      "term": "nothing",
-      "count": 13,
-      "docFreq": 9
-    },
-    {
-      "term": "number",
-      "count": 13,
-      "docFreq": 4
-    },
-    {
-      "term": "scratch",
-      "count": 13,
-      "docFreq": 9
-    },
-    {
-      "term": "source",
-      "count": 13,
-      "docFreq": 6
-    },
-    {
-      "term": "system",
-      "count": 13,
-      "docFreq": 10
-    },
-    {
-      "term": "teach",
-      "count": 13,
-      "docFreq": 3
-    },
-    {
-      "term": "tree",
-      "count": 13,
-      "docFreq": 7
-    },
-    {
-      "term": "update",
-      "count": 13,
-      "docFreq": 4
-    },
-    {
-      "term": "whether",
-      "count": 13,
-      "docFreq": 9
-    },
-    {
-      "term": "anything",
-      "count": 12,
-      "docFreq": 9
-    },
-    {
-      "term": "behavior",
-      "count": 12,
-      "docFreq": 6
-    },
-    {
-      "term": "breaks",
-      "count": 12,
-      "docFreq": 5
-    },
-    {
-      "term": "case",
-      "count": 12,
-      "docFreq": 8
     }
   ],
   "bigrams": [
     {
+      "phrase": "and the",
+      "count": 62,
+      "docFreq": 18
+    },
+    {
       "phrase": "the user",
-      "count": 59,
-      "docFreq": 11
+      "count": 60,
+      "docFreq": 12
     },
     {
       "phrase": "in the",
-      "count": 51,
+      "count": 55,
       "docFreq": 16
-    },
-    {
-      "phrase": "and the",
-      "count": 49,
-      "docFreq": 17
     },
     {
       "phrase": "the code",
@@ -13059,14 +13439,19 @@
       "docFreq": 11
     },
     {
-      "phrase": "when the",
-      "count": 34,
-      "docFreq": 18
+      "phrase": "do not",
+      "count": 38,
+      "docFreq": 21
     },
     {
       "phrase": "if the",
-      "count": 33,
-      "docFreq": 18
+      "count": 35,
+      "docFreq": 19
+    },
+    {
+      "phrase": "when the",
+      "count": 35,
+      "docFreq": 19
     },
     {
       "phrase": "or a",
@@ -13074,9 +13459,19 @@
       "docFreq": 14
     },
     {
-      "phrase": "do not",
-      "count": 31,
+      "phrase": "to the",
+      "count": 32,
       "docFreq": 18
+    },
+    {
+      "phrase": "the same",
+      "count": 29,
+      "docFreq": 19
+    },
+    {
+      "phrase": "with the",
+      "count": 29,
+      "docFreq": 19
     },
     {
       "phrase": "in a",
@@ -13084,24 +13479,19 @@
       "docFreq": 15
     },
     {
+      "phrase": "is a",
+      "count": 28,
+      "docFreq": 18
+    },
+    {
       "phrase": "the verification",
       "count": 28,
       "docFreq": 3
     },
     {
-      "phrase": "to the",
-      "count": 28,
+      "phrase": "from the",
+      "count": 26,
       "docFreq": 16
-    },
-    {
-      "phrase": "is a",
-      "count": 26,
-      "docFreq": 17
-    },
-    {
-      "phrase": "the same",
-      "count": 26,
-      "docFreq": 18
     },
     {
       "phrase": "what the",
@@ -13109,22 +13499,37 @@
       "docFreq": 15
     },
     {
-      "phrase": "with the",
-      "count": 25,
-      "docFreq": 18
+      "phrase": "does not",
+      "count": 23,
+      "docFreq": 10
     },
     {
-      "phrase": "from the",
-      "count": 22,
-      "docFreq": 15
+      "phrase": "is the",
+      "count": 23,
+      "docFreq": 13
     },
     {
       "phrase": "the model",
-      "count": 21,
+      "count": 22,
       "docFreq": 5
     },
     {
+      "phrase": "the skill",
+      "count": 21,
+      "docFreq": 8
+    },
+    {
+      "phrase": "when a",
+      "count": 21,
+      "docFreq": 16
+    },
+    {
       "phrase": "as a",
+      "count": 20,
+      "docFreq": 12
+    },
+    {
+      "phrase": "name the",
       "count": 20,
       "docFreq": 12
     },
@@ -13139,39 +13544,24 @@
       "docFreq": 13
     },
     {
-      "phrase": "the skill",
-      "count": 20,
-      "docFreq": 7
-    },
-    {
-      "phrase": "when a",
-      "count": 20,
-      "docFreq": 15
-    },
-    {
-      "phrase": "does not",
-      "count": 19,
-      "docFreq": 8
-    },
-    {
       "phrase": "or the",
+      "count": 20,
+      "docFreq": 12
+    },
+    {
+      "phrase": "on the",
       "count": 19,
       "docFreq": 12
+    },
+    {
+      "phrase": "such as",
+      "count": 19,
+      "docFreq": 7
     },
     {
       "phrase": "for a",
       "count": 18,
       "docFreq": 10
-    },
-    {
-      "phrase": "is the",
-      "count": 18,
-      "docFreq": 10
-    },
-    {
-      "phrase": "name the",
-      "count": 18,
-      "docFreq": 11
     },
     {
       "phrase": "the chart",
@@ -13184,14 +13574,19 @@
       "docFreq": 9
     },
     {
+      "phrase": "before you",
+      "count": 16,
+      "docFreq": 8
+    },
+    {
       "phrase": "it is",
       "count": 16,
       "docFreq": 9
     },
     {
-      "phrase": "such as",
+      "phrase": "the check",
       "count": 16,
-      "docFreq": 6
+      "docFreq": 5
     },
     {
       "phrase": "use for",
@@ -13199,9 +13594,9 @@
       "docFreq": 16
     },
     {
-      "phrase": "before you",
-      "count": 15,
-      "docFreq": 7
+      "phrase": "use the",
+      "count": 16,
+      "docFreq": 12
     },
     {
       "phrase": "for the",
@@ -13219,11 +13614,6 @@
       "docFreq": 5
     },
     {
-      "phrase": "the check",
-      "count": 15,
-      "docFreq": 4
-    },
-    {
       "phrase": "what it",
       "count": 15,
       "docFreq": 11
@@ -13232,6 +13622,11 @@
       "phrase": "with a",
       "count": 15,
       "docFreq": 11
+    },
+    {
+      "phrase": "the current",
+      "count": 14,
+      "docFreq": 9
     },
     {
       "phrase": "the operator",
@@ -13244,9 +13639,14 @@
       "docFreq": 9
     },
     {
-      "phrase": "on the",
+      "phrase": "only when",
       "count": 13,
       "docFreq": 9
+    },
+    {
+      "phrase": "the command",
+      "count": 13,
+      "docFreq": 7
     },
     {
       "phrase": "the first",
@@ -13259,6 +13659,16 @@
       "docFreq": 7
     },
     {
+      "phrase": "the run",
+      "count": 13,
+      "docFreq": 7
+    },
+    {
+      "phrase": "apply when",
+      "count": 12,
+      "docFreq": 12
+    },
+    {
       "phrase": "is not",
       "count": 12,
       "docFreq": 11
@@ -13269,13 +13679,18 @@
       "docFreq": 9
     },
     {
-      "phrase": "the command",
+      "phrase": "the host",
       "count": 12,
-      "docFreq": 6
+      "docFreq": 5
     },
     {
-      "phrase": "the run",
+      "phrase": "where it",
       "count": 12,
+      "docFreq": 12
+    },
+    {
+      "phrase": "a check",
+      "count": 11,
       "docFreq": 7
     },
     {
@@ -13299,11 +13714,6 @@
       "docFreq": 8
     },
     {
-      "phrase": "apply when",
-      "count": 11,
-      "docFreq": 11
-    },
-    {
       "phrase": "at a",
       "count": 11,
       "docFreq": 6
@@ -13319,17 +13729,32 @@
       "docFreq": 7
     },
     {
-      "phrase": "only when",
-      "count": 11,
-      "docFreq": 9
-    },
-    {
       "phrase": "read the",
       "count": 11,
       "docFreq": 9
     },
     {
+      "phrase": "run the",
+      "count": 11,
+      "docFreq": 9
+    },
+    {
+      "phrase": "state the",
+      "count": 11,
+      "docFreq": 9
+    },
+    {
+      "phrase": "the result",
+      "count": 11,
+      "docFreq": 9
+    },
+    {
       "phrase": "the target",
+      "count": 11,
+      "docFreq": 9
+    },
+    {
+      "phrase": "write the",
       "count": 11,
       "docFreq": 9
     },
@@ -13354,19 +13779,9 @@
       "docFreq": 8
     },
     {
-      "phrase": "run the",
-      "count": 10,
-      "docFreq": 8
-    },
-    {
       "phrase": "show the",
       "count": 10,
       "docFreq": 8
-    },
-    {
-      "phrase": "state the",
-      "count": 10,
-      "docFreq": 9
     },
     {
       "phrase": "that you",
@@ -13384,19 +13799,9 @@
       "docFreq": 2
     },
     {
-      "phrase": "the result",
-      "count": 10,
-      "docFreq": 8
-    },
-    {
       "phrase": "this skill",
       "count": 10,
       "docFreq": 8
-    },
-    {
-      "phrase": "use the",
-      "count": 10,
-      "docFreq": 6
     },
     {
       "phrase": "when you",
@@ -13409,32 +13814,7 @@
       "docFreq": 5
     },
     {
-      "phrase": "a check",
-      "count": 9,
-      "docFreq": 6
-    },
-    {
-      "phrase": "a real",
-      "count": 9,
-      "docFreq": 6
-    },
-    {
-      "phrase": "before the",
-      "count": 9,
-      "docFreq": 5
-    },
-    {
-      "phrase": "fix the",
-      "count": 9,
-      "docFreq": 8
-    },
-    {
-      "phrase": "next agent",
-      "count": 9,
-      "docFreq": 3
-    },
-    {
-      "phrase": "of a",
+      "phrase": "a change",
       "count": 9,
       "docFreq": 6
     }
@@ -13462,6 +13842,11 @@
     },
     {
       "phrase": "in the code",
+      "count": 6,
+      "docFreq": 3
+    },
+    {
+      "phrase": "the current directory",
       "count": 6,
       "docFreq": 3
     },
@@ -13526,7 +13911,27 @@
       "docFreq": 4
     },
     {
+      "phrase": "macos or linux",
+      "count": 5,
+      "docFreq": 5
+    },
+    {
       "phrase": "off give the",
+      "count": 5,
+      "docFreq": 5
+    },
+    {
+      "phrase": "on macos or",
+      "count": 5,
+      "docFreq": 5
+    },
+    {
+      "phrase": "on the host",
+      "count": 5,
+      "docFreq": 4
+    },
+    {
+      "phrase": "or linux use",
       "count": 5,
       "docFreq": 5
     },
@@ -13566,6 +13971,11 @@
       "docFreq": 3
     },
     {
+      "phrase": "where it runs",
+      "count": 5,
+      "docFreq": 5
+    },
+    {
       "phrase": "a model checker",
       "count": 4,
       "docFreq": 2
@@ -13601,6 +14011,11 @@
       "docFreq": 4
     },
     {
+      "phrase": "at and the",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
       "phrase": "base skill below",
       "count": 4,
       "docFreq": 4
@@ -13626,6 +14041,11 @@
       "docFreq": 2
     },
     {
+      "phrase": "execution is the",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
       "phrase": "in the codes",
       "count": 4,
       "docFreq": 2
@@ -13634,6 +14054,11 @@
       "phrase": "in the verification",
       "count": 4,
       "docFreq": 1
+    },
+    {
+      "phrase": "inside the container",
+      "count": 4,
+      "docFreq": 3
     },
     {
       "phrase": "into a new",
@@ -13651,7 +14076,17 @@
       "docFreq": 4
     },
     {
+      "phrase": "it does not",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
       "phrase": "it is a",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
+      "phrase": "it runs primary",
       "count": 4,
       "docFreq": 4
     },
@@ -13666,7 +14101,22 @@
       "docFreq": 1
     },
     {
+      "phrase": "linux use the",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
       "phrase": "load after the",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
+      "phrase": "observation that would",
+      "count": 4,
+      "docFreq": 2
+    },
+    {
+      "phrase": "once per machine",
       "count": 4,
       "docFreq": 4
     },
@@ -13686,6 +14136,16 @@
       "docFreq": 3
     },
     {
+      "phrase": "primary execution is",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
+      "phrase": "read-only at and",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
       "phrase": "rendering rules are",
       "count": 4,
       "docFreq": 4
@@ -13697,6 +14157,16 @@
     },
     {
       "phrase": "rules are in",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
+      "phrase": "run from the",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
+      "phrase": "runs primary execution",
       "count": 4,
       "docFreq": 4
     },
@@ -13741,113 +14211,23 @@
       "docFreq": 4
     },
     {
+      "phrase": "that holds the",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
       "phrase": "that the verification",
       "count": 4,
       "docFreq": 2
-    },
-    {
-      "phrase": "the base skill",
-      "count": 4,
-      "docFreq": 4
-    },
-    {
-      "phrase": "the code changed",
-      "count": 4,
-      "docFreq": 2
-    },
-    {
-      "phrase": "the commit that",
-      "count": 4,
-      "docFreq": 2
-    },
-    {
-      "phrase": "the operator asks",
-      "count": 4,
-      "docFreq": 3
-    },
-    {
-      "phrase": "the previous run",
-      "count": 4,
-      "docFreq": 1
-    },
-    {
-      "phrase": "the smallest change",
-      "count": 4,
-      "docFreq": 2
-    },
-    {
-      "phrase": "the statechart base",
-      "count": 4,
-      "docFreq": 4
-    },
-    {
-      "phrase": "the unslop skill",
-      "count": 4,
-      "docFreq": 3
-    },
-    {
-      "phrase": "the user is",
-      "count": 4,
-      "docFreq": 3
-    },
-    {
-      "phrase": "the user to",
-      "count": 4,
-      "docFreq": 3
-    },
-    {
-      "phrase": "the verification describes",
-      "count": 4,
-      "docFreq": 2
-    },
-    {
-      "phrase": "this skill is",
-      "count": 4,
-      "docFreq": 4
-    },
-    {
-      "phrase": "what it does",
-      "count": 4,
-      "docFreq": 4
-    },
-    {
-      "phrase": "when the operator",
-      "count": 4,
-      "docFreq": 3
-    },
-    {
-      "phrase": "a feature map",
-      "count": 3,
-      "docFreq": 1
-    },
-    {
-      "phrase": "a new folder",
-      "count": 3,
-      "docFreq": 3
-    },
-    {
-      "phrase": "a promela model",
-      "count": 3,
-      "docFreq": 2
-    },
-    {
-      "phrase": "a real invariant",
-      "count": 3,
-      "docFreq": 2
-    },
-    {
-      "phrase": "a reviewer can",
-      "count": 3,
-      "docFreq": 3
     }
   ],
   "variants": {
     "person noun": {
       "totals": {
-        "user": 74,
+        "user": 75,
         "operator": 18,
         "reader": 8,
-        "human": 7,
+        "human": 6,
         "person": 3,
         "users": 2,
         "learner": 1
@@ -13858,8 +14238,8 @@
         "create-verification-skill": 10,
         "statechart-tla": 10,
         "create-formal-verification-skill": 8,
-        "hitl-mode": 6,
         "ubiquitous-language": 6,
+        "hitl-mode": 5,
         "teach": 5,
         "technical-writing": 4,
         "benchmark-checklist": 3,
@@ -13871,6 +14251,7 @@
         "bro": 1,
         "maintain-verification-skill": 1,
         "principle-exhaust-the-design-space": 1,
+        "principle-make-the-claim-checkable": 1,
         "principle-test-behavior-not-implementation": 1,
         "principle-verify-it-works": 1,
         "reframe": 1,
@@ -13880,18 +14261,18 @@
     },
     "verify family": {
       "totals": {
-        "check": 56,
+        "check": 59,
         "verification": 40,
-        "test": 25,
+        "test": 27,
         "verify": 17,
         "proof": 15,
         "checks": 14,
         "confirm": 8,
         "tests": 7,
-        "prove": 6,
+        "prove": 7,
+        "verified": 6,
         "proves": 6,
         "checked": 6,
-        "verified": 5,
         "confirmed": 3,
         "proven": 3,
         "validation": 2,
@@ -13910,10 +14291,10 @@
         "maintain-formal-verification-skill": 53,
         "create-formal-verification-skill": 39,
         "create-verification-skill": 19,
+        "statechart-coyote": 13,
         "principle-test-behavior-not-implementation": 12,
         "maintain-verification-skill": 10,
         "statechart": 10,
-        "statechart-coyote": 10,
         "hitl-mode": 9,
         "statechart-tla": 9,
         "benchmark-checklist": 8,
@@ -13923,6 +14304,7 @@
         "principle-sequence-verifiable-units": 5,
         "principle-verify-it-works": 5,
         "principle-boundary-discipline": 4,
+        "principle-make-the-claim-checkable": 4,
         "socratic-tutor": 3,
         "principle-attack-the-premise": 2,
         "reframe": 2,
@@ -13942,8 +14324,8 @@
         "failure": 11,
         "failed": 8,
         "gap": 7,
+        "fail": 6,
         "findings": 5,
-        "fail": 5,
         "failures": 4,
         "regression": 2,
         "finding": 2,
@@ -13968,6 +14350,7 @@
         "hitl-mode": 1,
         "principle-encode-lessons-in-structure": 1,
         "principle-explain-the-number": 1,
+        "principle-make-the-claim-checkable": 1,
         "principle-test-behavior-not-implementation": 1,
         "principle-verify-it-works": 1,
         "statechart-spin": 1,
@@ -13977,8 +14360,8 @@
     },
     "evidence noun": {
       "totals": {
-        "evidence": 32,
-        "result": 22,
+        "evidence": 34,
+        "result": 23,
         "output": 16,
         "proof": 15,
         "artifact": 4,
@@ -13991,8 +14374,8 @@
         "create-verification-skill": 13,
         "maintain-formal-verification-skill": 11,
         "benchmark-checklist": 9,
+        "hitl-mode": 9,
         "statechart": 9,
-        "hitl-mode": 8,
         "statechart-lean": 6,
         "create-formal-verification-skill": 5,
         "statechart-tla": 5,
@@ -14002,6 +14385,7 @@
         "statechart-coyote": 3,
         "statechart-spin": 3,
         "maintain-verification-skill": 2,
+        "principle-make-the-claim-checkable": 2,
         "how": 1,
         "principle-attack-the-premise": 1,
         "principle-laziness-protocol": 1,
@@ -14019,11 +14403,11 @@
         "question": 18,
         "questions": 15,
         "description": 10,
+        "task": 7,
         "instructions": 6,
         "goal": 6,
         "instruction": 5,
         "prompt": 4,
-        "task": 4,
         "request": 3,
         "job": 2,
         "descriptions": 2,
@@ -14035,11 +14419,12 @@
         "benchmark-checklist": 9,
         "technical-writing": 8,
         "automate-me": 7,
-        "hitl-mode": 5,
+        "hitl-mode": 6,
         "reframe": 4,
         "statechart-lean": 4,
         "create-verification-skill": 3,
         "maintain-formal-verification-skill": 3,
+        "principle-make-the-claim-checkable": 3,
         "sharpen": 3,
         "teach": 3,
         "create-formal-verification-skill": 2,
@@ -14050,7 +14435,6 @@
         "maintain-verification-skill": 1,
         "principle-explain-the-number": 1,
         "principle-separate-before-serializing-shared-state": 1,
-        "statechart": 1,
         "statechart-coyote": 1
       }
     },
@@ -14058,11 +14442,11 @@
       "totals": {
         "code": 101,
         "repo": 18,
-        "project": 11,
+        "project": 15,
         "codebase": 5,
         "checkout": 3,
+        "repository": 3,
         "workspace": 2,
-        "repository": 2,
         "workspaces": 1,
         "repos": 1
       },
@@ -14070,9 +14454,9 @@
         "maintain-formal-verification-skill": 39,
         "create-formal-verification-skill": 24,
         "automate-me": 10,
+        "statechart-coyote": 10,
         "create-verification-skill": 9,
         "ubiquitous-language": 7,
-        "statechart-coyote": 6,
         "statechart-lean": 6,
         "statechart-tla": 6,
         "benchmark-checklist": 4,
@@ -14083,6 +14467,7 @@
         "principle-test-behavior-not-implementation": 3,
         "principle-fix-root-causes": 2,
         "reframe": 2,
+        "statechart": 2,
         "statechart-spin": 2,
         "teach": 2,
         "unslop": 2,
@@ -14090,84 +14475,83 @@
         "principle-encode-the-domain": 1,
         "principle-foundational-thinking": 1,
         "socratic-tutor": 1,
-        "statechart": 1,
         "why": 1
       }
     },
     "skill kind": {
       "totals": {
-        "skill": 108,
+        "skill": 109,
         "agent": 21,
-        "mode": 17,
-        "engine": 14,
+        "engine": 18,
+        "mode": 16,
         "skills": 13,
         "base": 13,
+        "engines": 7,
         "leaves": 6,
         "subagent": 5,
-        "engines": 5,
         "subagents": 3,
-        "leaf": 2,
         "modes": 2,
         "agents": 1,
         "children": 1
       },
       "skillsUsing": {
         "automate-me": 49,
-        "statechart": 25,
+        "statechart": 31,
         "create-formal-verification-skill": 24,
         "create-verification-skill": 19,
         "maintain-formal-verification-skill": 17,
         "maintain-verification-skill": 15,
-        "statechart-coyote": 8,
+        "statechart-coyote": 9,
         "statechart-lean": 8,
         "statechart-tla": 8,
         "statechart-spin": 7,
         "socratic-tutor": 6,
         "technical-writing": 6,
-        "hitl-mode": 5,
         "ubiquitous-language": 3,
         "how": 2,
         "teach": 2,
         "unslop": 2,
+        "hitl-mode": 1,
         "principle-encode-lessons-in-structure": 1,
         "principle-explain-the-number": 1,
         "principle-make-operations-idempotent": 1,
+        "principle-make-the-claim-checkable": 1,
         "reframe": 1,
         "sharpen": 1
       }
     },
     "run noun": {
       "totals": {
-        "run": 81,
-        "pass": 25,
-        "runs": 23,
+        "run": 93,
+        "runs": 31,
+        "pass": 29,
         "session": 10,
         "passes": 6,
         "ran": 5,
         "running": 5,
         "sessions": 4,
+        "passed": 3,
         "passing": 2,
         "iteration": 2,
         "attempts": 2,
-        "passed": 2,
         "iterations": 1,
         "trials": 1
       },
       "skillsUsing": {
         "maintain-formal-verification-skill": 20,
         "benchmark-checklist": 19,
+        "statechart": 19,
         "create-verification-skill": 15,
+        "statechart-coyote": 14,
         "create-formal-verification-skill": 12,
         "maintain-verification-skill": 12,
-        "statechart-coyote": 10,
+        "statechart-spin": 12,
+        "statechart-tla": 12,
         "automate-me": 9,
-        "statechart": 9,
-        "statechart-spin": 9,
+        "statechart-lean": 9,
         "principle-make-operations-idempotent": 8,
         "principle-explain-the-number": 7,
         "socratic-tutor": 7,
-        "statechart-tla": 7,
-        "statechart-lean": 6,
         "teach": 6,
         "hitl-mode": 5,
         "principle-sequence-verifiable-units": 3,
@@ -14180,14 +14564,14 @@
     },
     "report verb": {
       "totals": {
-        "state": 65,
+        "state": 66,
         "say": 34,
         "report": 24,
         "states": 23,
         "tell": 15,
         "hand off": 7,
         "says": 6,
-        "reports": 5,
+        "reports": 6,
         "present": 4,
         "stated": 3,
         "said": 2,
@@ -14208,9 +14592,9 @@
         "benchmark-checklist": 8,
         "hitl-mode": 8,
         "maintain-verification-skill": 8,
+        "statechart-coyote": 8,
         "teach": 8,
-        "statechart-coyote": 7,
-        "statechart": 6,
+        "statechart": 7,
         "socratic-tutor": 5,
         "principle-fix-root-causes": 4,
         "unslop": 4,
@@ -14232,7 +14616,7 @@
     },
     "change noun": {
       "totals": {
-        "change": 44,
+        "change": 46,
         "fix": 27,
         "changed": 16,
         "changes": 11,
@@ -14253,7 +14637,7 @@
         "maintain-formal-verification-skill": 45,
         "maintain-verification-skill": 18,
         "create-formal-verification-skill": 13,
-        "hitl-mode": 11,
+        "hitl-mode": 12,
         "automate-me": 8,
         "principle-attack-the-premise": 6,
         "benchmark-checklist": 4,
@@ -14273,6 +14657,7 @@
         "ubiquitous-language": 2,
         "unslop": 2,
         "principle-explain-the-number": 1,
+        "principle-make-the-claim-checkable": 1,
         "principle-verify-it-works": 1,
         "socratic-tutor": 1,
         "statechart-lean": 1,
@@ -14281,23 +14666,23 @@
     },
     "measure noun": {
       "totals": {
-        "number": 12,
-        "performance": 6,
-        "measured": 5,
+        "number": 13,
+        "performance": 7,
+        "measured": 4,
+        "measurement": 3,
         "numbers": 3,
+        "metric": 3,
         "benchmark": 2,
-        "measure": 2,
-        "measurement": 1,
-        "metric": 1
+        "measure": 2
       },
       "skillsUsing": {
         "benchmark-checklist": 13,
+        "principle-make-the-claim-checkable": 6,
         "principle-explain-the-number": 5,
         "unslop": 5,
         "hitl-mode": 3,
         "automate-me": 1,
         "socratic-tutor": 1,
-        "statechart": 1,
         "statechart-spin": 1,
         "teach": 1,
         "technical-writing": 1
@@ -14305,7 +14690,7 @@
     },
     "formal noun": {
       "totals": {
-        "model": 42,
+        "model": 43,
         "property": 21,
         "verifier": 8,
         "theorem": 7,
@@ -14318,7 +14703,7 @@
       "skillsUsing": {
         "create-formal-verification-skill": 25,
         "maintain-formal-verification-skill": 21,
-        "statechart-spin": 18,
+        "statechart-spin": 19,
         "statechart-tla": 11,
         "statechart-lean": 7,
         "statechart": 4,
@@ -14338,16 +14723,16 @@
   "style": {
     "emDash": 0,
     "enDash": 0,
-    "hyphenAsDash": 36,
-    "semicolons": 40,
+    "hyphenAsDash": 35,
+    "semicolons": 49,
     "etc": 1,
     "boldLabels": 0,
-    "you": 103,
+    "you": 107,
     "modality": {
-      "must": 16,
+      "must": 17,
       "should": 12,
       "may": 6,
-      "never": 41,
+      "never": 40,
       "always": 4
     },
     "banned": {
@@ -14378,8 +14763,8 @@
   "allFrequency": [
     {
       "term": "one",
-      "count": 140,
-      "docFreq": 27
+      "count": 142,
+      "docFreq": 28
     },
     {
       "term": "code",
@@ -14388,13 +14773,23 @@
     },
     {
       "term": "skill",
-      "count": 108,
+      "count": 109,
       "docFreq": 16
     },
     {
       "term": "run",
-      "count": 84,
+      "count": 96,
       "docFreq": 18
+    },
+    {
+      "term": "use",
+      "count": 74,
+      "docFreq": 22
+    },
+    {
+      "term": "state",
+      "count": 72,
+      "docFreq": 20
     },
     {
       "term": "every",
@@ -14402,33 +14797,23 @@
       "docFreq": 24
     },
     {
-      "term": "state",
-      "count": 71,
-      "docFreq": 20
-    },
-    {
       "term": "user",
-      "count": 70,
-      "docFreq": 13
+      "count": 71,
+      "docFreq": 14
     },
     {
       "term": "check",
-      "count": 60,
-      "docFreq": 16
-    },
-    {
-      "term": "use",
-      "count": 59,
-      "docFreq": 21
+      "count": 64,
+      "docFreq": 18
     },
     {
       "term": "change",
-      "count": 48,
-      "docFreq": 16
+      "count": 51,
+      "docFreq": 17
     },
     {
       "term": "model",
-      "count": 47,
+      "count": 48,
       "docFreq": 10
     },
     {
@@ -14437,24 +14822,24 @@
       "docFreq": 8
     },
     {
+      "term": "name",
+      "count": 43,
+      "docFreq": 17
+    },
+    {
+      "term": "write",
+      "count": 42,
+      "docFreq": 21
+    },
+    {
       "term": "first",
       "count": 41,
       "docFreq": 20
     },
     {
-      "term": "name",
-      "count": 41,
-      "docFreq": 16
-    },
-    {
       "term": "never",
-      "count": 41,
+      "count": 40,
       "docFreq": 17
-    },
-    {
-      "term": "write",
-      "count": 39,
-      "docFreq": 20
     },
     {
       "term": "step",
@@ -14462,9 +14847,19 @@
       "docFreq": 10
     },
     {
+      "term": "evidence",
+      "count": 37,
+      "docFreq": 15
+    },
+    {
       "term": "keep",
       "count": 36,
       "docFreq": 15
+    },
+    {
+      "term": "per",
+      "count": 36,
+      "docFreq": 10
     },
     {
       "term": "say",
@@ -14472,14 +14867,14 @@
       "docFreq": 12
     },
     {
-      "term": "evidence",
-      "count": 34,
-      "docFreq": 14
-    },
-    {
       "term": "read",
       "count": 34,
       "docFreq": 20
+    },
+    {
+      "term": "runs",
+      "count": 34,
+      "docFreq": 13
     },
     {
       "term": "chart",
@@ -14487,14 +14882,14 @@
       "docFreq": 4
     },
     {
-      "term": "per",
-      "count": 32,
-      "docFreq": 10
-    },
-    {
       "term": "work",
       "count": 32,
       "docFreq": 15
+    },
+    {
+      "term": "test",
+      "count": 31,
+      "docFreq": 12
     },
     {
       "term": "fix",
@@ -14502,14 +14897,14 @@
       "docFreq": 11
     },
     {
+      "term": "pass",
+      "count": 30,
+      "docFreq": 11
+    },
+    {
       "term": "commit",
       "count": 29,
       "docFreq": 8
-    },
-    {
-      "term": "test",
-      "count": 29,
-      "docFreq": 12
     },
     {
       "term": "new",
@@ -14522,9 +14917,19 @@
       "docFreq": 9
     },
     {
+      "term": "two",
+      "count": 28,
+      "docFreq": 15
+    },
+    {
       "term": "feature",
       "count": 27,
       "docFreq": 5
+    },
+    {
+      "term": "file",
+      "count": 27,
+      "docFreq": 16
     },
     {
       "term": "real",
@@ -14537,14 +14942,14 @@
       "docFreq": 12
     },
     {
-      "term": "file",
+      "term": "host",
       "count": 26,
-      "docFreq": 16
+      "docFreq": 5
     },
     {
-      "term": "pass",
+      "term": "path",
       "count": 26,
-      "docFreq": 9
+      "docFreq": 13
     },
     {
       "term": "rule",
@@ -14552,9 +14957,9 @@
       "docFreq": 9
     },
     {
-      "term": "runs",
+      "term": "sentence",
       "count": 26,
-      "docFreq": 13
+      "docFreq": 11
     },
     {
       "term": "ask",
@@ -14572,14 +14977,9 @@
       "docFreq": 6
     },
     {
-      "term": "sentence",
-      "count": 25,
-      "docFreq": 10
-    },
-    {
-      "term": "two",
-      "count": 25,
-      "docFreq": 15
+      "term": "result",
+      "count": 24,
+      "docFreq": 13
     },
     {
       "term": "rules",
@@ -14597,23 +14997,28 @@
       "docFreq": 8
     },
     {
-      "term": "point",
-      "count": 23,
-      "docFreq": 13
-    },
-    {
-      "term": "result",
-      "count": 23,
-      "docFreq": 12
-    },
-    {
       "term": "apply",
-      "count": 22,
-      "docFreq": 19
+      "count": 23,
+      "docFreq": 20
+    },
+    {
+      "term": "command",
+      "count": 23,
+      "docFreq": 11
+    },
+    {
+      "term": "lean",
+      "count": 23,
+      "docFreq": 2
     },
     {
       "term": "make",
-      "count": 22,
+      "count": 23,
+      "docFreq": 14
+    },
+    {
+      "term": "point",
+      "count": 23,
       "docFreq": 13
     },
     {
@@ -14627,9 +15032,9 @@
       "docFreq": 7
     },
     {
-      "term": "path",
+      "term": "build",
       "count": 21,
-      "docFreq": 11
+      "docFreq": 12
     },
     {
       "term": "property",
@@ -14642,12 +15047,22 @@
       "docFreq": 6
     },
     {
+      "term": "start",
+      "count": 21,
+      "docFreq": 13
+    },
+    {
       "term": "without",
       "count": 21,
       "docFreq": 13
     },
     {
       "term": "data",
+      "count": 20,
+      "docFreq": 8
+    },
+    {
+      "term": "directory",
       "count": 20,
       "docFreq": 8
     },
@@ -14662,24 +15077,29 @@
       "docFreq": 11
     },
     {
-      "term": "start",
-      "count": 20,
-      "docFreq": 12
-    },
-    {
       "term": "base",
       "count": 19,
       "docFreq": 7
     },
     {
-      "term": "command",
+      "term": "claim",
       "count": 19,
-      "docFreq": 10
+      "docFreq": 8
+    },
+    {
+      "term": "coyote",
+      "count": 19,
+      "docFreq": 2
     },
     {
       "term": "exit",
       "count": 19,
       "docFreq": 6
+    },
+    {
+      "term": "tla",
+      "count": 19,
+      "docFreq": 4
     },
     {
       "term": "verify",
@@ -14702,9 +15122,9 @@
       "docFreq": 11
     },
     {
-      "term": "mode",
+      "term": "paths",
       "count": 18,
-      "docFreq": 8
+      "docFreq": 9
     },
     {
       "term": "question",
@@ -14722,14 +15142,34 @@
       "docFreq": 10
     },
     {
+      "term": "tlc",
+      "count": 18,
+      "docFreq": 2
+    },
+    {
       "term": "end",
       "count": 17,
       "docFreq": 7
     },
     {
+      "term": "engine",
+      "count": 17,
+      "docFreq": 4
+    },
+    {
       "term": "harness",
       "count": 17,
       "docFreq": 5
+    },
+    {
+      "term": "mode",
+      "count": 17,
+      "docFreq": 7
+    },
+    {
+      "term": "must",
+      "count": 17,
+      "docFreq": 10
     },
     {
       "term": "proof",
@@ -14747,6 +15187,16 @@
       "docFreq": 11
     },
     {
+      "term": "spin",
+      "count": 17,
+      "docFreq": 2
+    },
+    {
+      "term": "tool",
+      "count": 17,
+      "docFreq": 6
+    },
+    {
       "term": "writing",
       "count": 17,
       "docFreq": 10
@@ -14757,14 +15207,14 @@
       "docFreq": 8
     },
     {
-      "term": "build",
-      "count": 16,
-      "docFreq": 9
-    },
-    {
       "term": "changed",
       "count": 16,
       "docFreq": 5
+    },
+    {
+      "term": "current",
+      "count": 16,
+      "docFreq": 9
     },
     {
       "term": "drive",
@@ -14777,29 +15227,14 @@
       "docFreq": 10
     },
     {
-      "term": "lean",
-      "count": 16,
-      "docFreq": 2
-    },
-    {
-      "term": "means",
-      "count": 16,
-      "docFreq": 9
-    },
-    {
-      "term": "must",
-      "count": 16,
-      "docFreq": 10
-    },
-    {
       "term": "output",
       "count": 16,
       "docFreq": 9
     },
     {
-      "term": "tool",
+      "term": "shape",
       "count": 16,
-      "docFreq": 6
+      "docFreq": 12
     },
     {
       "term": "way",
@@ -14807,14 +15242,14 @@
       "docFreq": 8
     },
     {
+      "term": "cli",
+      "count": 15,
+      "docFreq": 7
+    },
+    {
       "term": "codes",
       "count": 15,
       "docFreq": 9
-    },
-    {
-      "term": "default",
-      "count": 15,
-      "docFreq": 7
     },
     {
       "term": "drift",
@@ -14822,14 +15257,19 @@
       "docFreq": 3
     },
     {
+      "term": "image",
+      "count": 15,
+      "docFreq": 5
+    },
+    {
+      "term": "means",
+      "count": 15,
+      "docFreq": 9
+    },
+    {
       "term": "repo",
       "count": 15,
       "docFreq": 7
-    },
-    {
-      "term": "shape",
-      "count": 15,
-      "docFreq": 11
     },
     {
       "term": "side",
@@ -14840,16 +15280,6 @@
       "term": "tell",
       "count": 15,
       "docFreq": 6
-    },
-    {
-      "term": "tla",
-      "count": 15,
-      "docFreq": 4
-    },
-    {
-      "term": "tlc",
-      "count": 15,
-      "docFreq": 2
     },
     {
       "term": "another",
@@ -14872,6 +15302,11 @@
       "docFreq": 6
     },
     {
+      "term": "default",
+      "count": 14,
+      "docFreq": 7
+    },
+    {
       "term": "explain",
       "count": 14,
       "docFreq": 5
@@ -14880,6 +15315,16 @@
       "term": "instead",
       "count": 14,
       "docFreq": 10
+    },
+    {
+      "term": "node",
+      "count": 14,
+      "docFreq": 6
+    },
+    {
+      "term": "number",
+      "count": 14,
+      "docFreq": 5
     },
     {
       "term": "operator",
@@ -14892,9 +15337,24 @@
       "docFreq": 8
     },
     {
-      "term": "engine",
+      "term": "anything",
       "count": 13,
-      "docFreq": 4
+      "docFreq": 10
+    },
+    {
+      "term": "behavior",
+      "count": 13,
+      "docFreq": 7
+    },
+    {
+      "term": "commands",
+      "count": 13,
+      "docFreq": 8
+    },
+    {
+      "term": "docker",
+      "count": 13,
+      "docFreq": 5
     },
     {
       "term": "fails",
@@ -14902,14 +15362,14 @@
       "docFreq": 8
     },
     {
+      "term": "folder",
+      "count": 13,
+      "docFreq": 5
+    },
+    {
       "term": "language",
       "count": 13,
       "docFreq": 6
-    },
-    {
-      "term": "load",
-      "count": 13,
-      "docFreq": 8
     },
     {
       "term": "nothing",
@@ -14917,9 +15377,14 @@
       "docFreq": 9
     },
     {
-      "term": "number",
+      "term": "process",
       "count": 13,
-      "docFreq": 4
+      "docFreq": 7
+    },
+    {
+      "term": "project",
+      "count": 13,
+      "docFreq": 6
     },
     {
       "term": "scratch",
@@ -14957,14 +15422,14 @@
       "docFreq": 9
     },
     {
-      "term": "anything",
-      "count": 12,
-      "docFreq": 9
+      "term": "wrong",
+      "count": 13,
+      "docFreq": 10
     },
     {
-      "term": "behavior",
+      "term": "back",
       "count": 12,
-      "docFreq": 6
+      "docFreq": 9
     },
     {
       "term": "breaks",
@@ -14982,22 +15447,12 @@
       "docFreq": 8
     },
     {
-      "term": "claim",
-      "count": 12,
-      "docFreq": 7
-    },
-    {
-      "term": "cli",
-      "count": 12,
-      "docFreq": 7
-    },
-    {
-      "term": "coyote",
-      "count": 12,
-      "docFreq": 2
-    },
-    {
       "term": "design",
+      "count": 12,
+      "docFreq": 8
+    },
+    {
+      "term": "exists",
       "count": 12,
       "docFreq": 8
     },
@@ -15005,11 +15460,6 @@
       "term": "failure",
       "count": 12,
       "docFreq": 6
-    },
-    {
-      "term": "folder",
-      "count": 12,
-      "docFreq": 5
     },
     {
       "term": "format",
@@ -15032,9 +15482,19 @@
       "docFreq": 8
     },
     {
+      "term": "load",
+      "count": 12,
+      "docFreq": 8
+    },
+    {
       "term": "names",
       "count": 12,
       "docFreq": 5
+    },
+    {
+      "term": "needs",
+      "count": 12,
+      "docFreq": 8
     },
     {
       "term": "order",
@@ -15052,9 +15512,14 @@
       "docFreq": 8
     },
     {
-      "term": "process",
+      "term": "product",
       "count": 12,
-      "docFreq": 6
+      "docFreq": 8
+    },
+    {
+      "term": "put",
+      "count": 12,
+      "docFreq": 10
     },
     {
       "term": "shared",
@@ -15067,6 +15532,11 @@
       "docFreq": 7
     },
     {
+      "term": "split",
+      "count": 12,
+      "docFreq": 8
+    },
+    {
       "term": "statechart",
       "count": 12,
       "docFreq": 5
@@ -15077,19 +15547,24 @@
       "docFreq": 7
     },
     {
+      "term": "task",
+      "count": 12,
+      "docFreq": 6
+    },
+    {
       "term": "three",
       "count": 12,
       "docFreq": 9
     },
     {
+      "term": "time",
+      "count": 12,
+      "docFreq": 7
+    },
+    {
       "term": "users",
       "count": 12,
       "docFreq": 6
-    },
-    {
-      "term": "wrong",
-      "count": 12,
-      "docFreq": 9
     },
     {
       "term": "action",
@@ -15117,9 +15592,9 @@
       "docFreq": 5
     },
     {
-      "term": "exists",
+      "term": "holds",
       "count": 11,
-      "docFreq": 7
+      "docFreq": 8
     },
     {
       "term": "list",
@@ -15142,24 +15617,9 @@
       "docFreq": 5
     },
     {
-      "term": "paths",
-      "count": 11,
-      "docFreq": 7
-    },
-    {
       "term": "premise",
       "count": 11,
       "docFreq": 2
-    },
-    {
-      "term": "product",
-      "count": 11,
-      "docFreq": 7
-    },
-    {
-      "term": "put",
-      "count": 11,
-      "docFreq": 9
     },
     {
       "term": "scope",
@@ -15172,11 +15632,6 @@
       "docFreq": 5
     },
     {
-      "term": "split",
-      "count": 11,
-      "docFreq": 8
-    },
-    {
       "term": "stop",
       "count": 11,
       "docFreq": 8
@@ -15185,11 +15640,6 @@
       "term": "text",
       "count": 11,
       "docFreq": 7
-    },
-    {
-      "term": "time",
-      "count": 11,
-      "docFreq": 6
     },
     {
       "term": "types",
@@ -15202,6 +15652,16 @@
       "docFreq": 6
     },
     {
+      "term": "value",
+      "count": 11,
+      "docFreq": 7
+    },
+    {
+      "term": "windows",
+      "count": 11,
+      "docFreq": 5
+    },
+    {
       "term": "works",
       "count": 11,
       "docFreq": 6
@@ -15210,11 +15670,6 @@
       "term": "across",
       "count": 10,
       "docFreq": 7
-    },
-    {
-      "term": "back",
-      "count": 10,
-      "docFreq": 8
     },
     {
       "term": "call",
@@ -15227,11 +15682,6 @@
       "docFreq": 4
     },
     {
-      "term": "commands",
-      "count": 10,
-      "docFreq": 7
-    },
-    {
       "term": "count",
       "count": 10,
       "docFreq": 6
@@ -15240,11 +15690,6 @@
       "term": "create",
       "count": 10,
       "docFreq": 5
-    },
-    {
-      "term": "current",
-      "count": 10,
-      "docFreq": 6
     },
     {
       "term": "draws",
@@ -15272,6 +15717,11 @@
       "docFreq": 4
     },
     {
+      "term": "later",
+      "count": 10,
+      "docFreq": 7
+    },
+    {
       "term": "limiter",
       "count": 10,
       "docFreq": 3
@@ -15287,9 +15737,9 @@
       "docFreq": 7
     },
     {
-      "term": "project",
+      "term": "primary",
       "count": 10,
-      "docFreq": 6
+      "docFreq": 7
     },
     {
       "term": "right",
@@ -15302,17 +15752,7 @@
       "docFreq": 3
     },
     {
-      "term": "trail",
-      "count": 10,
-      "docFreq": 4
-    },
-    {
       "term": "trust",
-      "count": 10,
-      "docFreq": 6
-    },
-    {
-      "term": "value",
       "count": 10,
       "docFreq": 6
     },
@@ -15372,11 +15812,6 @@
       "docFreq": 7
     },
     {
-      "term": "later",
-      "count": 9,
-      "docFreq": 6
-    },
-    {
       "term": "level",
       "count": 9,
       "docFreq": 2
@@ -15385,6 +15820,11 @@
       "term": "like",
       "count": 9,
       "docFreq": 7
+    },
+    {
+      "term": "lists",
+      "count": 9,
+      "docFreq": 6
     },
     {
       "term": "look",
@@ -15402,11 +15842,6 @@
       "docFreq": 6
     },
     {
-      "term": "needs",
-      "count": 9,
-      "docFreq": 6
-    },
-    {
       "term": "problem",
       "count": 9,
       "docFreq": 6
@@ -15415,6 +15850,11 @@
       "term": "project-local",
       "count": 9,
       "docFreq": 4
+    },
+    {
+      "term": "prove",
+      "count": 9,
+      "docFreq": 5
     },
     {
       "term": "record",
@@ -15432,14 +15872,14 @@
       "docFreq": 7
     },
     {
+      "term": "see",
+      "count": 9,
+      "docFreq": 9
+    },
+    {
       "term": "small",
       "count": 9,
       "docFreq": 8
-    },
-    {
-      "term": "spin",
-      "count": 9,
-      "docFreq": 2
     },
     {
       "term": "style",
@@ -15457,6 +15897,11 @@
       "docFreq": 4
     },
     {
+      "term": "trail",
+      "count": 9,
+      "docFreq": 3
+    },
+    {
       "term": "view",
       "count": 9,
       "docFreq": 4
@@ -15470,6 +15915,11 @@
       "term": "capture",
       "count": 8,
       "docFreq": 3
+    },
+    {
+      "term": "carries",
+      "count": 8,
+      "docFreq": 6
     },
     {
       "term": "commits",
@@ -15490,6 +15940,11 @@
       "term": "diff",
       "count": 8,
       "docFreq": 5
+    },
+    {
+      "term": "different",
+      "count": 8,
+      "docFreq": 6
     },
     {
       "term": "doctor",
@@ -15517,6 +15972,11 @@
       "docFreq": 6
     },
     {
+      "term": "engines",
+      "count": 8,
+      "docFreq": 1
+    },
+    {
       "term": "enough",
       "count": 8,
       "docFreq": 7
@@ -15530,6 +15990,11 @@
       "term": "explanation",
       "count": 8,
       "docFreq": 3
+    },
+    {
+      "term": "fallback",
+      "count": 8,
+      "docFreq": 5
     },
     {
       "term": "found",
@@ -15552,7 +16017,12 @@
       "docFreq": 7
     },
     {
-      "term": "human",
+      "term": "inside",
+      "count": 8,
+      "docFreq": 5
+    },
+    {
+      "term": "install",
       "count": 8,
       "docFreq": 6
     },
@@ -15567,24 +16037,14 @@
       "docFreq": 2
     },
     {
-      "term": "lists",
-      "count": 8,
-      "docFreq": 6
-    },
-    {
       "term": "logic",
       "count": 8,
       "docFreq": 5
     },
     {
-      "term": "measured",
+      "term": "net",
       "count": 8,
-      "docFreq": 4
-    },
-    {
-      "term": "node",
-      "count": 8,
-      "docFreq": 3
+      "docFreq": 2
     },
     {
       "term": "open",
@@ -15597,14 +16057,14 @@
       "docFreq": 5
     },
     {
-      "term": "prove",
-      "count": 8,
-      "docFreq": 4
-    },
-    {
       "term": "reach",
       "count": 8,
       "docFreq": 5
+    },
+    {
+      "term": "read-only",
+      "count": 8,
+      "docFreq": 7
     },
     {
       "term": "returns",
@@ -15617,12 +16077,12 @@
       "docFreq": 4
     },
     {
-      "term": "see",
+      "term": "sentences",
       "count": 8,
-      "docFreq": 8
+      "docFreq": 4
     },
     {
-      "term": "sentences",
+      "term": "settle",
       "count": 8,
       "docFreq": 4
     },
@@ -15643,6 +16103,11 @@
     },
     {
       "term": "verdict",
+      "count": 8,
+      "docFreq": 5
+    },
+    {
+      "term": "verified",
       "count": 8,
       "docFreq": 5
     },
@@ -15697,6 +16162,11 @@
       "docFreq": 6
     },
     {
+      "term": "container",
+      "count": 7,
+      "docFreq": 6
+    },
+    {
       "term": "covered",
       "count": 7,
       "docFreq": 4
@@ -15707,14 +16177,9 @@
       "docFreq": 4
     },
     {
-      "term": "different",
+      "term": "decision",
       "count": 7,
       "docFreq": 5
-    },
-    {
-      "term": "directory",
-      "count": 7,
-      "docFreq": 7
     },
     {
       "term": "edge",
@@ -15732,9 +16197,19 @@
       "docFreq": 6
     },
     {
+      "term": "even",
+      "count": 7,
+      "docFreq": 6
+    },
+    {
       "term": "example",
       "count": 7,
       "docFreq": 6
+    },
+    {
+      "term": "execution",
+      "count": 7,
+      "docFreq": 5
     },
     {
       "term": "gap",
@@ -15757,7 +16232,7 @@
       "docFreq": 6
     },
     {
-      "term": "holds",
+      "term": "human",
       "count": 7,
       "docFreq": 6
     },
@@ -15807,6 +16282,11 @@
       "docFreq": 2
     },
     {
+      "term": "measured",
+      "count": 7,
+      "docFreq": 3
+    },
+    {
       "term": "mermaid",
       "count": 7,
       "docFreq": 4
@@ -15827,6 +16307,11 @@
       "docFreq": 5
     },
     {
+      "term": "none",
+      "count": 7,
+      "docFreq": 5
+    },
+    {
       "term": "observe",
       "count": 7,
       "docFreq": 4
@@ -15840,6 +16325,11 @@
       "term": "package",
       "count": 7,
       "docFreq": 3
+    },
+    {
+      "term": "performance",
+      "count": 7,
+      "docFreq": 6
     },
     {
       "term": "plain-english",
@@ -15917,11 +16407,6 @@
       "docFreq": 5
     },
     {
-      "term": "task",
-      "count": 7,
-      "docFreq": 5
-    },
-    {
       "term": "theorem",
       "count": 7,
       "docFreq": 2
@@ -15930,11 +16415,6 @@
       "term": "topic",
       "count": 7,
       "docFreq": 2
-    },
-    {
-      "term": "verified",
-      "count": 7,
-      "docFreq": 4
     },
     {
       "term": "whole",
@@ -15968,11 +16448,6 @@
     },
     {
       "term": "behind",
-      "count": 6,
-      "docFreq": 4
-    },
-    {
-      "term": "block",
       "count": 6,
       "docFreq": 4
     },
@@ -16027,11 +16502,6 @@
       "docFreq": 4
     },
     {
-      "term": "decision",
-      "count": 6,
-      "docFreq": 4
-    },
-    {
       "term": "deeper",
       "count": 6,
       "docFreq": 2
@@ -16062,14 +16532,9 @@
       "docFreq": 4
     },
     {
-      "term": "engines",
+      "term": "fail",
       "count": 6,
-      "docFreq": 1
-    },
-    {
-      "term": "even",
-      "count": 6,
-      "docFreq": 5
+      "docFreq": 3
     },
     {
       "term": "failing",
@@ -16100,6 +16565,16 @@
       "term": "hide",
       "count": 6,
       "docFreq": 3
+    },
+    {
+      "term": "history",
+      "count": 6,
+      "docFreq": 3
+    },
+    {
+      "term": "images",
+      "count": 6,
+      "docFreq": 2
     },
     {
       "term": "inline",
@@ -16137,9 +16612,19 @@
       "docFreq": 5
     },
     {
+      "term": "linux",
+      "count": 6,
+      "docFreq": 6
+    },
+    {
       "term": "longer",
       "count": 6,
       "docFreq": 4
+    },
+    {
+      "term": "machine",
+      "count": 6,
+      "docFreq": 6
     },
     {
       "term": "may",
@@ -16152,7 +16637,12 @@
       "docFreq": 4
     },
     {
-      "term": "none",
+      "term": "narrow",
+      "count": 6,
+      "docFreq": 5
+    },
+    {
+      "term": "need",
       "count": 6,
       "docFreq": 4
     },
@@ -16177,14 +16667,14 @@
       "docFreq": 4
     },
     {
-      "term": "performance",
-      "count": 6,
-      "docFreq": 5
-    },
-    {
       "term": "principles",
       "count": 6,
       "docFreq": 2
+    },
+    {
+      "term": "projects",
+      "count": 6,
+      "docFreq": 5
     },
     {
       "term": "promise",
@@ -16193,6 +16683,11 @@
     },
     {
       "term": "properties",
+      "count": 6,
+      "docFreq": 4
+    },
+    {
+      "term": "reports",
       "count": 6,
       "docFreq": 4
     },
@@ -16230,6 +16725,11 @@
       "term": "skipped",
       "count": 6,
       "docFreq": 6
+    },
+    {
+      "term": "spec",
+      "count": 6,
+      "docFreq": 4
     },
     {
       "term": "surface",
@@ -16307,6 +16807,11 @@
       "docFreq": 1
     },
     {
+      "term": "block",
+      "count": 5,
+      "docFreq": 3
+    },
+    {
       "term": "blocked",
       "count": 5,
       "docFreq": 2
@@ -16315,6 +16820,11 @@
       "term": "bound",
       "count": 5,
       "docFreq": 3
+    },
+    {
+      "term": "builds",
+      "count": 5,
+      "docFreq": 4
     },
     {
       "term": "cache",
@@ -16337,7 +16847,17 @@
       "docFreq": 2
     },
     {
+      "term": "checkpoint",
+      "count": 5,
+      "docFreq": 1
+    },
+    {
       "term": "come",
+      "count": 5,
+      "docFreq": 5
+    },
+    {
+      "term": "compare",
       "count": 5,
       "docFreq": 5
     },
@@ -16412,11 +16932,6 @@
       "docFreq": 5
     },
     {
-      "term": "fail",
-      "count": 5,
-      "docFreq": 2
-    },
-    {
       "term": "faster",
       "count": 5,
       "docFreq": 2
@@ -16477,11 +16992,6 @@
       "docFreq": 3
     },
     {
-      "term": "history",
-      "count": 5,
-      "docFreq": 2
-    },
-    {
       "term": "hold",
       "count": 5,
       "docFreq": 4
@@ -16492,9 +17002,9 @@
       "docFreq": 3
     },
     {
-      "term": "install",
+      "term": "inputs",
       "count": 5,
-      "docFreq": 5
+      "docFreq": 4
     },
     {
       "term": "key",
@@ -16532,9 +17042,19 @@
       "docFreq": 1
     },
     {
+      "term": "macos",
+      "count": 5,
+      "docFreq": 5
+    },
+    {
       "term": "meaning",
       "count": 5,
       "docFreq": 5
+    },
+    {
+      "term": "measurement",
+      "count": 5,
+      "docFreq": 2
     },
     {
       "term": "method",
@@ -16552,16 +17072,6 @@
       "docFreq": 3
     },
     {
-      "term": "need",
-      "count": 5,
-      "docFreq": 3
-    },
-    {
-      "term": "net",
-      "count": 5,
-      "docFreq": 2
-    },
-    {
       "term": "note",
       "count": 5,
       "docFreq": 4
@@ -16575,6 +17085,11 @@
       "term": "object",
       "count": 5,
       "docFreq": 2
+    },
+    {
+      "term": "observation",
+      "count": 5,
+      "docFreq": 3
     },
     {
       "term": "offer",
@@ -16602,6 +17117,11 @@
       "docFreq": 2
     },
     {
+      "term": "pinned",
+      "count": 5,
+      "docFreq": 2
+    },
+    {
       "term": "points",
       "count": 5,
       "docFreq": 5
@@ -16615,11 +17135,6 @@
       "term": "print",
       "count": 5,
       "docFreq": 2
-    },
-    {
-      "term": "projects",
-      "count": 5,
-      "docFreq": 4
     },
     {
       "term": "promela",
@@ -16655,11 +17170,6 @@
       "term": "repeat",
       "count": 5,
       "docFreq": 5
-    },
-    {
-      "term": "reports",
-      "count": 5,
-      "docFreq": 4
     },
     {
       "term": "repos",
@@ -16717,11 +17227,6 @@
       "docFreq": 3
     },
     {
-      "term": "spec",
-      "count": 5,
-      "docFreq": 4
-    },
-    {
       "term": "stay",
       "count": 5,
       "docFreq": 5
@@ -16743,6 +17248,11 @@
     },
     {
       "term": "times",
+      "count": 5,
+      "docFreq": 3
+    },
+    {
+      "term": "toolchain",
       "count": 5,
       "docFreq": 3
     },
@@ -16822,19 +17332,14 @@
       "docFreq": 4
     },
     {
-      "term": "carries",
-      "count": 4,
-      "docFreq": 3
-    },
-    {
       "term": "category",
       "count": 4,
       "docFreq": 1
     },
     {
-      "term": "checkpoint",
+      "term": "clear",
       "count": 4,
-      "docFreq": 1
+      "docFreq": 4
     },
     {
       "term": "combined",
@@ -16842,9 +17347,9 @@
       "docFreq": 4
     },
     {
-      "term": "compare",
+      "term": "compiler",
       "count": 4,
-      "docFreq": 4
+      "docFreq": 2
     },
     {
       "term": "control",
@@ -16917,6 +17422,11 @@
       "docFreq": 3
     },
     {
+      "term": "effect",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
       "term": "engineer",
       "count": 4,
       "docFreq": 3
@@ -16945,6 +17455,11 @@
       "term": "exercise",
       "count": 4,
       "docFreq": 2
+    },
+    {
+      "term": "exist",
+      "count": 4,
+      "docFreq": 4
     },
     {
       "term": "explains",
@@ -17032,11 +17547,6 @@
       "docFreq": 2
     },
     {
-      "term": "image",
-      "count": 4,
-      "docFreq": 4
-    },
-    {
       "term": "immediately",
       "count": 4,
       "docFreq": 2
@@ -17050,16 +17560,6 @@
       "term": "indivisible",
       "count": 4,
       "docFreq": 2
-    },
-    {
-      "term": "inputs",
-      "count": 4,
-      "docFreq": 4
-    },
-    {
-      "term": "inside",
-      "count": 4,
-      "docFreq": 4
     },
     {
       "term": "instances",
@@ -17095,6 +17595,11 @@
       "term": "lines",
       "count": 4,
       "docFreq": 4
+    },
+    {
+      "term": "lives",
+      "count": 4,
+      "docFreq": 3
     },
     {
       "term": "location",
@@ -17142,14 +17647,14 @@
       "docFreq": 1
     },
     {
-      "term": "narrow",
-      "count": 4,
-      "docFreq": 4
-    },
-    {
       "term": "noise",
       "count": 4,
       "docFreq": 3
+    },
+    {
+      "term": "normal",
+      "count": 4,
+      "docFreq": 4
     },
     {
       "term": "omits",
@@ -17232,11 +17737,6 @@
       "docFreq": 2
     },
     {
-      "term": "read-only",
-      "count": 4,
-      "docFreq": 3
-    },
-    {
       "term": "reading",
       "count": 4,
       "docFreq": 4
@@ -17310,6 +17810,11 @@
       "term": "schedule",
       "count": 4,
       "docFreq": 1
+    },
+    {
+      "term": "sdk",
+      "count": 4,
+      "docFreq": 2
     },
     {
       "term": "seed",
@@ -17507,6 +18012,11 @@
       "docFreq": 2
     },
     {
+      "term": "arguments",
+      "count": 3,
+      "docFreq": 3
+    },
+    {
       "term": "asked",
       "count": 3,
       "docFreq": 2
@@ -17530,6 +18040,11 @@
       "term": "away",
       "count": 3,
       "docFreq": 2
+    },
+    {
+      "term": "baseline",
+      "count": 3,
+      "docFreq": 3
     },
     {
       "term": "batch",
@@ -17565,11 +18080,6 @@
       "term": "building",
       "count": 3,
       "docFreq": 2
-    },
-    {
-      "term": "builds",
-      "count": 3,
-      "docFreq": 3
     },
     {
       "term": "catches",
@@ -17612,11 +18122,6 @@
       "docFreq": 2
     },
     {
-      "term": "clear",
-      "count": 3,
-      "docFreq": 3
-    },
-    {
       "term": "clearly",
       "count": 3,
       "docFreq": 3
@@ -17640,11 +18145,6 @@
       "term": "common",
       "count": 3,
       "docFreq": 3
-    },
-    {
-      "term": "compiler",
-      "count": 3,
-      "docFreq": 1
     },
     {
       "term": "compiles",
@@ -17747,11 +18247,6 @@
       "docFreq": 2
     },
     {
-      "term": "effect",
-      "count": 3,
-      "docFreq": 3
-    },
-    {
       "term": "effects",
       "count": 3,
       "docFreq": 3
@@ -17825,6 +18320,11 @@
       "term": "genuinely",
       "count": 3,
       "docFreq": 2
+    },
+    {
+      "term": "git",
+      "count": 3,
+      "docFreq": 3
     },
     {
       "term": "gives",
@@ -17907,6 +18407,11 @@
       "docFreq": 2
     },
     {
+      "term": "java",
+      "count": 3,
+      "docFreq": 1
+    },
+    {
       "term": "journey",
       "count": 3,
       "docFreq": 1
@@ -17945,11 +18450,6 @@
       "term": "lint",
       "count": 3,
       "docFreq": 2
-    },
-    {
-      "term": "lives",
-      "count": 3,
-      "docFreq": 3
     },
     {
       "term": "local",
@@ -18007,7 +18507,22 @@
       "docFreq": 2
     },
     {
+      "term": "metric",
+      "count": 3,
+      "docFreq": 2
+    },
+    {
       "term": "modes",
+      "count": 3,
+      "docFreq": 3
+    },
+    {
+      "term": "mounted",
+      "count": 3,
+      "docFreq": 2
+    },
+    {
+      "term": "mounts",
       "count": 3,
       "docFreq": 3
     },
@@ -18022,7 +18537,7 @@
       "docFreq": 2
     },
     {
-      "term": "native",
+      "term": "neither",
       "count": 3,
       "docFreq": 2
     },
@@ -18077,6 +18592,11 @@
       "docFreq": 3
     },
     {
+      "term": "passed",
+      "count": 3,
+      "docFreq": 3
+    },
+    {
       "term": "passing",
       "count": 3,
       "docFreq": 3
@@ -18117,11 +18637,6 @@
       "docFreq": 1
     },
     {
-      "term": "pinned",
-      "count": 3,
-      "docFreq": 2
-    },
-    {
       "term": "placement",
       "count": 3,
       "docFreq": 3
@@ -18147,6 +18662,11 @@
       "docFreq": 1
     },
     {
+      "term": "principle",
+      "count": 3,
+      "docFreq": 2
+    },
+    {
       "term": "prints",
       "count": 3,
       "docFreq": 3
@@ -18160,6 +18680,11 @@
       "term": "profile",
       "count": 3,
       "docFreq": 3
+    },
+    {
+      "term": "progress",
+      "count": 3,
+      "docFreq": 2
     },
     {
       "term": "propose",
@@ -18227,6 +18752,11 @@
       "docFreq": 1
     },
     {
+      "term": "relative",
+      "count": 3,
+      "docFreq": 3
+    },
+    {
       "term": "removed",
       "count": 3,
       "docFreq": 3
@@ -18240,6 +18770,11 @@
       "term": "replays",
       "count": 3,
       "docFreq": 2
+    },
+    {
+      "term": "repository",
+      "count": 3,
+      "docFreq": 3
     },
     {
       "term": "repro",
@@ -18265,6 +18800,11 @@
       "term": "resolved",
       "count": 3,
       "docFreq": 2
+    },
+    {
+      "term": "runner",
+      "count": 3,
+      "docFreq": 3
     },
     {
       "term": "saved",
@@ -18312,7 +18852,7 @@
       "docFreq": 3
     },
     {
-      "term": "settle",
+      "term": "setup",
       "count": 3,
       "docFreq": 2
     },
@@ -18370,6 +18910,11 @@
       "term": "started",
       "count": 3,
       "docFreq": 3
+    },
+    {
+      "term": "starting",
+      "count": 3,
+      "docFreq": 2
     },
     {
       "term": "stated",
@@ -18442,11 +18987,6 @@
       "docFreq": 2
     },
     {
-      "term": "toolchain",
-      "count": 3,
-      "docFreq": 3
-    },
-    {
       "term": "tui",
       "count": 3,
       "docFreq": 1
@@ -18465,6 +19005,11 @@
       "term": "ubiquitous",
       "count": 3,
       "docFreq": 1
+    },
+    {
+      "term": "unavailable",
+      "count": 3,
+      "docFreq": 3
     },
     {
       "term": "understands",
@@ -18490,11 +19035,6 @@
       "term": "user-facing",
       "count": 3,
       "docFreq": 2
-    },
-    {
-      "term": "usual",
-      "count": 3,
-      "docFreq": 3
     },
     {
       "term": "vague",
@@ -18565,6 +19105,11 @@
       "term": "acceptance",
       "count": 2,
       "docFreq": 1
+    },
+    {
+      "term": "accepting",
+      "count": 2,
+      "docFreq": 2
     },
     {
       "term": "actions",
@@ -18638,11 +19183,6 @@
     },
     {
       "term": "architectural",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
-      "term": "arguments",
       "count": 2,
       "docFreq": 2
     },
@@ -18727,12 +19267,12 @@
       "docFreq": 2
     },
     {
-      "term": "baseline",
+      "term": "becomes",
       "count": 2,
       "docFreq": 2
     },
     {
-      "term": "becomes",
+      "term": "benchmark-checklist",
       "count": 2,
       "docFreq": 2
     },
@@ -18755,6 +19295,11 @@
       "term": "binary",
       "count": 2,
       "docFreq": 2
+    },
+    {
+      "term": "blocking",
+      "count": 2,
+      "docFreq": 1
     },
     {
       "term": "broad",
@@ -18868,6 +19413,11 @@
     },
     {
       "term": "claims",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
+      "term": "clis",
       "count": 2,
       "docFreq": 2
     },
@@ -19042,6 +19592,11 @@
       "docFreq": 1
     },
     {
+      "term": "directions",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
       "term": "disabled",
       "count": 2,
       "docFreq": 1
@@ -19082,6 +19637,11 @@
       "docFreq": 1
     },
     {
+      "term": "elsewhere",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
       "term": "endpoints",
       "count": 2,
       "docFreq": 1
@@ -19090,6 +19650,11 @@
       "term": "env",
       "count": 2,
       "docFreq": 2
+    },
+    {
+      "term": "environment",
+      "count": 2,
+      "docFreq": 1
     },
     {
       "term": "eval",
@@ -19253,11 +19818,6 @@
     },
     {
       "term": "genuine",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
-      "term": "git",
       "count": 2,
       "docFreq": 2
     },
@@ -19427,6 +19987,11 @@
       "docFreq": 2
     },
     {
+      "term": "invokes",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
       "term": "isolate",
       "count": 2,
       "docFreq": 2
@@ -19450,11 +20015,6 @@
       "term": "iteration",
       "count": 2,
       "docFreq": 2
-    },
-    {
-      "term": "java",
-      "count": 2,
-      "docFreq": 1
     },
     {
       "term": "job",
@@ -19488,11 +20048,6 @@
     },
     {
       "term": "lazy",
-      "count": 2,
-      "docFreq": 1
-    },
-    {
-      "term": "leaf",
       "count": 2,
       "docFreq": 1
     },
@@ -19537,11 +20092,6 @@
       "docFreq": 2
     },
     {
-      "term": "lookup",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
       "term": "loops",
       "count": 2,
       "docFreq": 2
@@ -19553,11 +20103,6 @@
     },
     {
       "term": "loud",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
-      "term": "machine",
       "count": 2,
       "docFreq": 2
     },
@@ -19588,11 +20133,6 @@
     },
     {
       "term": "measurable",
-      "count": 2,
-      "docFreq": 1
-    },
-    {
-      "term": "measurement",
       "count": 2,
       "docFreq": 1
     },
@@ -19677,6 +20217,11 @@
       "docFreq": 2
     },
     {
+      "term": "native",
+      "count": 2,
+      "docFreq": 1
+    },
+    {
       "term": "neighboring",
       "count": 2,
       "docFreq": 1
@@ -19713,11 +20258,6 @@
     },
     {
       "term": "observable",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
-      "term": "observation",
       "count": 2,
       "docFreq": 2
     },
@@ -19772,11 +20312,6 @@
       "docFreq": 1
     },
     {
-      "term": "overrides",
-      "count": 2,
-      "docFreq": 1
-    },
-    {
       "term": "p50",
       "count": 2,
       "docFreq": 1
@@ -19813,11 +20348,6 @@
     },
     {
       "term": "partial",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
-      "term": "passed",
       "count": 2,
       "docFreq": 2
     },
@@ -19863,6 +20393,11 @@
     },
     {
       "term": "placeholders",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
+      "term": "places",
       "count": 2,
       "docFreq": 2
     },
@@ -19932,11 +20467,6 @@
       "docFreq": 2
     },
     {
-      "term": "primary",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
       "term": "printed",
       "count": 2,
       "docFreq": 1
@@ -19962,11 +20492,6 @@
       "docFreq": 2
     },
     {
-      "term": "progress",
-      "count": 2,
-      "docFreq": 1
-    },
-    {
       "term": "promises",
       "count": 2,
       "docFreq": 2
@@ -19975,6 +20500,11 @@
       "term": "proofs",
       "count": 2,
       "docFreq": 1
+    },
+    {
+      "term": "prototype",
+      "count": 2,
+      "docFreq": 2
     },
     {
       "term": "prototypes",
@@ -20020,6 +20550,11 @@
       "term": "readers",
       "count": 2,
       "docFreq": 2
+    },
+    {
+      "term": "readiness",
+      "count": 2,
+      "docFreq": 1
     },
     {
       "term": "ready",
@@ -20098,11 +20633,6 @@
     },
     {
       "term": "reported",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
-      "term": "repository",
       "count": 2,
       "docFreq": 2
     },
@@ -20227,6 +20757,21 @@
       "docFreq": 1
     },
     {
+      "term": "send",
+      "count": 2,
+      "docFreq": 1
+    },
+    {
+      "term": "separately",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
+      "term": "separators",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
       "term": "sequences",
       "count": 2,
       "docFreq": 2
@@ -20248,6 +20793,11 @@
     },
     {
       "term": "service",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
+      "term": "sets",
       "count": 2,
       "docFreq": 2
     },
@@ -20360,11 +20910,6 @@
       "term": "stands",
       "count": 2,
       "docFreq": 2
-    },
-    {
-      "term": "starting",
-      "count": 2,
-      "docFreq": 1
     },
     {
       "term": "starts",
@@ -20542,6 +21087,11 @@
       "docFreq": 2
     },
     {
+      "term": "toolchains",
+      "count": 2,
+      "docFreq": 1
+    },
+    {
       "term": "tooling",
       "count": 2,
       "docFreq": 1
@@ -20570,6 +21120,11 @@
       "term": "triage",
       "count": 2,
       "docFreq": 1
+    },
+    {
+      "term": "triaging",
+      "count": 2,
+      "docFreq": 2
     },
     {
       "term": "trusting",
@@ -20613,6 +21168,11 @@
     },
     {
       "term": "using",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
+      "term": "usual",
       "count": 2,
       "docFreq": 2
     },
@@ -20753,6 +21313,11 @@
     },
     {
       "term": "abstractions",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "accept",
       "count": 1,
       "docFreq": 1
     },
@@ -21162,11 +21727,6 @@
       "docFreq": 1
     },
     {
-      "term": "benchmark-checklist",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "benefit",
       "count": 1,
       "docFreq": 1
@@ -21183,11 +21743,6 @@
     },
     {
       "term": "blend",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "blocking",
       "count": 1,
       "docFreq": 1
     },
@@ -21437,6 +21992,11 @@
       "docFreq": 1
     },
     {
+      "term": "checkable",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "checklist",
       "count": 1,
       "docFreq": 1
@@ -21523,11 +22083,6 @@
     },
     {
       "term": "clipped",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "clis",
       "count": 1,
       "docFreq": 1
     },
@@ -21818,11 +22373,6 @@
     },
     {
       "term": "consuming",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "container",
       "count": 1,
       "docFreq": 1
     },
@@ -22232,11 +22782,6 @@
       "docFreq": 1
     },
     {
-      "term": "directions",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "dirs",
       "count": 1,
       "docFreq": 1
@@ -22477,12 +23022,12 @@
       "docFreq": 1
     },
     {
-      "term": "eliminate",
+      "term": "eleven",
       "count": 1,
       "docFreq": 1
     },
     {
-      "term": "elsewhere",
+      "term": "eliminate",
       "count": 1,
       "docFreq": 1
     },
@@ -22647,22 +23192,12 @@
       "docFreq": 1
     },
     {
-      "term": "execution",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "exhaust",
       "count": 1,
       "docFreq": 1
     },
     {
       "term": "exhaustive",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "exist",
       "count": 1,
       "docFreq": 1
     },
@@ -23142,6 +23677,11 @@
       "docFreq": 1
     },
     {
+      "term": "holding",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "honestly",
       "count": 1,
       "docFreq": 1
@@ -23227,11 +23767,6 @@
       "docFreq": 1
     },
     {
-      "term": "images",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "imagined",
       "count": 1,
       "docFreq": 1
@@ -23303,6 +23838,11 @@
     },
     {
       "term": "inserted",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "installed",
       "count": 1,
       "docFreq": 1
     },
@@ -23448,6 +23988,11 @@
     },
     {
       "term": "iterations",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "jdk",
       "count": 1,
       "docFreq": 1
     },
@@ -23652,11 +24197,6 @@
       "docFreq": 1
     },
     {
-      "term": "linux",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "listing",
       "count": 1,
       "docFreq": 1
@@ -23698,6 +24238,11 @@
     },
     {
       "term": "long-lived",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "lookup",
       "count": 1,
       "docFreq": 1
     },
@@ -23858,11 +24403,6 @@
     },
     {
       "term": "method-name",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "metric",
       "count": 1,
       "docFreq": 1
     },
@@ -24042,11 +24582,6 @@
       "docFreq": 1
     },
     {
-      "term": "neither",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "nested",
       "count": 1,
       "docFreq": 1
@@ -24087,11 +24622,6 @@
       "docFreq": 1
     },
     {
-      "term": "normal",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "normally",
       "count": 1,
       "docFreq": 1
@@ -24108,6 +24638,11 @@
     },
     {
       "term": "nowhere",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "nuget",
       "count": 1,
       "docFreq": 1
     },
@@ -24402,11 +24937,6 @@
       "docFreq": 1
     },
     {
-      "term": "places",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "platform",
       "count": 1,
       "docFreq": 1
@@ -24557,7 +25087,7 @@
       "docFreq": 1
     },
     {
-      "term": "principle",
+      "term": "principle-explain-the-number",
       "count": 1,
       "docFreq": 1
     },
@@ -24663,11 +25193,6 @@
     },
     {
       "term": "properly",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "prototype",
       "count": 1,
       "docFreq": 1
     },
@@ -24852,11 +25377,6 @@
       "docFreq": 1
     },
     {
-      "term": "readiness",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "readings",
       "count": 1,
       "docFreq": 1
@@ -25017,6 +25537,11 @@
       "docFreq": 1
     },
     {
+      "term": "rejected",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "rejections",
       "count": 1,
       "docFreq": 1
@@ -25048,6 +25573,11 @@
     },
     {
       "term": "relies",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "remain",
       "count": 1,
       "docFreq": 1
     },
@@ -25118,11 +25648,6 @@
     },
     {
       "term": "reread",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "research",
       "count": 1,
       "docFreq": 1
     },
@@ -25442,11 +25967,6 @@
       "docFreq": 1
     },
     {
-      "term": "separately",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "sequential",
       "count": 1,
       "docFreq": 1
@@ -25487,11 +26007,6 @@
       "docFreq": 1
     },
     {
-      "term": "sets",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "setters",
       "count": 1,
       "docFreq": 1
@@ -25502,17 +26017,17 @@
       "docFreq": 1
     },
     {
-      "term": "setup",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "sha",
       "count": 1,
       "docFreq": 1
     },
     {
       "term": "shapes",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "shipped",
       "count": 1,
       "docFreq": 1
     },
@@ -25862,6 +26377,16 @@
       "docFreq": 1
     },
     {
+      "term": "supplies",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "supply",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "surfaced",
       "count": 1,
       "docFreq": 1
@@ -25992,7 +26517,7 @@
       "docFreq": 1
     },
     {
-      "term": "ten",
+      "term": "temurin",
       "count": 1,
       "docFreq": 1
     },
@@ -26112,6 +26637,11 @@
       "docFreq": 1
     },
     {
+      "term": "tla2tools",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "today",
       "count": 1,
       "docFreq": 1
@@ -26143,6 +26673,11 @@
     },
     {
       "term": "track",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "trade",
       "count": 1,
       "docFreq": 1
     },
@@ -26288,6 +26823,11 @@
     },
     {
       "term": "unaware",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "unblocked",
       "count": 1,
       "docFreq": 1
     },
@@ -26582,7 +27122,7 @@
       "docFreq": 1
     },
     {
-      "term": "windows",
+      "term": "window",
       "count": 1,
       "docFreq": 1
     },
@@ -26761,7 +27301,7 @@
       "users": 0,
       "operator": 0,
       "operators": 0,
-      "human": 2,
+      "human": 1,
       "person": 0,
       "people": 0,
       "reader": 0,
@@ -26914,6 +27454,18 @@
     {
       "skill": "principle-make-operations-idempotent",
       "user": 0,
+      "users": 0,
+      "operator": 0,
+      "operators": 0,
+      "human": 0,
+      "person": 0,
+      "people": 0,
+      "reader": 0,
+      "learner": 0
+    },
+    {
+      "skill": "principle-make-the-claim-checkable",
+      "user": 1,
       "users": 0,
       "operator": 0,
       "operators": 0,
@@ -27160,17 +27712,12 @@
     {
       "skill": "hitl-mode",
       "rule": "person noun",
-      "detail": "human x2"
+      "detail": "human x1"
     },
     {
       "skill": "hitl-mode",
       "rule": "real artifact",
       "detail": "use the real thing or the real feature"
-    },
-    {
-      "skill": "hitl-mode",
-      "rule": "leaf skill",
-      "detail": "use principle"
     },
     {
       "skill": "maintain-formal-verification-skill",

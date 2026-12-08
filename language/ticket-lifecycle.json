@@ -1,0 +1,123 @@
+{
+  "states": [
+    {
+      "id": "intake",
+      "name": "Intake",
+      "kind": "state",
+      "summary": "The request arrives. Restate it, name the context, and check the terms before judging it.",
+      "skills": ["how", "bro", "ubiquitous-language"],
+      "keywords": ["request", "goal", "context", "terms", "restate", "audience"]
+    },
+    {
+      "id": "triage",
+      "name": "Triage",
+      "kind": "state",
+      "summary": "Decide whether the request is clear, worth doing, checkable, and small enough to frame.",
+      "skills": ["sharpen", "principle-make-the-claim-checkable", "reframe", "principle-attack-the-premise"],
+      "keywords": ["scope", "clarity", "claim", "evidence", "check", "measurement", "effect", "premise", "decision"]
+    },
+    {
+      "id": "needs-info",
+      "name": "NeedsInfo",
+      "kind": "branch",
+      "parent": "triage",
+      "summary": "The request is missing a fact, a term, or a decision. Ask only what the user owns.",
+      "skills": ["how", "reframe", "ubiquitous-language", "sharpen"],
+      "keywords": ["question", "context", "terms", "assumption", "gap"]
+    },
+    {
+      "id": "frame",
+      "name": "Frame",
+      "kind": "state",
+      "summary": "Define the problem, the data shape, the option space, and the decision the work serves.",
+      "skills": ["sharpen", "reframe", "principle-foundational-thinking", "principle-exhaust-the-design-space", "principle-subtract-before-you-add", "principle-sequence-verifiable-units", "principle-encode-the-domain", "ubiquitous-language"],
+      "keywords": ["problem", "scope", "structure", "design", "sequence", "subtraction", "metric", "decision"]
+    },
+    {
+      "id": "spike",
+      "name": "Spike",
+      "kind": "branch",
+      "parent": "frame",
+      "summary": "A novel choice needs evidence. Prototype the options, then return to the frame.",
+      "skills": ["principle-exhaust-the-design-space", "principle-attack-the-premise", "principle-foundational-thinking", "reframe"],
+      "keywords": ["option", "prototype", "premise", "tradeoff", "evidence", "design"]
+    },
+    {
+      "id": "build",
+      "name": "Build",
+      "kind": "state",
+      "summary": "Implement in small checkable units. Guard the boundary, encode the domain, and keep the diff small.",
+      "skills": ["hitl-mode", "principle-laziness-protocol", "principle-boundary-discipline", "principle-encode-the-domain", "principle-make-operations-idempotent", "principle-separate-before-serializing-shared-state", "principle-fix-root-causes", "principle-sequence-verifiable-units", "principle-encode-lessons-in-structure"],
+      "keywords": ["boundary", "state", "domain", "structure", "smallest", "idempotent", "unit", "check"]
+    },
+    {
+      "id": "verify",
+      "name": "Verify",
+      "kind": "state",
+      "summary": "Drive the real thing, check the behavior, measure the number, and model the hard cases.",
+      "skills": ["create-verification-skill", "create-formal-verification-skill", "principle-verify-it-works", "principle-test-behavior-not-implementation", "benchmark-checklist", "principle-explain-the-number", "statechart", "statechart-tla", "statechart-lean", "statechart-coyote", "statechart-spin"],
+      "keywords": ["verify", "test", "proof", "evidence", "limiter", "benchmark", "counterexample", "behavior", "check"]
+    },
+    {
+      "id": "debug",
+      "name": "Debug",
+      "kind": "branch",
+      "parent": "verify",
+      "summary": "A check failed. Reproduce it, find the first wrong decision, and fix the pattern.",
+      "skills": ["principle-fix-root-causes", "principle-attack-the-premise", "how", "why", "benchmark-checklist", "principle-explain-the-number", "principle-verify-it-works"],
+      "keywords": ["root cause", "symptom", "premise", "evidence", "trace", "limiter"]
+    },
+    {
+      "id": "review",
+      "name": "Review",
+      "kind": "state",
+      "summary": "Write the change up, explain the why, and make the diff easy to accept or reject.",
+      "skills": ["technical-writing", "unslop", "ubiquitous-language", "why", "teach", "how", "bro", "socratic-tutor", "automate-me", "hitl-mode", "principle-encode-lessons-in-structure"],
+      "keywords": ["clarity", "structure", "docs", "rationale", "terms", "explanation"]
+    },
+    {
+      "id": "rework",
+      "name": "Rework",
+      "kind": "branch",
+      "parent": "review",
+      "summary": "Review asked for changes. Cut what does not earn its place, then rebuild the small unit.",
+      "skills": ["sharpen", "principle-subtract-before-you-add", "principle-laziness-protocol", "technical-writing", "unslop"],
+      "keywords": ["scope", "diff", "subtraction", "clarity", "change", "review"]
+    },
+    {
+      "id": "done",
+      "name": "Done",
+      "kind": "state",
+      "summary": "Accept the result, show the evidence, hand off the upkeep, and keep the check honest.",
+      "skills": ["hitl-mode", "principle-verify-it-works", "maintain-verification-skill", "maintain-formal-verification-skill", "technical-writing", "why"],
+      "keywords": ["evidence", "checkpoint", "done", "maintain", "drift", "handoff"]
+    },
+    {
+      "id": "reopened",
+      "name": "Reopened",
+      "kind": "branch",
+      "parent": "done",
+      "summary": "A regression or stale check reopened the ticket. Retriage with the new evidence.",
+      "skills": ["maintain-verification-skill", "maintain-formal-verification-skill", "principle-fix-root-causes", "why", "how", "principle-attack-the-premise"],
+      "keywords": ["regression", "drift", "bug", "root cause", "evidence", "sync"]
+    }
+  ],
+  "transitions": [
+    { "from": "intake", "to": "triage", "label": "request" },
+    { "from": "triage", "to": "needs-info", "label": "unclear" },
+    { "from": "needs-info", "to": "triage", "label": "answered" },
+    { "from": "triage", "to": "frame", "label": "clear" },
+    { "from": "frame", "to": "spike", "label": "novel choice" },
+    { "from": "spike", "to": "frame", "label": "learned" },
+    { "from": "frame", "to": "build", "label": "scoped" },
+    { "from": "build", "to": "verify", "label": "ready" },
+    { "from": "verify", "to": "debug", "label": "failed" },
+    { "from": "debug", "to": "build", "label": "root cause fixed" },
+    { "from": "verify", "to": "review", "label": "passed" },
+    { "from": "review", "to": "rework", "label": "changes requested" },
+    { "from": "rework", "to": "build", "label": "revised" },
+    { "from": "review", "to": "done", "label": "accepted" },
+    { "from": "done", "to": "reopened", "label": "regression" },
+    { "from": "reopened", "to": "triage", "label": "retriage" }
+  ]
+}

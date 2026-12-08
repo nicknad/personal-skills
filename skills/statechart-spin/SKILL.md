@@ -8,7 +8,27 @@ disable-model-invocation: true
 
 Exhaustively checks a Promela model of a protocol. The CLI, evidence tree, exit codes, replay mechanics, and rendering rules are in the `statechart` base skill. `<skill dir>` below is that base skill's directory.
 
+## Where it runs
+
+Primary execution is the `statechart-spin:6.5.2` Docker image. It carries Node 24, Spin 6.5.2, and the C compiler Spin needs for `pan`. Do not install Spin on the host for normal use.
+
+Build the image once per machine, then run from the directory that holds the model:
+
+```powershell
+docker build -f "<skill dir>\docker\spin.Dockerfile" -t statechart-spin:6.5.2 "<skill dir>\docker"
+<skill dir>\docker\run.ps1 -Engine spin verify --engine spin --model cache-db-race.pml --out out-spin
+```
+
+On macOS or Linux, use `<skill dir>/docker/run.sh spin ...`. The runner mounts `<skill dir>` read-only at `/skill` and the current directory at `/work`. Pass paths relative to the current directory; a Windows path such as `C:\work\model.pml` does not exist inside the container.
+
 ## Run
+
+```sh
+<skill dir>/docker/run.ps1 -Engine spin verify --engine spin \
+  --model verification/cache-db-race.pml [--max-depth N] [--memory MB] [--out DIR]
+```
+
+Host fallback, only when Docker is unavailable:
 
 ```sh
 <skill dir>/scripts/statechart verify --engine spin \
@@ -79,12 +99,12 @@ lock ! 0       /* release */
 ## Replay a counterexample
 
 ```sh
-<skill dir>/scripts/statechart replay --engine spin \
+<skill dir>/docker/run.ps1 -Engine spin replay --engine spin \
   --model verification/cache-db-race.pml \
-  --trace statechart-output/spin/counterexample.trail
+  --trace out-spin/spin/counterexample.trail
 ```
 
-The replay replays the preserved trail and prints the `@SC_EVENT` lines in order. Exit code 1 means the counterexample reproduced.
+The replay replays the preserved trail and prints the `@SC_EVENT` lines in order. Exit code 1 means the counterexample reproduced. The host fallback is the same command through `<skill dir>/scripts/statechart`.
 
 ## Hand off
 
@@ -96,4 +116,5 @@ Give the operator the combined report, the per-property Spin verdicts, the prese
 - `../statechart/references/evidence.md`
 - `../statechart/references/engines.md`
 - `../statechart/references/render.md`
+- `../statechart/docker/README.md`
 - `../statechart/example/cache-db-race/`

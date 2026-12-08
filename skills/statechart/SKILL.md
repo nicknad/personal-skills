@@ -16,56 +16,72 @@ One CLI and one evidence contract, split across four engine skills. This base ow
 | A `.lean` file and a theorem | `statechart-lean` | Lean 4 |
 | A `.NET` project with a `[Test]` method | `statechart-coyote` | Coyote |
 | A Promela `.pml` model | `statechart-spin` | Spin |
-| One feature checked by two concurrency engines | `statechart-coyote` and `statechart-spin` | `verify --engine both` |
+| One feature checked by two concurrency engines | `statechart-coyote` and `statechart-spin` | two runs; `verify --engine both` only on the host fallback |
 
 TLA+ stays an explicitly selected `--engine tla`. Lean is its own mode, not a concurrency engine, because a proof audit is not a concurrency run.
 
+## Where it runs
+
+| Engine | Primary execution | Image |
+|---|---|---|
+| TLA+ / TLC | Docker | `statechart-tla:1.7.4` |
+| Lean 4 | Docker | `statechart-lean:4.34.1` |
+| Spin | Docker | `statechart-spin:6.5.2` |
+| Coyote | Windows host | none |
+
+TLA+, Lean, and Spin run in their toolchain image. The image carries Node and the engine; the skill directory is mounted read-only at `/skill`, and the directory holding your inputs is mounted at `/work`. Use `<skill dir>/docker/run.ps1` on Windows or `<skill dir>/docker/run.sh` elsewhere. Build the images once per machine with the commands in `docker/README.md`.
+
+Coyote runs on the Windows host, not in Docker, because it builds your .NET project with the host SDK and invokes the host `coyote` CLI. Do not use the images for Coyote.
+
+Host toolchains remain a fallback when Docker is unavailable. `references/engines.md` lists both paths.
+
 ## Run
 
-`scripts/statechart` runs `scripts/statechart.ts` with Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later. On native Windows, run `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts` with Node 22.18 to 22.x, or Node 23.6 or later. The first positional argument picks TLA+, Lean 4, or a subcommand. `--out DIR` must be new or empty in every mode.
+`scripts/statechart.ts` needs Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later. In the primary setup, the Docker images supply Node for TLA+, Lean, and Spin; the Windows host supplies Node for Coyote. The first positional argument picks TLA+, Lean 4, or a subcommand. `--out DIR` must be new or empty in every mode.
 
 In this split the command lives in the `statechart` base skill's `scripts/` folder, not in the engine skill. Engine skills point here.
 
 ## Verify and replay
 
-The `verify` subcommand runs one or two concurrency engines against inputs you point it at, and reports one combined verdict. `--engine both` means Coyote and Spin.
+The `verify` subcommand runs one or two concurrency engines against inputs you point it at, and reports one combined verdict.
 
-```sh
-# The .NET implementation, systematically tested under Coyote's scheduler:
-<skill dir>/scripts/statechart verify --engine coyote \
-  --project src/MyService.Tests/MyService.Tests.csproj \
+In the primary setup the engines run in different places. Coyote runs on the Windows host; Spin and TLA+ run in their images. Run each command in its own environment:
+
+```powershell
+# Coyote, on the Windows host:
+node --disable-warning=ExperimentalWarning <skill dir>\scripts\statechart.ts verify --engine coyote `
+  --project src\MyService.Tests\MyService.Tests.csproj `
   --test FullyQualifiedNameSuffix [--iterations N] [--out DIR]
 
-# The abstract protocol, exhaustively checked by Spin:
-<skill dir>/scripts/statechart verify --engine spin \
+# Spin, in the Spin image:
+<skill dir>\docker\run.ps1 -Engine spin verify --engine spin `
   --model verification/cache-db-race.pml [--max-depth N] [--memory MB] [--out DIR]
 
-# Both engines, independently, with a combined report:
-<skill dir>/scripts/statechart verify --engine both \
-  --project src/MyService.Tests/MyService.Tests.csproj \
-  --test FullyQualifiedNameSuffix \
-  --model verification/cache-db-race.pml [--out DIR]
-
-# TLC through the new output tree, when you want the evidence JSON too:
-<skill dir>/scripts/statechart verify --engine tla \
+# TLA+, in the TLA+ image, when you want the evidence JSON too:
+<skill dir>\docker\run.ps1 -Engine tla verify --engine tla `
   --spec verification/cache-db.tla [--config FILE] [--view FILE] [--out DIR]
 
 # Replay a preserved counterexample, deterministically:
-<skill dir>/scripts/statechart replay --engine spin \
+<skill dir>\docker\run.ps1 -Engine spin replay --engine spin `
   --model verification/cache-db-race.pml --trace <out>/spin/counterexample.trail
-<skill dir>/scripts/statechart replay --engine coyote \
-  --project src/MyService.Tests/MyService.Tests.csproj \
-  --test FullyQualifiedNameSuffix --trace <out>/coyote/trace.json
+node --disable-warning=ExperimentalWarning <skill dir>\scripts\statechart.ts replay --engine coyote `
+  --project src\MyService.Tests\MyService.Tests.csproj `
+  --test FullyQualifiedNameSuffix --trace <out>\coyote\trace.json
 
-# Report which engines are installed and what is missing:
-<skill dir>/scripts/statechart doctor [--engine coyote|spin|tla|lean]
+# Report readiness inside an image, or on the host for Coyote:
+<skill dir>\docker\run.ps1 -Engine spin doctor --engine spin
+node --disable-warning=ExperimentalWarning <skill dir>\scripts\statechart.ts doctor --engine coyote
 ```
+
+On macOS or Linux, use `<skill dir>/docker/run.sh`. Arguments passed to a Docker engine are container paths, so use `/` separators even on Windows; only the Coyote host commands use Windows paths.
+
+`--engine both` runs Coyote and Spin in one process, so both need to be in the same environment. In the primary split, run the two commands separately and compare the two reports. Use `--engine both` only on the host fallback when both host toolchains are installed.
 
 ## Evidence tree
 
 Each engine writes its own raw artifacts, its counterexample, and its assumptions under `--out` (default `statechart-output`), plus `report.md`, `result.json` (the normalized evidence, format version 1), `manifest.json` with the input hashes, and Mermaid charts. Only the engines that ran get folders.
 
-`references/evidence.md` documents the tree and the contract; `references/engines.md` lists every profile and how to install it. `example/cache-db-race/` is a complete worked example: two .NET workers, a versioned row, a cache entry, and the same four properties checked by both engines.
+`references/evidence.md` documents the tree and the contract; `references/engines.md` lists every profile and both execution paths. `example/cache-db-race/` is a complete worked example: two .NET workers, a versioned row, a cache entry, and the same four properties checked by both engines.
 
 ## Exit codes
 
@@ -84,5 +100,6 @@ Give the operator each chart, its Mermaid text, and the command to regenerate th
 - `references/evidence.md`: output tree, result.json, and manifest contract.
 - `references/engines.md`: toolchain profiles and `doctor`.
 - `references/render.md`: rendering charts with Pele.
+- `references/decisions.md`: the shipped shape, the rejected prototype directions, and where the evidence lives in git history.
+- `docker/README.md`: build the TLA+, Spin, and Lean images and run their engines.
 - `example/cache-db-race/`: the shared two-engine example.
-- `prototypes/`: the measured research trail. Evidence only; never load it to do a task.

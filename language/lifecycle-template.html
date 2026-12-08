@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket lifecycle</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --panel: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --line-strong: #cbd5e1;
+    --accent: #2563eb;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 10px 26px rgba(15, 23, 42, .06);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { width: min(1240px, calc(100% - 40px)); margin: 0 auto; }
+  header.top {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(246, 248, 251, .9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
+  .brand {
+    display: flex; align-items: baseline; gap: 10px; white-space: nowrap;
+    color: inherit; text-decoration: none; flex: 0 0 auto;
+  }
+  .brand strong { font-size: 19px; letter-spacing: -.02em; }
+  .brand span { color: var(--muted); font-size: 12px; }
+  nav.nav { display: flex; gap: 4px; align-items: center; flex: 1 1 auto; min-width: 0; justify-content: flex-end; overflow-x: auto; scrollbar-width: none; }
+  nav.nav::-webkit-scrollbar { display: none; }
+  .nav-link {
+    border: 0; background: transparent; color: var(--muted); text-decoration: none;
+    padding: 8px 12px; border-radius: 999px; cursor: pointer; font: inherit;
+    font-size: 13px; font-weight: 650; white-space: nowrap;
+  }
+  .nav-link:hover { color: var(--ink); background: #eef2f7; }
+  .nav-link.current, .nav-link.active { color: var(--ink); background: var(--panel); box-shadow: var(--shadow); }
+  main { padding: 28px 0 64px; }
+  .hero { margin: 4px 0 20px; }
+  .hero h1 { margin: 0 0 7px; font-size: clamp(28px, 4vw, 44px); letter-spacing: -.035em; line-height: 1.05; }
+  .hero p { margin: 0; max-width: 850px; color: var(--muted); font-size: 14px; }
+  .kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 15px; box-shadow: var(--shadow); }
+  .kpi .n { font-size: 25px; font-weight: 760; letter-spacing: -.03em; line-height: 1; }
+  .kpi .l { color: var(--muted); font-size: 10.5px; margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+  .panel h2 { margin: 0 0 4px; font-size: 15px; letter-spacing: -.01em; }
+  .panel .sub { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+  #topology { display: block; width: 100%; height: auto; }
+  .topo-node { cursor: pointer; }
+  .topo-node rect { transition: fill .14s ease, stroke .14s ease; }
+  .topo-node:hover rect { fill: #eff6ff; stroke: var(--accent); }
+  .topo-node.active rect { fill: #dbeafe; stroke: var(--accent); stroke-width: 2; }
+  .topo-node text { pointer-events: none; }
+  .topo-name { font-size: 11px; font-weight: 750; fill: #0f172a; text-anchor: middle; }
+  .topo-meta { font-size: 8.5px; fill: #64748b; text-anchor: middle; }
+  .note { margin: 12px 0 18px; padding: 12px 14px; border-left: 3px solid var(--accent); background: #eff6ff; color: #1e3a8a; font-size: 12.5px; border-radius: 0 12px 12px 0; }
+  .spine-flow { margin-top: 16px; }
+  .stage-row { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; align-items: start; }
+  .stage-row.no-branch { grid-template-columns: 1fr; }
+  .stage-card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 17px 19px; box-shadow: var(--shadow); border-left: 4px solid var(--accent);
+    scroll-margin-top: 90px; transition: box-shadow .2s ease, border-color .2s ease;
+  }
+  .stage-card.flash { box-shadow: 0 0 0 4px #dbeafe, var(--shadow); border-color: var(--accent); }
+  .stage-card.branch { border-left: 4px dashed #f59e0b; background: #fffdf8; }
+  .stage-head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .stage-head .index {
+    width: 25px; height: 25px; border-radius: 8px; background: #0f172a; color: #fff;
+    font-size: 11px; font-weight: 750; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .stage-card.branch .stage-head .index { background: #b45309; }
+  .stage-head h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+  .badge { border: 1px solid var(--line); background: #f8fafc; color: var(--muted); border-radius: 999px; padding: 2px 7px; font-size: 9.5px; font-weight: 750; text-transform: uppercase; letter-spacing: .05em; }
+  .badge.branch { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+  .badge.parent { background: #f1f5f9; }
+  .stage-summary { margin: 7px 0 12px; color: #334155; font-size: 12.5px; }
+  .block { margin-top: 11px; }
+  .block-head { display: flex; align-items: baseline; gap: 7px; margin-bottom: 6px; }
+  .block-head h3 { margin: 0; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+  .block-head .count { color: var(--muted); font-size: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .skill-chip, .kw-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    border: 1px solid var(--line); border-radius: 8px; padding: 3px 7px;
+    font-size: 10.5px; font-weight: 650; color: #334155; background: #f8fafc;
+  }
+  .skill-chip { border-left: 3px solid var(--line-strong); font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10px; }
+  .skill-chip i { width: 6px; height: 6px; border-radius: 50%; flex: 0 0 auto; }
+  .skill-chip b, .kw-chip b { font-size: 9px; font-weight: 800; color: #1d4ed8; background: #dbeafe; border-radius: 999px; padding: 0 4px; }
+  .kw-chip { background: #ffffff; }
+  .flow { margin-top: 12px; padding-top: 9px; border-top: 1px solid #f1f5f9; color: var(--muted); font-size: 10.5px; }
+  .flow span { display: inline-block; margin-right: 12px; }
+  .flow b { color: #334155; }
+  .spine-arrow { display: flex; align-items: center; gap: 8px; padding: 7px 0 7px 18px; color: var(--muted); font-size: 10px; }
+  .spine-arrow .line { width: 2px; height: 20px; background: var(--line-strong); }
+  .spine-arrow .label { font-weight: 650; color: #475569; }
+  .branch-stack { display: grid; gap: 10px; }
+  .branch-stack .stage-card { padding: 14px 15px; }
+  .branch-stack .stage-head h2 { font-size: 15px; }
+  .branch-stack .stage-summary { font-size: 11.5px; }
+  .reuse-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+  .reuse-row { display: grid; grid-template-columns: minmax(0, 220px) 44px 1fr; gap: 8px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid #f1f5f9; font-size: 11.5px; }
+  .reuse-row:last-child { border-bottom: 0; }
+  .reuse-row .name { font-weight: 700; }
+  .reuse-row .name.mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10.5px; }
+  .reuse-row .count { color: #1d4ed8; font-weight: 800; font-size: 10px; }
+  .reuse-row .where { color: var(--muted); font-size: 10.5px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: 14px; color: var(--muted); font-size: 11px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  footer { color: var(--muted); font-size: 11px; padding-top: 22px; border-top: 1px solid var(--line); margin-top: 28px; }
+  @media (max-width: 1000px) {
+    .kpis { grid-template-columns: repeat(3, 1fr); }
+    .stage-row { grid-template-columns: 1fr; }
+    .branch-stack { margin-left: 22px; }
+    .reuse-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .top-inner { gap: 12px; }
+    .brand span { display: none; }
+    .brand strong { font-size: 17px; }
+    nav.nav { justify-content: flex-start; gap: 2px; }
+    .nav-link { padding: 7px 8px; font-size: 12px; }
+  }
+  @media (max-width: 620px) {
+    .wrap { width: min(100% - 24px, 1240px); }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .reuse-row { grid-template-columns: 1fr 40px; }
+    .reuse-row .where { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="skill-map.html"><strong>Ticket lifecycle</strong><span>states, skills, and keywords</span></a>
+    <nav class="nav" aria-label="Visualizations">
+      <a class="nav-link" href="skill-map.html">Atlas</a>
+      <a class="nav-link" href="group-circles.html">Circles</a>
+      <a class="nav-link current" href="ticket-lifecycle.html" aria-current="page">Lifecycle</a>
+      <a class="nav-link" href="AUDIT.md">Audit</a>
+      <a class="nav-link" href="LANGUAGE.md">Language base</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>One ticket, seven states</h1>
+    <p>Each state shows the skills and keywords that fire there. A skill or keyword can appear in more than one state. The <b>×N</b> badge means it repeats, and the reuse panels at the bottom list every repeat.</p>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="panel">
+    <h2>State map</h2>
+    <p class="sub">Click a state to jump to its card. Branches sit under the state they leave and return to.</p>
+    <svg id="topology" viewBox="0 0 1200 300" role="img" aria-label="Ticket lifecycle state map"></svg>
+  </div>
+
+  <div class="note">A state is a moment in the ticket, not a partition of the corpus. Skills and keywords repeat by design. This page uses the current 38 skills. The proposed telemetry skills are drafted in <code>proposals/TELEMETRY.md</code> and are not included.</div>
+
+  <div class="spine-flow" id="board"></div>
+
+  <div class="reuse-grid">
+    <div class="panel">
+      <h2>Skills used more than once</h2>
+      <p class="sub">A repeated skill is a load-bearing piece of the lifecycle.</p>
+      <div id="reuseSkills"></div>
+    </div>
+    <div class="panel">
+      <h2>Keywords used more than once</h2>
+      <p class="sub">Repeated words show where the same concern returns.</p>
+      <div id="reuseKeywords"></div>
+    </div>
+  </div>
+
+  <div class="legend" id="legend"></div>
+
+  <footer>Generated by <code>node language/build-lifecycle.mjs</code>. The atlas is <a href="skill-map.html">skill-map.html</a>. The vocabulary flower is <a href="group-circles.html">group-circles.html</a>.</footer>
+</main>
+
+<script>
+const DATA = /*__DATA__*/;
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const byId = new Map(DATA.states.map((s) => [s.id, s]));
+const spine = DATA.states.filter((s) => s.kind === "state");
+const branches = DATA.states.filter((s) => s.kind === "branch");
+const skillReuse = new Map(DATA.reuse.skills.map((s) => [s.id, s]));
+const keywordReuse = new Map(DATA.reuse.keywords.map((k) => [k.term, k]));
+
+function skillChip(skill) {
+  const reuse = skillReuse.get(skill.id);
+  return `<span class="skill-chip" style="border-left-color:${skill.color};background:${skill.color}12" title="${esc(skill.job)}">`
+    + `<i style="background:${skill.color}"></i>${esc(skill.id)}`
+    + `${reuse.count > 1 ? `<b>×${reuse.count}</b>` : ""}</span>`;
+}
+
+function keywordChip(term) {
+  const reuse = keywordReuse.get(term);
+  return `<span class="kw-chip" title="Used in: ${esc(reuse.stateNames.join(", "))}">${esc(term)}`
+    + `${reuse.count > 1 ? `<b>×${reuse.count}</b>` : ""}</span>`;
+}
+
+function outgoing(state) {
+  return DATA.transitions.filter((t) => t.from === state.id);
+}
+
+function flowFor(state) {
+  const out = outgoing(state);
+  if (!out.length) return "";
+  return `<div class="flow">${out.map((t) => `<span>→ <b>${esc(t.toName || byId.get(t.to).name)}</b> ${esc(t.label)}</span>`).join("")}</div>`;
+}
+
+function branchFlow(state) {
+  const returns = DATA.transitions.filter((t) => t.from === state.id);
+  const from = DATA.transitions.find((t) => t.to === state.id);
+  const bits = [];
+  if (from) bits.push(`<span>from <b>${esc(byId.get(from.from).name)}</b> ${esc(from.label)}</span>`);
+  for (const t of returns) bits.push(`<span>↩ <b>${esc(byId.get(t.to).name)}</b> ${esc(t.label)}</span>`);
+  return bits.length ? `<div class="flow">${bits.join("")}</div>` : "";
+}
+
+function stateCard(state, index) {
+  return `<article class="stage-card" id="state-${esc(state.id)}">
+    <div class="stage-head"><span class="index">${index}</span><h2>${esc(state.name)}</h2><span class="badge">state</span></div>
+    <p class="stage-summary">${esc(state.summary)}</p>
+    <div class="block"><div class="block-head"><h3>Skills</h3><span class="count">${state.skillMeta.length}</span></div>
+      <div class="chips">${state.skillMeta.map(skillChip).join("")}</div></div>
+    <div class="block"><div class="block-head"><h3>Keywords</h3><span class="count">${state.keywords.length}</span></div>
+      <div class="chips">${state.keywords.map(keywordChip).join("")}</div></div>
+    ${flowFor(state)}
+  </article>`;
+}
+
+function branchCard(state, index) {
+  return `<article class="stage-card branch" id="state-${esc(state.id)}">
+    <div class="stage-head"><span class="index">${index}</span><h2>${esc(state.name)}</h2><span class="badge branch">branch</span><span class="badge parent">from ${esc(state.parentName || "")}</span></div>
+    <p class="stage-summary">${esc(state.summary)}</p>
+    <div class="block"><div class="block-head"><h3>Skills</h3><span class="count">${state.skillMeta.length}</span></div>
+      <div class="chips">${state.skillMeta.map(skillChip).join("")}</div></div>
+    <div class="block"><div class="block-head"><h3>Keywords</h3><span class="count">${state.keywords.length}</span></div>
+      <div class="chips">${state.keywords.map(keywordChip).join("")}</div></div>
+    ${branchFlow(state)}
+  </article>`;
+}
+
+function renderKpis() {
+  const maxSkill = DATA.reuse.skills[0];
+  const maxKeyword = DATA.reuse.keywords[0];
+  const rows = [
+    [DATA.totals.states, "states"],
+    [DATA.totals.spine, "spine"],
+    [DATA.totals.branches, "branches"],
+    [DATA.totals.skills, "skills"],
+    [DATA.totals.keywords, "keywords"],
+    [`${maxSkill.count} / ${maxKeyword.count}`, "skill / keyword max"]
+  ];
+  $("#kpis").innerHTML = rows.map(([n, l]) => `<div class="kpi"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+}
+
+function renderBoard() {
+  $("#board").innerHTML = spine.map((state, index) => {
+    const children = branches.filter((b) => b.parent === state.id);
+    const branchesHtml = children.length ? `<div class="branch-stack">${children.map((b) => branchCard(b, `${index + 1}.${children.indexOf(b) + 1}`)).join("")}</div>` : "";
+    const arrow = index < spine.length - 1
+      ? `<div class="spine-arrow"><div class="line"></div><span class="label">${esc(outgoing(state).find((t) => t.to === spine[index + 1].id)?.label || "")}</span><div class="line"></div></div>`
+      : "";
+    return `<section class="stage-row ${children.length ? "" : "no-branch"}">${stateCard(state, index + 1)}${branchesHtml}</section>${arrow}`;
+  }).join("");
+}
+
+function renderReuse() {
+  const skills = DATA.reuse.skills.filter((s) => s.count > 1);
+  $("#reuseSkills").innerHTML = skills.map((s) => `<div class="reuse-row">
+    <div class="name mono"><span style="color:${s.color}">●</span> ${esc(s.id)}</div>
+    <div class="count">×${s.count}</div>
+    <div class="where">${esc(s.stateNames.join(", "))}</div>
+  </div>`).join("") || `<div class="where">No skill repeats.</div>`;
+
+  const keywords = DATA.reuse.keywords.filter((k) => k.count > 1);
+  $("#reuseKeywords").innerHTML = keywords.map((k) => `<div class="reuse-row">
+    <div class="name">${esc(k.term)}</div>
+    <div class="count">×${k.count}</div>
+    <div class="where">${esc(k.stateNames.join(", "))}</div>
+  </div>`).join("") || `<div class="where">No keyword repeats.</div>`;
+}
+
+function renderLegend() {
+  const ids = Object.keys(DATA.clusterNames);
+  $("#legend").innerHTML = `<span><b>Cluster color</b></span>` + ids.map((id) => `<span><i style="background:${DATA.colors[id]}"></i>${esc(DATA.clusterNames[id])}</span>`).join("");
+}
+
+function renderTopology() {
+  const svg = $("#topology");
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (name, attrs = {}) => {
+    const node = document.createElementNS(ns, name);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    return node;
+  };
+  const defs = el("defs");
+  const marker = el("marker", { id: "arrow", viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse" });
+  marker.append(el("path", { d: "M 0 0 L 10 5 L 0 10 z", fill: "#94a3b8" }));
+  defs.append(marker);
+  svg.append(defs);
+
+  const width = 145;
+  const height = 54;
+  const gap = 20;
+  const startX = 40;
+  const y = 48;
+  const step = width + gap;
+  const totalWidth = startX * 2 + spine.length * width + Math.max(0, spine.length - 1) * gap;
+  svg.setAttribute("viewBox", `0 0 ${totalWidth} 300`);
+  const pos = new Map();
+  spine.forEach((state, index) => pos.set(state.id, { x: startX + index * step, y, w: width, h: height }));
+
+  for (let i = 0; i < spine.length - 1; i++) {
+    const a = pos.get(spine[i].id);
+    const b = pos.get(spine[i + 1].id);
+    svg.append(el("line", { x1: a.x + a.w, y1: a.y + a.h / 2, x2: b.x - 2, y2: b.y + b.h / 2, stroke: "#94a3b8", "stroke-width": "1.5", "marker-end": "url(#arrow)" }));
+  }
+
+  for (const branch of branches) {
+    const parent = pos.get(branch.parent);
+    if (!parent) continue;
+    const by = 188;
+    const bx = parent.x;
+    pos.set(branch.id, { x: bx, y: by, w: width, h: 44 });
+    svg.append(el("line", { x1: parent.x + parent.w / 2, y1: parent.y + parent.h, x2: bx + width / 2, y2: by - 2, stroke: "#f59e0b", "stroke-width": "1.3", "stroke-dasharray": "4 3", "marker-end": "url(#arrow)" }));
+  }
+
+  for (const state of DATA.states) {
+    const p = pos.get(state.id);
+    if (!p) continue;
+    const g = el("g", { class: "topo-node", "data-state": state.id });
+    const isBranch = state.kind === "branch";
+    g.append(el("rect", { x: p.x, y: p.y, width: p.w, height: p.h, rx: "10", fill: isBranch ? "#fffbeb" : "#ffffff", stroke: isBranch ? "#fde68a" : "#cbd5e1", "stroke-width": "1.3", "stroke-dasharray": isBranch ? "4 3" : "0" }));
+    const name = el("text", { x: p.x + p.w / 2, y: p.y + 21, class: "topo-name" });
+    name.textContent = state.name;
+    g.append(name);
+    const meta = el("text", { x: p.x + p.w / 2, y: p.y + 35, class: "topo-meta" });
+    meta.textContent = isBranch ? `from ${state.parentName}` : `${state.skillMeta.length} skills · ${state.keywords.length} keywords`;
+    g.append(meta);
+    g.addEventListener("click", () => {
+      const card = $(`#state-${state.id}`);
+      if (!card) return;
+      $$(".topo-node").forEach((n) => n.classList.toggle("active", n.dataset.state === state.id));
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.add("flash");
+      setTimeout(() => card.classList.remove("flash"), 1600);
+    });
+    svg.append(g);
+  }
+}
+
+renderKpis();
+renderTopology();
+renderBoard();
+renderReuse();
+renderLegend();
+</script>
+</body>
+</html>

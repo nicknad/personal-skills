@@ -1,0 +1,232 @@
+{
+  "status": "draft",
+  "scope": "Measurement and telemetry skills. Two instrumentation skills and four measurement-chain skills.",
+  "schema": {
+    "label": ["skill", "layer", "job", "audience", "voice"],
+    "enrichment": ["skill", "tone", "useCase", "cluster", "challenge", "problem"],
+    "unsupportedByLiveData": ["secondaryClusters", "subcluster"],
+    "keywordTarget": "language/group-keywords.json",
+    "relationTarget": "language/relations.json",
+    "lifecycleTarget": "language/ticket-lifecycle.json"
+  },
+  "notes": [
+    "Label fields map to language/labels.json. Enrichment fields map to language/enrichment.json.",
+    "secondaryClusters and subcluster are proposal fields. The current generators do not consume them.",
+    "Keyword synonyms are for search and may include terms the language base retires."
+  ],
+  "skills": [
+    {
+      "skill": "telemetry-design",
+      "status": "core",
+      "label": {
+        "layer": "measurement",
+        "job": "Design the events, metrics, dimensions, and units a change emits.",
+        "audience": "agent",
+        "voice": "imperative"
+      },
+      "enrichment": {
+        "tone": "procedural",
+        "useCase": "code",
+        "cluster": "build",
+        "challenge": "Events and metrics are emitted without a question, schema, unit, or cardinality budget.",
+        "problem": "Uninstrumented behavior"
+      },
+      "proposed": {
+        "secondaryClusters": ["evidence"],
+        "subcluster": "measure"
+      },
+      "keywords": [
+        { "term": "event", "synonyms": ["signal", "record", "log"] },
+        { "term": "metric", "synonyms": ["measure", "gauge", "counter"] },
+        { "term": "dimension", "synonyms": ["tag", "label", "attribute"] },
+        { "term": "unit", "synonyms": ["scale", "denominator"] },
+        { "term": "cardinality", "synonyms": ["distinct count", "fan-out"] },
+        { "term": "sampling", "synonyms": ["rate", "coverage"] }
+      ]
+    },
+    {
+      "skill": "metric-definition",
+      "status": "core",
+      "label": {
+        "layer": "measurement",
+        "job": "Define a metric's numerator, denominator, window, unit, and aggregation.",
+        "audience": "agent",
+        "voice": "reference"
+      },
+      "enrichment": {
+        "tone": "reference",
+        "useCase": "measure",
+        "cluster": "evidence",
+        "challenge": "An average is reported without saying average of what, over which window, with which denominator.",
+        "problem": "Undefined metrics"
+      },
+      "proposed": {
+        "secondaryClusters": ["frame", "write"],
+        "subcluster": "measure"
+      },
+      "keywords": [
+        { "term": "mean", "synonyms": ["average", "expected value"] },
+        { "term": "median", "synonyms": ["middle", "p50"] },
+        { "term": "percentile", "synonyms": ["quantile", "p95", "p99"] },
+        { "term": "rate", "synonyms": ["ratio", "per-second"] },
+        { "term": "window", "synonyms": ["interval", "range"] },
+        { "term": "denominator", "synonyms": ["base", "population"] }
+      ]
+    },
+    {
+      "skill": "distribution-reading",
+      "status": "core",
+      "label": {
+        "layer": "measurement",
+        "job": "Read the shape of a metric before trusting its center.",
+        "audience": "agent",
+        "voice": "checklist"
+      },
+      "enrichment": {
+        "tone": "diagnostic",
+        "useCase": "measure",
+        "cluster": "evidence",
+        "challenge": "A mean hides a skewed tail, a bimodal sample, or a tiny sample size.",
+        "problem": "Misread distributions"
+      },
+      "proposed": {
+        "secondaryClusters": ["frame", "write"],
+        "subcluster": "measure"
+      },
+      "keywords": [
+        { "term": "shape", "synonyms": ["skew", "tail"] },
+        { "term": "outlier", "synonyms": ["spike", "anomaly"] },
+        { "term": "variance", "synonyms": ["spread", "dispersion"] },
+        { "term": "histogram", "synonyms": ["bucket", "distribution"] },
+        { "term": "sample size", "synonyms": ["n", "coverage"] },
+        { "term": "tail", "synonyms": ["p95", "p99", "long tail"] }
+      ]
+    },
+    {
+      "skill": "experiment-analysis",
+      "status": "core",
+      "label": {
+        "layer": "measurement",
+        "job": "Compare a control and a treatment with power, intervals, and practical significance.",
+        "audience": "agent",
+        "voice": "imperative"
+      },
+      "enrichment": {
+        "tone": "procedural",
+        "useCase": "measure",
+        "cluster": "evidence",
+        "challenge": "A lift is called real without power, an interval, or practical significance.",
+        "problem": "Unsupported experiment claims"
+      },
+      "proposed": {
+        "secondaryClusters": ["frame", "coordinate"],
+        "subcluster": "measure"
+      },
+      "keywords": [
+        { "term": "hypothesis", "synonyms": ["claim", "null"] },
+        { "term": "control", "synonyms": ["baseline", "holdout"] },
+        { "term": "treatment", "synonyms": ["variant", "test"] },
+        { "term": "power", "synonyms": ["sensitivity", "sample size"] },
+        { "term": "confidence", "synonyms": ["interval", "significance"] },
+        { "term": "effect", "synonyms": ["lift", "practical significance"] }
+      ]
+    },
+    {
+      "skill": "telemetry-quality",
+      "status": "core",
+      "label": {
+        "layer": "measurement",
+        "job": "Check that telemetry is complete, fresh, unique, and representative.",
+        "audience": "agent",
+        "voice": "checklist"
+      },
+      "enrichment": {
+        "tone": "diagnostic",
+        "useCase": "maintain",
+        "cluster": "evidence",
+        "challenge": "Missing, duplicate, stale, or sampled events silently change the metric.",
+        "problem": "Unreliable telemetry"
+      },
+      "proposed": {
+        "secondaryClusters": ["build", "coordinate"],
+        "subcluster": "measure"
+      },
+      "keywords": [
+        { "term": "missing", "synonyms": ["gap", "null"] },
+        { "term": "duplicate", "synonyms": ["double count", "repeat"] },
+        { "term": "stale", "synonyms": ["freshness", "lag"] },
+        { "term": "sample", "synonyms": ["coverage", "bias"] },
+        { "term": "cardinality", "synonyms": ["fan-out", "distinct count"] },
+        { "term": "drift", "synonyms": ["schema change", "semantic drift"] }
+      ]
+    },
+    {
+      "skill": "dashboard-design",
+      "status": "optional",
+      "label": {
+        "layer": "writing",
+        "job": "Turn a metric into a chart, threshold, owner, and decision.",
+        "audience": "agent",
+        "voice": "imperative"
+      },
+      "enrichment": {
+        "tone": "editorial",
+        "useCase": "write",
+        "cluster": "write",
+        "challenge": "A dashboard shows numbers without an owner, threshold, or decision.",
+        "problem": "Decision-free dashboards"
+      },
+      "proposed": {
+        "secondaryClusters": ["evidence"],
+        "subcluster": "measure"
+      },
+      "keywords": [
+        { "term": "audience", "synonyms": ["reader", "viewer"] },
+        { "term": "threshold", "synonyms": ["SLO", "alert"] },
+        { "term": "chart", "synonyms": ["panel", "trend"] },
+        { "term": "annotation", "synonyms": ["deploy", "incident"] },
+        { "term": "decision", "synonyms": ["action", "owner"] }
+      ]
+    }
+  ],
+  "relations": [
+    { "source": "telemetry-design", "target": "metric-definition", "type": "calls", "label": "defines the metric the event serves" },
+    { "source": "telemetry-design", "target": "telemetry-quality", "type": "handoff", "label": "hands off the schema and sampling plan" },
+    { "source": "metric-definition", "target": "distribution-reading", "type": "handoff", "label": "hands off the sample and window" },
+    { "source": "distribution-reading", "target": "experiment-analysis", "type": "handoff", "label": "hands off the shape check" },
+    { "source": "experiment-analysis", "target": "dashboard-design", "type": "handoff", "label": "hands off the result" },
+    { "source": "telemetry-quality", "target": "dashboard-design", "type": "handoff", "label": "certifies the data before display" },
+    { "source": "dashboard-design", "target": "technical-writing", "type": "reference", "label": "applies the writing standard" },
+    { "source": "benchmark-checklist", "target": "distribution-reading", "type": "reference", "label": "reads the distribution" },
+    { "source": "principle-explain-the-number", "target": "metric-definition", "type": "reference", "label": "names the decision and metric" }
+  ],
+  "lifecycle": [
+    {
+      "state": "frame",
+      "skills": ["metric-definition", "telemetry-design"],
+      "adds": "Define the decision, the metric, the numerator, the denominator, and the events before building."
+    },
+    {
+      "state": "build",
+      "skills": ["telemetry-design", "telemetry-quality"],
+      "adds": "Emit the right events with the right dimensions, units, and cardinality budget. Check that they arrive."
+    },
+    {
+      "state": "verify",
+      "skills": ["distribution-reading", "experiment-analysis", "telemetry-quality"],
+      "adds": "Read the shape, compare control and treatment, and check that the data is trustworthy."
+    },
+    {
+      "state": "done",
+      "skills": ["telemetry-quality", "dashboard-design"],
+      "adds": "Monitor freshness, drift, and the alert that says the result still holds. Turn the result into a decision artifact."
+    }
+  ],
+  "decisions": [
+    "Keep five core skills or all six?",
+    "Add a sub-cluster bubble or use the existing measure use case?",
+    "Is dashboard-design a Write skill, a Coordinate skill, or a section of technical-writing?",
+    "Do benchmark-checklist and principle-explain-the-number move into Measure?",
+    "Rename the file to match the scope, or keep the TELEMETRY.md filename?"
+  ]
+}
