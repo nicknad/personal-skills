@@ -39,7 +39,7 @@ the version in this repository.
 
 ## Run
 
-From the directory that contains your inputs, use the runner. `<skill dir>` is the base statechart skill directory, such as `C:\Users\<you>\repos\personal-skills\skills\statechart`:
+From the directory that contains your inputs, use the runner. `<skill dir>` is the base statechart skill directory, such as `C:\path\to\personal-skills\skills\statechart`:
 
 ```powershell
 # TLA+
@@ -80,7 +80,7 @@ The runner is a convenience wrapper around this shape:
 
 ```powershell
 docker run --rm --init `
-  -v "C:\Users\<you>\repos\personal-skills\skills\statechart:/skill:ro" `
+  -v "C:\path\to\personal-skills\skills\statechart:/skill:ro" `
   -v "C:\work:/work" `
   -w /work `
   statechart-tla:1.7.4 `
@@ -106,7 +106,7 @@ and the Coyote CLI:
 
 ```powershell
 node --disable-warning=ExperimentalWarning `
-  C:\Users\<you>\repos\personal-skills\skills\statechart\scripts\statechart.ts `
+  C:\path\to\personal-skills\skills\statechart\scripts\statechart.ts `
   verify --engine coyote `
   --project src\MyService.Tests\MyService.Tests.csproj `
   --test FullyQualifiedNameSuffix `

@@ -56,7 +56,7 @@ Register the repo once in `~/.config/opencode/opencode.json` (or `opencode.jsonc
 
 ```jsonc
 {
-  "skills": ["C:/Users/<you>/repos/personal-skills/skills"]
+  "skills": ["C:/path/to/personal-skills/skills"]
 }
 ```
 
@@ -105,9 +105,17 @@ The statechart and verification skills come from pstack. Their output paths now 
 
 ## Provenance
 
-The statechart, verification, principle, benchmark, and sharpen skills are derived from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, MIT licensed. The original copyright and permission notice is in [LICENSE](LICENSE).
+The statechart, verification, principle, benchmark, and sharpen skills are derived from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, MIT licensed.
 
-The remaining skills are local copies for OpenCode.
+`ubiquitous-language` and its glossary and ADR formats are adapted from Matt Pocock's [`domain-modeling`](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) skill, MIT licensed. The skill was renamed for OpenCode and its wording tightened; the structure and rules follow the original.
+
+The remaining skills are local work for OpenCode.
+
+Both upstream copyright and permission notices are preserved in [LICENSE](LICENSE).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
 
 ## Adding a skill
 
