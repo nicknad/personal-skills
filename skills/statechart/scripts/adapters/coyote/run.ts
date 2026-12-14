@@ -32,6 +32,18 @@ const writeArtifact = (dir: string, name: string, text: string): string => {
   return name;
 };
 
+/** Copy a build output tree, preserving native-asset and localization folders. */
+const copyTree = (source: string, destination: string, skip?: (name: string) => boolean): void => {
+  fs.mkdirSync(destination, { recursive: true });
+  for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
+    if (skip?.(entry.name)) continue;
+    const from = path.join(source, entry.name);
+    const to = path.join(destination, entry.name);
+    if (entry.isDirectory()) copyTree(from, to);
+    else fs.copyFileSync(from, to);
+  }
+};
+
 const TEST_METHODS = /Found '(\d+)' test methods declared[^.]*\./;
 const METHOD_LIST = /^\s{2}(\S+)$/gm;
 
@@ -161,9 +173,7 @@ export const runCoyote = async (input: RunInput): Promise<EngineRun> => {
 
   // Work on a copy so the rewriter never touches the build output either.
   const runDir = path.join(work, "run");
-  fs.mkdirSync(runDir, { recursive: true });
-  for (const entry of fs.readdirSync(path.dirname(testDll)))
-    fs.copyFileSync(path.join(path.dirname(testDll), entry), path.join(runDir, entry));
+  copyTree(path.dirname(testDll), runDir, (name) => name === "rewritten");
 
   const assemblies = projectAssemblies(projectFile)
     .map((name) => `${name}.dll`)
@@ -187,6 +197,12 @@ export const runCoyote = async (input: RunInput): Promise<EngineRun> => {
       `coyote rewrite failed: ${rewrite.stderr.trim() || rewrite.stdout.trim() || `exit ${rewrite.status}`}`,
     );
   }
+
+  // The rewriter emits only the assemblies it rewrote. Put the remaining
+  // dependencies (native assets, runtime configuration, third-party DLLs)
+  // beside them so the tester can resolve them from its working directory.
+  const rewrittenDir = path.join(runDir, "rewritten");
+  copyTree(runDir, rewrittenDir, (name) => name === "rewritten" || assemblies.includes(name));
 
   const rewrittenDll = path.join(runDir, "rewritten", `${projectName}.dll`);
   const reports = path.join(work, "reports");
