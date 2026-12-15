@@ -35,7 +35,6 @@ Every skill gets one layer, one job, one audience, and one voice.
 | `how` | explanation | Explain how a subsystem works and where code belongs. | human | imperative |
 | `why` | explanation | Explain why the code is shaped this way, from the record. | human | imperative |
 | `teach` | explanation | Teach a body of work through the `how` and `why` skills. | human | imperative |
-| `socratic-tutor` | explanation | Tutor a topic to mastery by questioning. | human | imperative |
 | `reframe` | thinking | Name the expert terms for what the user is building and rewrite the description. | human | imperative |
 | `sharpen` | thinking | Deepen a task and rewrite the prompt to ask for the deeper version. | agent | imperative |
 | `principle-attack-the-premise` | thinking | Test the premise shared by failed fixes before writing another fix. | agent | advisory |
@@ -65,8 +64,9 @@ Every skill gets one layer, one job, one audience, and one voice.
 | `statechart-lean` | model-checking | Audit a Lean 4 proof and chart its dependencies. | agent | imperative |
 | `statechart-coyote` | model-checking | Test .NET concurrency under Coyote's scheduler and replay failures. | agent | imperative |
 | `statechart-spin` | model-checking | Check a Promela model with Spin and name counterexample steps. | agent | imperative |
+| `fix-ci` | maintenance | Investigate a failing GitHub CI run and propose a fix. | agent | imperative |
 
-Layer sizes: 2 mode, 2 measurement, 5 explanation, 15 thinking, 3 writing, 6 verification, 5 model-checking.
+Layer sizes: 2 mode, 2 measurement, 4 explanation, 15 thinking, 3 writing, 6 verification, 5 model-checking, 1 maintenance.
 
 ## Canonical terms
 

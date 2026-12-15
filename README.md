@@ -13,7 +13,6 @@ skills/
   sharpen/                            deepen a task before rewriting it
   how/                                code walkthroughs and placement
   reframe/                            learn the expert terms for a project
-  socratic-tutor/                     teach by questions
   teach/                              explain a change or subsystem
   technical-writing/                  docs, RFCs, READMEs, PR prose
   unslop/                             cut AI tells from prose
@@ -44,6 +43,7 @@ skills/
   principle-exhaust-the-design-space/ prototype the novel choice
   principle-encode-the-domain/        encode the domain in a structure
   benchmark-checklist/                vet a performance number
+  fix-ci/                             investigate a failing GitHub CI run and propose a fix
 ```
 
 ## Language
