@@ -49,13 +49,6 @@
     "voice": "imperative"
   },
   {
-    "skill": "socratic-tutor",
-    "layer": "explanation",
-    "job": "Tutor a topic to mastery by questioning.",
-    "audience": "human",
-    "voice": "imperative"
-  },
-  {
     "skill": "reframe",
     "layer": "thinking",
     "job": "Name the expert terms for what the user is building and rewrite the description.",
@@ -115,6 +108,13 @@
     "skill": "maintain-formal-verification-skill",
     "layer": "verification",
     "job": "Bring a formal verification back in line with changed code.",
+    "audience": "agent",
+    "voice": "imperative"
+  },
+  {
+    "skill": "fix-ci",
+    "layer": "maintenance",
+    "job": "Investigate a failing GitHub CI run and propose a fix.",
     "audience": "agent",
     "voice": "imperative"
   },

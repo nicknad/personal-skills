@@ -64,7 +64,7 @@
       "kind": "branch",
       "parent": "verify",
       "summary": "A check failed. Reproduce it, find the first wrong decision, and fix the pattern.",
-      "skills": ["principle-fix-root-causes", "principle-attack-the-premise", "how", "why", "benchmark-checklist", "principle-explain-the-number", "principle-verify-it-works"],
+      "skills": ["fix-ci", "principle-fix-root-causes", "principle-attack-the-premise", "how", "why", "benchmark-checklist", "principle-explain-the-number", "principle-verify-it-works"],
       "keywords": ["root cause", "symptom", "premise", "evidence", "trace", "limiter"]
     },
     {
@@ -72,7 +72,7 @@
       "name": "Review",
       "kind": "state",
       "summary": "Write the change up, explain the why, and make the diff easy to accept or reject.",
-      "skills": ["technical-writing", "unslop", "ubiquitous-language", "why", "teach", "how", "bro", "socratic-tutor", "automate-me", "hitl-mode", "principle-encode-lessons-in-structure"],
+      "skills": ["technical-writing", "unslop", "ubiquitous-language", "why", "teach", "how", "bro", "automate-me", "hitl-mode", "principle-encode-lessons-in-structure"],
       "keywords": ["clarity", "structure", "docs", "rationale", "terms", "explanation"]
     },
     {

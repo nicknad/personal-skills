@@ -72,6 +72,14 @@
     "problem": "Stale feature map"
   },
   {
+    "skill": "fix-ci",
+    "tone": "diagnostic",
+    "useCase": "debug",
+    "cluster": "build",
+    "challenge": "A red CI run is guessed at instead of read from the failing step log.",
+    "problem": "Unread CI failures"
+  },
+  {
     "skill": "principle-attack-the-premise",
     "tone": "advisory",
     "useCase": "plan",
@@ -214,14 +222,6 @@
     "cluster": "frame",
     "challenge": "The task grows in scope instead of gaining depth.",
     "problem": "Shallow task framing"
-  },
-  {
-    "skill": "socratic-tutor",
-    "tone": "pedagogical",
-    "useCase": "explain",
-    "cluster": "explain",
-    "challenge": "An explanation creates familiarity but not mastery.",
-    "problem": "False mastery"
   },
   {
     "skill": "statechart",

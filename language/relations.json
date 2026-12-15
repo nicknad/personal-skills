@@ -27,5 +27,6 @@
   { "source": "statechart-tla", "target": "statechart", "type": "loads", "label": "loads base" },
   { "source": "statechart-lean", "target": "statechart", "type": "loads", "label": "loads base" },
   { "source": "statechart-coyote", "target": "statechart", "type": "loads", "label": "loads base" },
-  { "source": "statechart-spin", "target": "statechart", "type": "loads", "label": "loads base" }
+  { "source": "statechart-spin", "target": "statechart", "type": "loads", "label": "loads base" },
+  { "source": "fix-ci", "target": "principle-fix-root-causes", "type": "calls", "label": "applies" }
 ]
