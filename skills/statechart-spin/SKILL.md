@@ -1,7 +1,7 @@
 ---
 name: statechart-spin
 description: "Exhaustively check a Promela model with Spin, name counterexample steps in the operator's words, and replay the trail. Load after the statechart base skill. Use for protocol model checking with Spin."
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Statechart: Spin

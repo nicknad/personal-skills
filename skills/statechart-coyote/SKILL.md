@@ -1,7 +1,7 @@
 ---
 name: statechart-coyote
 description: "Systematically test a .NET implementation under Coyote's controlled scheduler and replay the failing schedule. Load after the statechart base skill. Use for .NET concurrency verification with Coyote."
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Statechart: Coyote

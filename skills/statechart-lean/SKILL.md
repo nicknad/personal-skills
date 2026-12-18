@@ -1,7 +1,7 @@
 ---
 name: statechart-lean
 description: "Audit a Lean 4 proof and draw its lemma dependency graph and proof tree as Mermaid, with trust classes, unproven paths, and tactic detail. Load after the statechart base skill. Use for Lean 4 proofs."
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Statechart: Lean 4

@@ -1,7 +1,7 @@
 ---
 name: statechart-tla
 description: "Model a system in TLA+, check it with TLC, and draw the explored state graph as a Mermaid statechart with shortest bug paths. Load after the statechart base skill. Use for TLA+ models and TLC charts."
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Statechart: TLA+
