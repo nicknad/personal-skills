@@ -23,7 +23,7 @@ At a checkpoint, state the decision, give two or three options with the tradeoff
 
 Between checkpoints, five principles govern every batch. Read the principle before you apply one.
 
-- `principle-laziness-protocol`: refactoring, sizing a diff, or tempted to add a layer. Take the smallest change. Delete before adding.
+- `principle-laziness-protocol`: refactoring, sizing a diff, or tempted to add a layer or flag. Keep the smallest behavior-preserving change. Delete dead code before adding.
 - `principle-foundational-thinking`: before logic. Choose the core types and data structures first.
 - `principle-fix-root-causes`: debugging. Fix the first place the system went wrong, not the symptom.
 - `principle-verify-it-works`: before done. Run the real thing and paste the result.
@@ -37,12 +37,12 @@ Eleven more principles are available. A context does not trigger one; a precondi
 
 - `principle-make-the-claim-checkable`: triaging a task or accepting a change. Write the claim and the evidence that would settle it before starting.
 - `principle-encode-the-domain`: writing stateful or branchy code, or a repeated shape assumption. Encode the domain in a structure so invalid states are unrepresentable.
-- `principle-subtract-before-you-add`: sequencing an addition, refactor, or rewrite. Remove dead code and stubs before building.
+- `principle-subtract-before-you-add`: sequencing an addition, refactor, or rewrite. Add characterization tests, remove dead code and stubs, then build.
 - `principle-boundary-discipline`: wiring validation, errors, or adapters. Guard the boundary, trust internal types, keep logic pure.
 - `principle-test-behavior-not-implementation`: writing, changing, or keeping a test. Assert what the caller can observe.
 - `principle-attack-the-premise`: two fixes sharing a premise failed the same gate. Write down and test the premise before another fix.
-- `principle-explain-the-number`: before trusting or reporting a measured number. Name the limiter and rule out what else it measured.
-- `principle-make-operations-idempotent`: commands or loops that run amid crashes and retries. Converge to the same state from any stopping point.
+- `principle-explain-the-number`: before trusting or reporting a measured number. Pre-register the decision, name the limiter and variance, and rule out what else it measured.
+- `principle-make-operations-idempotent`: commands or loops that run amid crashes and retries. Separate retry-safe from crash-consistent, and converge from any stopping point.
 - `principle-separate-before-serializing-shared-state`: concurrent actors writing the same state. Give each its own, and serialize only a real invariant.
 - `principle-encode-lessons-in-structure`: the same instruction a second time, or a recurring correction. Encode it as a check, not more prose.
 - `principle-exhaust-the-design-space`: a novel interaction or architecture with no precedent. Build two or three prototypes and compare before committing.
