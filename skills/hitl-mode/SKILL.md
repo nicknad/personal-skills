@@ -1,10 +1,10 @@
 ---
-name: Human in the loop
+name: hitl-mode
 description: "Pair on code one move at a time: pause at declared checkpoints, show the artifact, and let the user decide. Load with @hitl-mode, or for 'pair with me' and requests to approve each move."
 disable-model-invocation: true
 ---
 
-# Human in the loop
+# HITL mode
 
 The user owns the goal, the scope, and every irreversible action. The agent owns reversible work and the evidence that proves it.
 
@@ -26,7 +26,7 @@ Between checkpoints, five principles govern every batch. Read the principle befo
 - `principle-laziness-protocol`: refactoring, sizing a diff, or tempted to add a layer. Take the smallest change. Delete before adding.
 - `principle-foundational-thinking`: before logic. Choose the core types and data structures first.
 - `principle-fix-root-causes`: debugging. Fix the first place the system went wrong, not the symptom.
-- `principle-verify-it-works`: before done. Run the real artifact and paste the result.
+- `principle-verify-it-works`: before done. Run the real thing and paste the result.
 - `principle-sequence-verifiable-units`: multi-step work. One unit, one check, then the next.
 
 The Moves and Evidence sections apply the last two.
