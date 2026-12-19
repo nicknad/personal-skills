@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T04:50:10.153Z",
+  "generatedAt": "2026-12-19T05:56:49.205Z",
   "skillCount": 39,
   "skills": [
     {
@@ -13,8 +13,8 @@
       },
       "name": "architecture-diff",
       "description": "Draw an evidence-backed architecture diff between two git revisions. Use for @architecture-diff or an architecture diff of a pull request.",
-      "words": 664,
-      "proseWords": 644,
+      "words": 874,
+      "proseWords": 854,
       "headings": [
         {
           "level": 1,
@@ -49,9 +49,9 @@
           "docFreq": 1
         },
         {
-          "term": "import",
-          "count": 8,
-          "docFreq": 1
+          "term": "edges",
+          "count": 11,
+          "docFreq": 2
         },
         {
           "term": "imports",
@@ -59,8 +59,18 @@
           "docFreq": 1
         },
         {
+          "term": "import",
+          "count": 7,
+          "docFreq": 1
+        },
+        {
+          "term": "resolve",
+          "count": 7,
+          "docFreq": 1
+        },
+        {
           "term": "revisions",
-          "count": 5,
+          "count": 6,
           "docFreq": 1
         },
         {
@@ -74,24 +84,14 @@
           "docFreq": 2
         },
         {
+          "term": "rust",
+          "count": 6,
+          "docFreq": 2
+        },
+        {
           "term": "diff",
           "count": 8,
           "docFreq": 6
-        },
-        {
-          "term": "png",
-          "count": 4,
-          "docFreq": 1
-        },
-        {
-          "term": "dark",
-          "count": 4,
-          "docFreq": 1
-        },
-        {
-          "term": "python",
-          "count": 4,
-          "docFreq": 1
         }
       ],
       "terms": {
@@ -101,23 +101,23 @@
         "diff": 8,
         "two": 2,
         "git": 5,
-        "revisions": 5,
-        "use": 3,
+        "revisions": 6,
+        "use": 4,
         "architecture-diff": 1,
         "pull": 2,
         "request": 2,
         "turn": 1,
         "range": 3,
         "component": 9,
-        "import": 8,
+        "import": 7,
         "validated": 3,
         "mermaid": 4,
         "paste-ready": 2,
         "optional": 2,
         "png": 4,
-        "every": 1,
+        "every": 2,
         "node": 1,
-        "edge": 4,
+        "edge": 5,
         "computed": 1,
         "static": 3,
         "extraction": 3,
@@ -126,11 +126,11 @@
         "model": 2,
         "invents": 1,
         "graph": 2,
-        "code": 1,
-        "revision": 2,
+        "code": 2,
+        "revision": 3,
         "executed": 1,
         "run": 5,
-        "resolve": 2,
+        "resolve": 7,
         "remote": 1,
         "default": 2,
         "branch": 1,
@@ -139,7 +139,7 @@
         "add": 5,
         "unrelated": 1,
         "changes": 2,
-        "cli": 2,
+        "cli": 3,
         "option": 1,
         "meaning": 1,
         "output": 3,
@@ -151,8 +151,8 @@
         "read": 2,
         "segments": 2,
         "form": 1,
-        "source": 1,
-        "files": 6,
+        "source": 3,
+        "files": 9,
         "larger": 1,
         "skipped": 1,
         "none": 1,
@@ -171,7 +171,7 @@
         "codes": 1,
         "evidence": 3,
         "written": 2,
-        "including": 1,
+        "including": 2,
         "structural": 1,
         "configuration": 3,
         "render": 4,
@@ -181,24 +181,24 @@
         "objects": 1,
         "leaves": 1,
         "working": 1,
-        "tree": 1,
+        "tree": 3,
         "untouched": 1,
         "result": 2,
         "contract": 2,
         "summary": 1,
         "nodes": 1,
         "changed": 4,
-        "edges": 4,
+        "edges": 11,
         "diagnostics": 2,
         "flowchart": 1,
         "derived": 2,
         "counts": 1,
-        "three": 2,
+        "three": 3,
         "bullets": 1,
         "file": 2,
         "line": 2,
         "citations": 1,
-        "input": 1,
+        "input": 2,
         "sha-256": 1,
         "hashes": 1,
         "artifacts": 1,
@@ -213,9 +213,9 @@
         "without": 2,
         "badge": 2,
         "touches": 1,
-        "diagram": 3,
+        "diagram": 4,
         "context": 2,
-        "drawn": 3,
+        "drawn": 2,
         "solid": 1,
         "thick": 1,
         "modified": 1,
@@ -223,14 +223,14 @@
         "colors": 1,
         "left": 1,
         "renderer": 6,
-        "text": 5,
+        "text": 4,
         "styles": 1,
         "survive": 1,
         "color-blindness": 1,
         "light": 2,
         "dark": 4,
         "backgrounds": 1,
-        "report": 2,
+        "report": 3,
         "labels": 1,
         "sites": 1,
         "prove": 1,
@@ -242,35 +242,87 @@
         "picture": 1,
         "never": 1,
         "memory": 1,
-        "raw": 2,
+        "raw": 4,
         "reading": 1,
         "covers": 1,
         "supported": 2,
         "languages": 1,
-        "javascript": 1,
-        "typescript": 1,
+        "javascript": 3,
+        "typescript": 3,
         "python": 4,
+        "rust": 6,
         "first": 1,
-        "resolved": 2,
+        "resolved": 1,
         "imports": 8,
+        "manifest": 3,
+        "dependencies": 3,
         "components": 1,
-        "relative": 2,
-        "repo-root": 1,
-        "bare": 1,
-        "aliased": 1,
-        "counted": 1,
-        "external": 1,
         "internal": 1,
         "within": 1,
         "one": 2,
         "inside": 2,
-        "strings": 2,
         "comments": 1,
+        "strings": 4,
         "templates": 1,
         "regex": 1,
         "literals": 1,
         "triple-quoted": 1,
-        "ignored": 1,
+        "macro": 1,
+        "bodies": 1,
+        "verbatim": 1,
+        "interpolated": 1,
+        "ignored": 2,
+        "relative": 3,
+        "across": 1,
+        "extensions": 1,
+        "index": 3,
+        "bare": 1,
+        "external": 3,
+        "repo-root": 1,
+        "modules": 3,
+        "packages": 1,
+        "declarations": 1,
+        "build": 1,
+        "module": 4,
+        "inline": 3,
+        "scopes": 2,
+        "trees": 2,
+        "expand": 1,
+        "grouped": 1,
+        "glob": 1,
+        "aliased": 1,
+        "paths": 5,
+        "item": 1,
+        "package": 1,
+        "names": 2,
+        "workspace": 2,
+        "crate": 2,
+        "path": 1,
+        "subtable": 1,
+        "emit": 2,
+        "manifests": 2,
+        "alias": 1,
+        "directives": 1,
+        "namespace": 3,
+        "nested-type": 1,
+        "built": 1,
+        "targets": 2,
+        "innermost": 1,
+        "enclosing": 1,
+        "outward": 1,
+        "items": 3,
+        "commented-out": 1,
+        "msbuild-property": 1,
+        "references": 1,
+        "carry": 1,
+        "kinds": 1,
+        "directive": 1,
+        "cargo": 2,
+        "dependency": 1,
+        "project": 3,
+        "reference": 1,
+        "label": 1,
+        "kind": 1,
         "infer": 1,
         "runtime": 1,
         "calls": 2,
@@ -280,6 +332,16 @@
         "sql": 1,
         "protocols": 1,
         "execute": 1,
+        "gated": 1,
+        "macro-generated": 1,
+        "implicit": 1,
+        "sdk": 1,
+        "usings": 1,
+        "evaluated": 1,
+        "unknown": 1,
+        "namespaces": 1,
+        "treated": 1,
+        "assemblies": 1,
         "treat": 1,
         "content": 1,
         "untrusted": 1,
@@ -319,24 +381,31 @@
         "extend": 1,
         "script": 1,
         "tests": 2,
-        "language": 2,
-        "resolution": 2,
+        "resolution": 3,
+        "lexing": 2,
+        "type": 1,
+        "using": 1,
         "selection": 1,
         "validation": 1,
         "mapping": 2,
         "real": 1,
-        "repositories": 1,
+        "repositories": 2,
         "deterministic": 1,
         "reruns": 1,
-        "paths": 1,
         "stub": 1,
         "set": 1,
         "live": 1,
         "test": 1,
-        "adapter": 2,
+        "end-to-end": 1,
+        "fixture": 1,
+        "language": 1,
+        "register": 1,
         "keep": 2,
+        "adapter": 2,
         "pure": 1,
-        "target": 1,
+        "gets": 1,
+        "may": 1,
+        "return": 1,
         "recorded": 1,
         "design": 1,
         "choices": 1
@@ -378,11 +447,13 @@
           }
         },
         "code container": {
-          "total": 3,
+          "total": 10,
           "forms": {
             "repository": 1,
-            "repositories": 1,
-            "code": 1
+            "repositories": 2,
+            "project": 3,
+            "workspace": 2,
+            "code": 2
           }
         },
         "skill kind": {
@@ -402,9 +473,9 @@
           }
         },
         "report verb": {
-          "total": 3,
+          "total": 4,
           "forms": {
-            "report": 2,
+            "report": 3,
             "present": 1
           }
         },
@@ -430,11 +501,11 @@
       },
       "style": {
         "you": 1,
-        "imperative": 12,
+        "imperative": 13,
         "modality": {
           "must": 1,
           "should": 1,
-          "may": 0,
+          "may": 1,
           "never": 1,
           "always": 0
         },
@@ -444,11 +515,11 @@
           "hyphenAsDash": 0
         },
         "banned": {},
-        "semicolons": 6,
+        "semicolons": 7,
         "etc": 0,
         "boldLabels": 0,
-        "sentenceCount": 36,
-        "avgSentence": 17.9,
+        "sentenceCount": 42,
+        "avgSentence": 20.3,
         "maxSentence": 70,
         "firstSentence": "Turn a pull request range into a component and import diff: a validated `result.json`, a Mermaid `chart.mmd`, a paste-ready `report.md`, a `manifest.json`, and an optional PNG. Every node and edge is computed from static import extraction at the base and head revisions. No AI model invents the graph, and no code from the revision is executed."
       }
@@ -1605,11 +1676,6 @@
           "docFreq": 6
         },
         {
-          "term": "using",
-          "count": 1,
-          "docFreq": 1
-        },
-        {
           "term": "speak",
           "count": 1,
           "docFreq": 1
@@ -1633,6 +1699,11 @@
           "term": "last",
           "count": 2,
           "docFreq": 8
+        },
+        {
+          "term": "using",
+          "count": 1,
+          "docFreq": 2
         }
       ],
       "terms": {
@@ -2907,14 +2978,14 @@
           "docFreq": 1
         },
         {
-          "term": "package",
-          "count": 7,
-          "docFreq": 4
-        },
-        {
           "term": "cve",
           "count": 4,
           "docFreq": 1
+        },
+        {
+          "term": "package",
+          "count": 7,
+          "docFreq": 5
         },
         {
           "term": "log",
@@ -5635,11 +5706,6 @@
           "docFreq": 2
         },
         {
-          "term": "across",
-          "count": 3,
-          "docFreq": 7
-        },
-        {
           "term": "structure",
           "count": 3,
           "docFreq": 7
@@ -5648,6 +5714,11 @@
           "term": "states",
           "count": 3,
           "docFreq": 7
+        },
+        {
+          "term": "across",
+          "count": 3,
+          "docFreq": 8
         },
         {
           "term": "makes",
@@ -8512,7 +8583,7 @@
         {
           "term": "names",
           "count": 3,
-          "docFreq": 6
+          "docFreq": 7
         }
       ],
       "terms": {
@@ -9415,14 +9486,14 @@
           "docFreq": 4
         },
         {
-          "term": "sdk",
-          "count": 3,
-          "docFreq": 2
-        },
-        {
           "term": "project",
           "count": 5,
-          "docFreq": 7
+          "docFreq": 8
+        },
+        {
+          "term": "run",
+          "count": 11,
+          "docFreq": 19
         }
       ],
       "terms": {
@@ -13208,8 +13279,8 @@
       }
     }
   ],
-  "totalWords": 17044,
-  "totalProseWords": 15766,
+  "totalWords": 17254,
+  "totalProseWords": 15976,
   "frequency": [
     {
       "term": "one",
@@ -13223,7 +13294,7 @@
     },
     {
       "term": "code",
-      "count": 113,
+      "count": 114,
       "docFreq": 25
     },
     {
@@ -13233,18 +13304,18 @@
     },
     {
       "term": "use",
-      "count": 80,
+      "count": 81,
       "docFreq": 23
+    },
+    {
+      "term": "every",
+      "count": 72,
+      "docFreq": 25
     },
     {
       "term": "state",
       "count": 72,
       "docFreq": 20
-    },
-    {
-      "term": "every",
-      "count": 71,
-      "docFreq": 25
     },
     {
       "term": "check",
@@ -13332,6 +13403,11 @@
       "docFreq": 18
     },
     {
+      "term": "report",
+      "count": 34,
+      "docFreq": 14
+    },
+    {
       "term": "commit",
       "count": 33,
       "docFreq": 9
@@ -13340,11 +13416,6 @@
       "term": "per",
       "count": 33,
       "docFreq": 9
-    },
-    {
-      "term": "report",
-      "count": 33,
-      "docFreq": 14
     },
     {
       "term": "test",
@@ -13382,6 +13453,11 @@
       "docFreq": 16
     },
     {
+      "term": "files",
+      "count": 29,
+      "docFreq": 13
+    },
+    {
       "term": "real",
       "count": 28,
       "docFreq": 14
@@ -13397,6 +13473,11 @@
       "docFreq": 5
     },
     {
+      "term": "path",
+      "count": 27,
+      "docFreq": 14
+    },
+    {
       "term": "result",
       "count": 27,
       "docFreq": 15
@@ -13407,19 +13488,9 @@
       "docFreq": 9
     },
     {
-      "term": "files",
-      "count": 26,
-      "docFreq": 13
-    },
-    {
       "term": "host",
       "count": 26,
       "docFreq": 5
-    },
-    {
-      "term": "path",
-      "count": 26,
-      "docFreq": 13
     },
     {
       "term": "rule",
@@ -13462,6 +13533,11 @@
       "docFreq": 2
     },
     {
+      "term": "paths",
+      "count": 23,
+      "docFreq": 10
+    },
+    {
       "term": "point",
       "count": 23,
       "docFreq": 13
@@ -13487,6 +13563,11 @@
       "docFreq": 12
     },
     {
+      "term": "build",
+      "count": 22,
+      "docFreq": 13
+    },
+    {
       "term": "changed",
       "count": 22,
       "docFreq": 7
@@ -13510,11 +13591,6 @@
       "term": "agent",
       "count": 21,
       "docFreq": 7
-    },
-    {
-      "term": "build",
-      "count": 21,
-      "docFreq": 12
     },
     {
       "term": "make",
@@ -13572,11 +13648,6 @@
       "docFreq": 12
     },
     {
-      "term": "paths",
-      "count": 19,
-      "docFreq": 10
-    },
-    {
       "term": "tla",
       "count": 19,
       "docFreq": 4
@@ -13590,6 +13661,11 @@
       "term": "claim",
       "count": 18,
       "docFreq": 7
+    },
+    {
+      "term": "cli",
+      "count": 18,
+      "docFreq": 8
     },
     {
       "term": "find",
@@ -13617,11 +13693,6 @@
       "docFreq": 9
     },
     {
-      "term": "target",
-      "count": 18,
-      "docFreq": 10
-    },
-    {
       "term": "tlc",
       "count": 18,
       "docFreq": 2
@@ -13637,11 +13708,6 @@
       "docFreq": 8
     },
     {
-      "term": "cli",
-      "count": 17,
-      "docFreq": 8
-    },
-    {
       "term": "engine",
       "count": 17,
       "docFreq": 4
@@ -13652,9 +13718,19 @@
       "docFreq": 5
     },
     {
+      "term": "project",
+      "count": 17,
+      "docFreq": 8
+    },
+    {
       "term": "proof",
       "count": 17,
       "docFreq": 6
+    },
+    {
+      "term": "source",
+      "count": 17,
+      "docFreq": 8
     },
     {
       "term": "spin",
@@ -13665,6 +13741,11 @@
       "term": "start",
       "count": 17,
       "docFreq": 13
+    },
+    {
+      "term": "target",
+      "count": 17,
+      "docFreq": 9
     },
     {
       "term": "writing",
@@ -13690,6 +13771,11 @@
       "term": "drive",
       "count": 16,
       "docFreq": 3
+    },
+    {
+      "term": "edges",
+      "count": 16,
+      "docFreq": 2
     },
     {
       "term": "end",
@@ -13720,11 +13806,6 @@
       "term": "shape",
       "count": 16,
       "docFreq": 12
-    },
-    {
-      "term": "text",
-      "count": 16,
-      "docFreq": 8
     },
     {
       "term": "version",
@@ -13777,11 +13858,6 @@
       "docFreq": 3
     },
     {
-      "term": "language",
-      "count": 15,
-      "docFreq": 7
-    },
-    {
       "term": "means",
       "count": 15,
       "docFreq": 9
@@ -13792,24 +13868,19 @@
       "docFreq": 10
     },
     {
+      "term": "names",
+      "count": 15,
+      "docFreq": 7
+    },
+    {
       "term": "node",
       "count": 15,
       "docFreq": 7
     },
     {
-      "term": "show",
+      "term": "package",
       "count": 15,
-      "docFreq": 11
-    },
-    {
-      "term": "side",
-      "count": 15,
-      "docFreq": 6
-    },
-    {
-      "term": "source",
-      "count": 15,
-      "docFreq": 8
+      "docFreq": 5
     }
   ],
   "bigrams": [
@@ -13865,7 +13936,7 @@
     },
     {
       "phrase": "from the",
-      "count": 30,
+      "count": 31,
       "docFreq": 18
     },
     {
@@ -13909,6 +13980,11 @@
       "docFreq": 8
     },
     {
+      "phrase": "for a",
+      "count": 24,
+      "docFreq": 12
+    },
+    {
       "phrase": "of the",
       "count": 22,
       "docFreq": 15
@@ -13922,11 +13998,6 @@
       "phrase": "when a",
       "count": 22,
       "docFreq": 17
-    },
-    {
-      "phrase": "for a",
-      "count": 21,
-      "docFreq": 11
     },
     {
       "phrase": "name the",
@@ -14004,6 +14075,11 @@
       "docFreq": 7
     },
     {
+      "phrase": "with a",
+      "count": 17,
+      "docFreq": 13
+    },
+    {
       "phrase": "for the",
       "count": 16,
       "docFreq": 9
@@ -14020,11 +14096,6 @@
     },
     {
       "phrase": "what it",
-      "count": 16,
-      "docFreq": 12
-    },
-    {
-      "phrase": "with a",
       "count": 16,
       "docFreq": 12
     },
@@ -14114,6 +14185,11 @@
       "docFreq": 5
     },
     {
+      "phrase": "the report",
+      "count": 12,
+      "docFreq": 7
+    },
+    {
       "phrase": "a check",
       "count": 11,
       "docFreq": 7
@@ -14152,11 +14228,6 @@
       "phrase": "the failing",
       "count": 11,
       "docFreq": 3
-    },
-    {
-      "phrase": "the report",
-      "count": 11,
-      "docFreq": 7
     },
     {
       "phrase": "where it",
@@ -14839,14 +14910,14 @@
     },
     "code container": {
       "totals": {
-        "code": 103,
+        "code": 104,
         "repo": 28,
-        "project": 16,
+        "project": 19,
         "codebase": 5,
         "repository": 4,
+        "workspace": 4,
         "checkout": 3,
-        "workspace": 2,
-        "repositories": 1,
+        "repositories": 2,
         "workspaces": 1,
         "repos": 1
       },
@@ -14854,6 +14925,7 @@
         "maintain-formal-verification-skill": 39,
         "create-formal-verification-skill": 24,
         "fix-ci": 13,
+        "architecture-diff": 10,
         "automate-me": 10,
         "statechart-coyote": 10,
         "create-verification-skill": 9,
@@ -14863,7 +14935,6 @@
         "benchmark-checklist": 4,
         "hitl-mode": 4,
         "technical-writing": 4,
-        "architecture-diff": 3,
         "how": 3,
         "principle-explain-the-number": 3,
         "principle-test-behavior-not-implementation": 3,
@@ -14969,7 +15040,7 @@
       "totals": {
         "state": 66,
         "say": 34,
-        "report": 30,
+        "report": 31,
         "states": 23,
         "tell": 13,
         "hand off": 7,
@@ -14998,9 +15069,9 @@
         "teach": 8,
         "statechart": 7,
         "fix-ci": 6,
+        "architecture-diff": 4,
         "principle-fix-root-causes": 4,
         "unslop": 4,
-        "architecture-diff": 3,
         "how": 3,
         "principle-encode-the-domain": 3,
         "principle-make-operations-idempotent": 3,
@@ -15129,14 +15200,14 @@
     "emDash": 0,
     "enDash": 0,
     "hyphenAsDash": 29,
-    "semicolons": 52,
+    "semicolons": 53,
     "etc": 1,
     "boldLabels": 0,
     "you": 104,
     "modality": {
       "must": 19,
       "should": 11,
-      "may": 6,
+      "may": 7,
       "never": 41,
       "always": 4
     },
@@ -15178,7 +15249,7 @@
     },
     {
       "term": "code",
-      "count": 113,
+      "count": 114,
       "docFreq": 25
     },
     {
@@ -15188,18 +15259,18 @@
     },
     {
       "term": "use",
-      "count": 80,
+      "count": 81,
       "docFreq": 23
+    },
+    {
+      "term": "every",
+      "count": 72,
+      "docFreq": 25
     },
     {
       "term": "state",
       "count": 72,
       "docFreq": 20
-    },
-    {
-      "term": "every",
-      "count": 71,
-      "docFreq": 25
     },
     {
       "term": "check",
@@ -15287,6 +15358,11 @@
       "docFreq": 18
     },
     {
+      "term": "report",
+      "count": 34,
+      "docFreq": 14
+    },
+    {
       "term": "commit",
       "count": 33,
       "docFreq": 9
@@ -15295,11 +15371,6 @@
       "term": "per",
       "count": 33,
       "docFreq": 9
-    },
-    {
-      "term": "report",
-      "count": 33,
-      "docFreq": 14
     },
     {
       "term": "test",
@@ -15337,6 +15408,11 @@
       "docFreq": 16
     },
     {
+      "term": "files",
+      "count": 29,
+      "docFreq": 13
+    },
+    {
       "term": "real",
       "count": 28,
       "docFreq": 14
@@ -15352,6 +15428,11 @@
       "docFreq": 5
     },
     {
+      "term": "path",
+      "count": 27,
+      "docFreq": 14
+    },
+    {
       "term": "result",
       "count": 27,
       "docFreq": 15
@@ -15362,19 +15443,9 @@
       "docFreq": 9
     },
     {
-      "term": "files",
-      "count": 26,
-      "docFreq": 13
-    },
-    {
       "term": "host",
       "count": 26,
       "docFreq": 5
-    },
-    {
-      "term": "path",
-      "count": 26,
-      "docFreq": 13
     },
     {
       "term": "rule",
@@ -15417,6 +15488,11 @@
       "docFreq": 2
     },
     {
+      "term": "paths",
+      "count": 23,
+      "docFreq": 10
+    },
+    {
       "term": "point",
       "count": 23,
       "docFreq": 13
@@ -15442,6 +15518,11 @@
       "docFreq": 12
     },
     {
+      "term": "build",
+      "count": 22,
+      "docFreq": 13
+    },
+    {
       "term": "changed",
       "count": 22,
       "docFreq": 7
@@ -15465,11 +15546,6 @@
       "term": "agent",
       "count": 21,
       "docFreq": 7
-    },
-    {
-      "term": "build",
-      "count": 21,
-      "docFreq": 12
     },
     {
       "term": "make",
@@ -15527,11 +15603,6 @@
       "docFreq": 12
     },
     {
-      "term": "paths",
-      "count": 19,
-      "docFreq": 10
-    },
-    {
       "term": "tla",
       "count": 19,
       "docFreq": 4
@@ -15545,6 +15616,11 @@
       "term": "claim",
       "count": 18,
       "docFreq": 7
+    },
+    {
+      "term": "cli",
+      "count": 18,
+      "docFreq": 8
     },
     {
       "term": "find",
@@ -15572,11 +15648,6 @@
       "docFreq": 9
     },
     {
-      "term": "target",
-      "count": 18,
-      "docFreq": 10
-    },
-    {
       "term": "tlc",
       "count": 18,
       "docFreq": 2
@@ -15592,11 +15663,6 @@
       "docFreq": 8
     },
     {
-      "term": "cli",
-      "count": 17,
-      "docFreq": 8
-    },
-    {
       "term": "engine",
       "count": 17,
       "docFreq": 4
@@ -15607,9 +15673,19 @@
       "docFreq": 5
     },
     {
+      "term": "project",
+      "count": 17,
+      "docFreq": 8
+    },
+    {
       "term": "proof",
       "count": 17,
       "docFreq": 6
+    },
+    {
+      "term": "source",
+      "count": 17,
+      "docFreq": 8
     },
     {
       "term": "spin",
@@ -15620,6 +15696,11 @@
       "term": "start",
       "count": 17,
       "docFreq": 13
+    },
+    {
+      "term": "target",
+      "count": 17,
+      "docFreq": 9
     },
     {
       "term": "writing",
@@ -15645,6 +15726,11 @@
       "term": "drive",
       "count": 16,
       "docFreq": 3
+    },
+    {
+      "term": "edges",
+      "count": 16,
+      "docFreq": 2
     },
     {
       "term": "end",
@@ -15675,11 +15761,6 @@
       "term": "shape",
       "count": 16,
       "docFreq": 12
-    },
-    {
-      "term": "text",
-      "count": 16,
-      "docFreq": 8
     },
     {
       "term": "version",
@@ -15732,11 +15813,6 @@
       "docFreq": 3
     },
     {
-      "term": "language",
-      "count": 15,
-      "docFreq": 7
-    },
-    {
       "term": "means",
       "count": 15,
       "docFreq": 9
@@ -15747,9 +15823,19 @@
       "docFreq": 10
     },
     {
+      "term": "names",
+      "count": 15,
+      "docFreq": 7
+    },
+    {
       "term": "node",
       "count": 15,
       "docFreq": 7
+    },
+    {
+      "term": "package",
+      "count": 15,
+      "docFreq": 5
     },
     {
       "term": "show",
@@ -15762,14 +15848,24 @@
       "docFreq": 6
     },
     {
-      "term": "source",
+      "term": "system",
+      "count": 15,
+      "docFreq": 11
+    },
+    {
+      "term": "text",
       "count": 15,
       "docFreq": 8
     },
     {
-      "term": "system",
+      "term": "three",
       "count": 15,
-      "docFreq": 11
+      "docFreq": 10
+    },
+    {
+      "term": "tree",
+      "count": 15,
+      "docFreq": 7
     },
     {
       "term": "app",
@@ -15785,6 +15881,11 @@
       "term": "instead",
       "count": 14,
       "docFreq": 10
+    },
+    {
+      "term": "language",
+      "count": 14,
+      "docFreq": 7
     },
     {
       "term": "last",
@@ -15807,24 +15908,9 @@
       "docFreq": 5
     },
     {
-      "term": "package",
-      "count": 14,
-      "docFreq": 4
-    },
-    {
       "term": "plain",
       "count": 14,
       "docFreq": 8
-    },
-    {
-      "term": "project",
-      "count": 14,
-      "docFreq": 7
-    },
-    {
-      "term": "three",
-      "count": 14,
-      "docFreq": 10
     },
     {
       "term": "whether",
@@ -15867,11 +15953,6 @@
       "docFreq": 6
     },
     {
-      "term": "names",
-      "count": 13,
-      "docFreq": 6
-    },
-    {
       "term": "nothing",
       "count": 13,
       "docFreq": 9
@@ -15895,11 +15976,6 @@
       "term": "tell",
       "count": 13,
       "docFreq": 5
-    },
-    {
-      "term": "tree",
-      "count": 13,
-      "docFreq": 7
     },
     {
       "term": "answer",
@@ -15997,6 +16073,11 @@
       "docFreq": 7
     },
     {
+      "term": "across",
+      "count": 11,
+      "docFreq": 8
+    },
+    {
       "term": "back",
       "count": 11,
       "docFreq": 8
@@ -16022,9 +16103,19 @@
       "docFreq": 5
     },
     {
+      "term": "gets",
+      "count": 11,
+      "docFreq": 8
+    },
+    {
       "term": "holds",
       "count": 11,
       "docFreq": 8
+    },
+    {
+      "term": "label",
+      "count": 11,
+      "docFreq": 5
     },
     {
       "term": "later",
@@ -16062,6 +16153,11 @@
       "docFreq": 4
     },
     {
+      "term": "raw",
+      "count": 11,
+      "docFreq": 6
+    },
+    {
       "term": "scope",
       "count": 11,
       "docFreq": 7
@@ -16092,11 +16188,6 @@
       "docFreq": 5
     },
     {
-      "term": "across",
-      "count": 10,
-      "docFreq": 7
-    },
-    {
       "term": "call",
       "count": 10,
       "docFreq": 7
@@ -16122,14 +16213,19 @@
       "docFreq": 4
     },
     {
+      "term": "diagram",
+      "count": 10,
+      "docFreq": 2
+    },
+    {
       "term": "draws",
       "count": 10,
       "docFreq": 3
     },
     {
-      "term": "gets",
+      "term": "edge",
       "count": 10,
-      "docFreq": 7
+      "docFreq": 5
     },
     {
       "term": "inside",
@@ -16140,11 +16236,6 @@
       "term": "install",
       "count": 10,
       "docFreq": 7
-    },
-    {
-      "term": "label",
-      "count": 10,
-      "docFreq": 4
     },
     {
       "term": "limiter",
@@ -16237,24 +16328,9 @@
       "docFreq": 6
     },
     {
-      "term": "diagram",
-      "count": 9,
-      "docFreq": 2
-    },
-    {
       "term": "draw",
       "count": 9,
       "docFreq": 4
-    },
-    {
-      "term": "edge",
-      "count": 9,
-      "docFreq": 5
-    },
-    {
-      "term": "edges",
-      "count": 9,
-      "docFreq": 2
     },
     {
       "term": "edits",
@@ -16270,6 +16346,11 @@
       "term": "follow",
       "count": 9,
       "docFreq": 7
+    },
+    {
+      "term": "inline",
+      "count": 9,
+      "docFreq": 4
     },
     {
       "term": "labels",
@@ -16290,6 +16371,11 @@
       "term": "look",
       "count": 9,
       "docFreq": 7
+    },
+    {
+      "term": "module",
+      "count": 9,
+      "docFreq": 3
     },
     {
       "term": "named",
@@ -16320,11 +16406,6 @@
       "term": "project-local",
       "count": 9,
       "docFreq": 4
-    },
-    {
-      "term": "raw",
-      "count": 9,
-      "docFreq": 6
     },
     {
       "term": "read-only",
@@ -16457,6 +16538,11 @@
       "docFreq": 3
     },
     {
+      "term": "external",
+      "count": 8,
+      "docFreq": 5
+    },
+    {
       "term": "fallback",
       "count": 8,
       "docFreq": 5
@@ -16485,11 +16571,6 @@
       "term": "hand",
       "count": 8,
       "docFreq": 6
-    },
-    {
-      "term": "import",
-      "count": 8,
-      "docFreq": 1
     },
     {
       "term": "imports",
@@ -16547,7 +16628,22 @@
       "docFreq": 5
     },
     {
+      "term": "reference",
+      "count": 8,
+      "docFreq": 6
+    },
+    {
+      "term": "references",
+      "count": 8,
+      "docFreq": 8
+    },
+    {
       "term": "rendering",
+      "count": 8,
+      "docFreq": 6
+    },
+    {
+      "term": "return",
       "count": 8,
       "docFreq": 6
     },
@@ -16737,6 +16833,21 @@
       "docFreq": 3
     },
     {
+      "term": "import",
+      "count": 7,
+      "docFreq": 1
+    },
+    {
+      "term": "index",
+      "count": 7,
+      "docFreq": 5
+    },
+    {
+      "term": "input",
+      "count": 7,
+      "docFreq": 4
+    },
+    {
       "term": "instance",
       "count": 7,
       "docFreq": 3
@@ -16790,6 +16901,11 @@
       "term": "match",
       "count": 7,
       "docFreq": 5
+    },
+    {
+      "term": "may",
+      "count": 7,
+      "docFreq": 7
     },
     {
       "term": "measured",
@@ -16852,16 +16968,6 @@
       "docFreq": 6
     },
     {
-      "term": "reference",
-      "count": 7,
-      "docFreq": 5
-    },
-    {
-      "term": "references",
-      "count": 7,
-      "docFreq": 7
-    },
-    {
       "term": "removed",
       "count": 7,
       "docFreq": 5
@@ -16882,9 +16988,14 @@
       "docFreq": 4
     },
     {
-      "term": "return",
+      "term": "resolve",
       "count": 7,
-      "docFreq": 5
+      "docFreq": 1
+    },
+    {
+      "term": "rust",
+      "count": 7,
+      "docFreq": 2
     },
     {
       "term": "script",
@@ -16910,6 +17021,11 @@
       "term": "specific",
       "count": 7,
       "docFreq": 5
+    },
+    {
+      "term": "strings",
+      "count": 7,
+      "docFreq": 3
     },
     {
       "term": "teach",
@@ -17027,6 +17143,16 @@
       "docFreq": 2
     },
     {
+      "term": "dependencies",
+      "count": 6,
+      "docFreq": 4
+    },
+    {
+      "term": "dependency",
+      "count": 6,
+      "docFreq": 3
+    },
+    {
       "term": "discipline",
       "count": 6,
       "docFreq": 3
@@ -17045,11 +17171,6 @@
       "term": "exits",
       "count": 6,
       "docFreq": 4
-    },
-    {
-      "term": "external",
-      "count": 6,
-      "docFreq": 5
     },
     {
       "term": "fail",
@@ -17097,16 +17218,6 @@
       "docFreq": 3
     },
     {
-      "term": "inline",
-      "count": 6,
-      "docFreq": 3
-    },
-    {
-      "term": "input",
-      "count": 6,
-      "docFreq": 4
-    },
-    {
       "term": "inputs",
       "count": 6,
       "docFreq": 5
@@ -17142,9 +17253,9 @@
       "docFreq": 6
     },
     {
-      "term": "may",
+      "term": "manifest",
       "count": 6,
-      "docFreq": 6
+      "docFreq": 3
     },
     {
       "term": "meaning",
@@ -17202,6 +17313,11 @@
       "docFreq": 4
     },
     {
+      "term": "relative",
+      "count": 6,
+      "docFreq": 4
+    },
+    {
       "term": "reports",
       "count": 6,
       "docFreq": 4
@@ -17210,6 +17326,11 @@
       "term": "rest",
       "count": 6,
       "docFreq": 5
+    },
+    {
+      "term": "revisions",
+      "count": 6,
+      "docFreq": 1
     },
     {
       "term": "runtime",
@@ -17357,6 +17478,11 @@
       "docFreq": 4
     },
     {
+      "term": "built",
+      "count": 5,
+      "docFreq": 5
+    },
+    {
       "term": "bump",
       "count": 5,
       "docFreq": 1
@@ -17420,11 +17546,6 @@
       "term": "delete",
       "count": 5,
       "docFreq": 4
-    },
-    {
-      "term": "dependency",
-      "count": 5,
-      "docFreq": 2
     },
     {
       "term": "done",
@@ -17517,6 +17638,16 @@
       "docFreq": 2
     },
     {
+      "term": "including",
+      "count": 5,
+      "docFreq": 4
+    },
+    {
+      "term": "items",
+      "count": 5,
+      "docFreq": 3
+    },
+    {
       "term": "key",
       "count": 5,
       "docFreq": 3
@@ -17553,11 +17684,6 @@
     },
     {
       "term": "measurement",
-      "count": 5,
-      "docFreq": 2
-    },
-    {
-      "term": "module",
       "count": 5,
       "docFreq": 2
     },
@@ -17672,29 +17798,14 @@
       "docFreq": 3
     },
     {
-      "term": "relative",
-      "count": 5,
-      "docFreq": 4
-    },
-    {
       "term": "request",
       "count": 5,
       "docFreq": 2
     },
     {
-      "term": "resolved",
-      "count": 5,
-      "docFreq": 3
-    },
-    {
       "term": "retries",
       "count": 5,
       "docFreq": 5
-    },
-    {
-      "term": "revisions",
-      "count": 5,
-      "docFreq": 1
     },
     {
       "term": "root",
@@ -17710,6 +17821,11 @@
       "term": "running",
       "count": 5,
       "docFreq": 5
+    },
+    {
+      "term": "sdk",
+      "count": 5,
+      "docFreq": 3
     },
     {
       "term": "section",
@@ -17772,11 +17888,6 @@
       "docFreq": 3
     },
     {
-      "term": "strings",
-      "count": 5,
-      "docFreq": 3
-    },
-    {
       "term": "subagents",
       "count": 5,
       "docFreq": 2
@@ -17808,6 +17919,11 @@
     },
     {
       "term": "true",
+      "count": 5,
+      "docFreq": 5
+    },
+    {
+      "term": "type",
       "count": 5,
       "docFreq": 5
     },
@@ -17845,11 +17961,6 @@
       "term": "branches",
       "count": 4,
       "docFreq": 2
-    },
-    {
-      "term": "built",
-      "count": 4,
-      "docFreq": 4
     },
     {
       "term": "cases",
@@ -18103,16 +18214,6 @@
     },
     {
       "term": "include",
-      "count": 4,
-      "docFreq": 4
-    },
-    {
-      "term": "including",
-      "count": 4,
-      "docFreq": 4
-    },
-    {
-      "term": "index",
       "count": 4,
       "docFreq": 4
     },
@@ -18387,6 +18488,11 @@
       "docFreq": 3
     },
     {
+      "term": "resolved",
+      "count": 4,
+      "docFreq": 3
+    },
+    {
       "term": "response",
       "count": 4,
       "docFreq": 3
@@ -18420,11 +18526,6 @@
       "term": "schedule",
       "count": 4,
       "docFreq": 1
-    },
-    {
-      "term": "sdk",
-      "count": 4,
-      "docFreq": 2
     },
     {
       "term": "seed",
@@ -18498,11 +18599,6 @@
     },
     {
       "term": "trace",
-      "count": 4,
-      "docFreq": 4
-    },
-    {
-      "term": "type",
       "count": 4,
       "docFreq": 4
     },
@@ -18612,6 +18708,11 @@
       "docFreq": 3
     },
     {
+      "term": "assemblies",
+      "count": 3,
+      "docFreq": 2
+    },
+    {
       "term": "assert",
       "count": 3,
       "docFreq": 2
@@ -18678,6 +18779,11 @@
     },
     {
       "term": "bullets",
+      "count": 3,
+      "docFreq": 3
+    },
+    {
+      "term": "carry",
       "count": 3,
       "docFreq": 3
     },
@@ -18772,6 +18878,11 @@
       "docFreq": 1
     },
     {
+      "term": "crate",
+      "count": 3,
+      "docFreq": 2
+    },
+    {
       "term": "custom",
       "count": 3,
       "docFreq": 2
@@ -18802,11 +18913,6 @@
       "docFreq": 1
     },
     {
-      "term": "dependencies",
-      "count": 3,
-      "docFreq": 3
-    },
-    {
       "term": "depends",
       "count": 3,
       "docFreq": 3
@@ -18830,11 +18936,6 @@
       "term": "dotted",
       "count": 3,
       "docFreq": 2
-    },
-    {
-      "term": "drawn",
-      "count": 3,
-      "docFreq": 1
     },
     {
       "term": "driving",
@@ -19002,6 +19103,11 @@
       "docFreq": 1
     },
     {
+      "term": "javascript",
+      "count": 3,
+      "docFreq": 1
+    },
+    {
       "term": "journey",
       "count": 3,
       "docFreq": 1
@@ -19048,11 +19154,6 @@
     },
     {
       "term": "main",
-      "count": 3,
-      "docFreq": 2
-    },
-    {
-      "term": "manifest",
       "count": 3,
       "docFreq": 2
     },
@@ -19107,6 +19208,11 @@
       "docFreq": 3
     },
     {
+      "term": "modules",
+      "count": 3,
+      "docFreq": 1
+    },
+    {
       "term": "mounted",
       "count": 3,
       "docFreq": 2
@@ -19125,6 +19231,11 @@
       "term": "moves",
       "count": 3,
       "docFreq": 2
+    },
+    {
+      "term": "namespace",
+      "count": 3,
+      "docFreq": 1
     },
     {
       "term": "native",
@@ -19330,6 +19441,16 @@
       "term": "reproduce",
       "count": 3,
       "docFreq": 3
+    },
+    {
+      "term": "resolution",
+      "count": 3,
+      "docFreq": 1
+    },
+    {
+      "term": "revision",
+      "count": 3,
+      "docFreq": 1
     },
     {
       "term": "scheduling",
@@ -19552,6 +19673,11 @@
       "docFreq": 1
     },
     {
+      "term": "typescript",
+      "count": 3,
+      "docFreq": 1
+    },
+    {
       "term": "ubiquitous",
       "count": 3,
       "docFreq": 1
@@ -19565,6 +19691,11 @@
       "term": "units",
       "count": 3,
       "docFreq": 1
+    },
+    {
+      "term": "unknown",
+      "count": 3,
+      "docFreq": 3
     },
     {
       "term": "unrepresentable",
@@ -19635,6 +19766,11 @@
       "term": "workers",
       "count": 3,
       "docFreq": 3
+    },
+    {
+      "term": "workspace",
+      "count": 3,
+      "docFreq": 2
     },
     {
       "term": "yaml",
@@ -19747,11 +19883,6 @@
       "docFreq": 1
     },
     {
-      "term": "assemblies",
-      "count": 2,
-      "docFreq": 1
-    },
-    {
       "term": "assertion",
       "count": 2,
       "docFreq": 1
@@ -19857,6 +19988,11 @@
       "docFreq": 1
     },
     {
+      "term": "bodies",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
       "term": "browser",
       "count": 2,
       "docFreq": 1
@@ -19922,9 +20058,9 @@
       "docFreq": 2
     },
     {
-      "term": "carry",
+      "term": "cargo",
       "count": 2,
-      "docFreq": 2
+      "docFreq": 1
     },
     {
       "term": "catch",
@@ -20062,11 +20198,6 @@
       "docFreq": 2
     },
     {
-      "term": "counted",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
       "term": "crashes",
       "count": 2,
       "docFreq": 2
@@ -20098,6 +20229,11 @@
     },
     {
       "term": "debug",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
+      "term": "declarations",
       "count": 2,
       "docFreq": 2
     },
@@ -20187,6 +20323,11 @@
       "docFreq": 2
     },
     {
+      "term": "drawn",
+      "count": 2,
+      "docFreq": 1
+    },
+    {
       "term": "editing",
       "count": 2,
       "docFreq": 1
@@ -20203,6 +20344,16 @@
     },
     {
       "term": "elsewhere",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
+      "term": "emit",
+      "count": 2,
+      "docFreq": 1
+    },
+    {
+      "term": "end-to-end",
       "count": 2,
       "docFreq": 2
     },
@@ -20377,6 +20528,11 @@
       "docFreq": 1
     },
     {
+      "term": "glob",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
       "term": "global",
       "count": 2,
       "docFreq": 1
@@ -20482,6 +20638,11 @@
       "docFreq": 2
     },
     {
+      "term": "ignored",
+      "count": 2,
+      "docFreq": 1
+    },
+    {
       "term": "important",
       "count": 2,
       "docFreq": 2
@@ -20562,7 +20723,7 @@
       "docFreq": 2
     },
     {
-      "term": "items",
+      "term": "item",
       "count": 2,
       "docFreq": 2
     },
@@ -20585,6 +20746,11 @@
       "term": "kill",
       "count": 2,
       "docFreq": 1
+    },
+    {
+      "term": "kinds",
+      "count": 2,
+      "docFreq": 2
     },
     {
       "term": "lake",
@@ -20632,6 +20798,11 @@
       "docFreq": 1
     },
     {
+      "term": "lexing",
+      "count": 2,
+      "docFreq": 1
+    },
+    {
       "term": "library",
       "count": 2,
       "docFreq": 2
@@ -20670,6 +20841,11 @@
       "term": "maintain-verification-skill",
       "count": 2,
       "docFreq": 2
+    },
+    {
+      "term": "manifests",
+      "count": 2,
+      "docFreq": 1
     },
     {
       "term": "many",
@@ -20860,6 +21036,11 @@
       "term": "p50",
       "count": 2,
       "docFreq": 1
+    },
+    {
+      "term": "packages",
+      "count": 2,
+      "docFreq": 2
     },
     {
       "term": "pan",
@@ -21192,6 +21373,11 @@
       "docFreq": 2
     },
     {
+      "term": "repositories",
+      "count": 2,
+      "docFreq": 1
+    },
+    {
       "term": "representative",
       "count": 2,
       "docFreq": 1
@@ -21227,16 +21413,6 @@
       "docFreq": 1
     },
     {
-      "term": "resolution",
-      "count": 2,
-      "docFreq": 1
-    },
-    {
-      "term": "resolve",
-      "count": 2,
-      "docFreq": 1
-    },
-    {
       "term": "respond",
       "count": 2,
       "docFreq": 2
@@ -21265,11 +21441,6 @@
       "term": "reviewing",
       "count": 2,
       "docFreq": 2
-    },
-    {
-      "term": "revision",
-      "count": 2,
-      "docFreq": 1
     },
     {
       "term": "rewritten",
@@ -21315,6 +21486,11 @@
       "term": "schema",
       "count": 2,
       "docFreq": 2
+    },
+    {
+      "term": "scopes",
+      "count": 2,
+      "docFreq": 1
     },
     {
       "term": "screen",
@@ -21592,6 +21768,11 @@
       "docFreq": 2
     },
     {
+      "term": "targets",
+      "count": 2,
+      "docFreq": 1
+    },
+    {
       "term": "technical-writing",
       "count": 2,
       "docFreq": 1
@@ -21682,6 +21863,11 @@
       "docFreq": 2
     },
     {
+      "term": "trees",
+      "count": 2,
+      "docFreq": 1
+    },
+    {
       "term": "triage",
       "count": 2,
       "docFreq": 1
@@ -21708,11 +21894,6 @@
     },
     {
       "term": "understands",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
-      "term": "unknown",
       "count": 2,
       "docFreq": 2
     },
@@ -21745,6 +21926,11 @@
       "term": "usable",
       "count": 2,
       "docFreq": 1
+    },
+    {
+      "term": "using",
+      "count": 2,
+      "docFreq": 2
     },
     {
       "term": "usual",
@@ -21958,6 +22144,11 @@
     },
     {
       "term": "agreement",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "alias",
       "count": 1,
       "docFreq": 1
     },
@@ -22313,11 +22504,6 @@
     },
     {
       "term": "boasts",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "bodies",
       "count": 1,
       "docFreq": 1
     },
@@ -22737,6 +22923,11 @@
       "docFreq": 1
     },
     {
+      "term": "commented-out",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "communicate",
       "count": 1,
       "docFreq": 1
@@ -23012,6 +23203,11 @@
       "docFreq": 1
     },
     {
+      "term": "counted",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "counters",
       "count": 1,
       "docFreq": 1
@@ -23023,11 +23219,6 @@
     },
     {
       "term": "crashed",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "crate",
       "count": 1,
       "docFreq": 1
     },
@@ -23118,11 +23309,6 @@
     },
     {
       "term": "declaration",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "declarations",
       "count": 1,
       "docFreq": 1
     },
@@ -23303,6 +23489,16 @@
     },
     {
       "term": "direct",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "directive",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "directives",
       "count": 1,
       "docFreq": 1
     },
@@ -23557,17 +23753,17 @@
       "docFreq": 1
     },
     {
+      "term": "enclosing",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "encoded",
       "count": 1,
       "docFreq": 1
     },
     {
       "term": "end-state",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "end-to-end",
       "count": 1,
       "docFreq": 1
     },
@@ -23652,6 +23848,11 @@
       "docFreq": 1
     },
     {
+      "term": "evaluated",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "evaluating",
       "count": 1,
       "docFreq": 1
@@ -23727,6 +23928,11 @@
       "docFreq": 1
     },
     {
+      "term": "expand",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "experience",
       "count": 1,
       "docFreq": 1
@@ -23753,6 +23959,11 @@
     },
     {
       "term": "extend",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "extensions",
       "count": 1,
       "docFreq": 1
     },
@@ -23862,6 +24073,11 @@
       "docFreq": 1
     },
     {
+      "term": "fixture",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "flat",
       "count": 1,
       "docFreq": 1
@@ -23967,6 +24183,11 @@
       "docFreq": 1
     },
     {
+      "term": "gated",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "general",
       "count": 1,
       "docFreq": 1
@@ -23997,11 +24218,6 @@
       "docFreq": 1
     },
     {
-      "term": "glob",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "glossary-format",
       "count": 1,
       "docFreq": 1
@@ -24028,6 +24244,11 @@
     },
     {
       "term": "grounded",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "grouped",
       "count": 1,
       "docFreq": 1
     },
@@ -24262,11 +24483,6 @@
       "docFreq": 1
     },
     {
-      "term": "ignored",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "ignores",
       "count": 1,
       "docFreq": 1
@@ -24293,6 +24509,11 @@
     },
     {
       "term": "implementations",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "implicit",
       "count": 1,
       "docFreq": 1
     },
@@ -24357,6 +24578,11 @@
       "docFreq": 1
     },
     {
+      "term": "innermost",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "inserted",
       "count": 1,
       "docFreq": 1
@@ -24408,6 +24634,11 @@
     },
     {
       "term": "intermediate",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "interpolated",
       "count": 1,
       "docFreq": 1
     },
@@ -24502,22 +24733,12 @@
       "docFreq": 1
     },
     {
-      "term": "item",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "iterates",
       "count": 1,
       "docFreq": 1
     },
     {
       "term": "iterations",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "javascript",
       "count": 1,
       "docFreq": 1
     },
@@ -24582,7 +24803,7 @@
       "docFreq": 1
     },
     {
-      "term": "kinds",
+      "term": "kind",
       "count": 1,
       "docFreq": 1
     },
@@ -24798,6 +25019,16 @@
     },
     {
       "term": "lowest",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "macro",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "macro-generated",
       "count": 1,
       "docFreq": 1
     },
@@ -25057,6 +25288,11 @@
       "docFreq": 1
     },
     {
+      "term": "msbuild-property",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "mtimes",
       "count": 1,
       "docFreq": 1
@@ -25087,6 +25323,11 @@
       "docFreq": 1
     },
     {
+      "term": "namespaces",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "narration",
       "count": 1,
       "docFreq": 1
@@ -25108,6 +25349,11 @@
     },
     {
       "term": "nested",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "nested-type",
       "count": 1,
       "docFreq": 1
     },
@@ -25282,6 +25528,11 @@
       "docFreq": 1
     },
     {
+      "term": "outward",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "overfit",
       "count": 1,
       "docFreq": 1
@@ -25328,11 +25579,6 @@
     },
     {
       "term": "pacing",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "packages",
       "count": 1,
       "docFreq": 1
     },
@@ -26047,6 +26293,11 @@
       "docFreq": 1
     },
     {
+      "term": "register",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "regressions",
       "count": 1,
       "docFreq": 1
@@ -26138,11 +26389,6 @@
     },
     {
       "term": "reporting",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "repositories",
       "count": 1,
       "docFreq": 1
     },
@@ -26293,11 +26539,6 @@
     },
     {
       "term": "rounds",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "rust",
       "count": 1,
       "docFreq": 1
     },
@@ -26907,6 +27148,11 @@
       "docFreq": 1
     },
     {
+      "term": "subtable",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "subtract",
       "count": 1,
       "docFreq": 1
@@ -27272,6 +27518,11 @@
       "docFreq": 1
     },
     {
+      "term": "treated",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "treatment",
       "count": 1,
       "docFreq": 1
@@ -27363,11 +27614,6 @@
     },
     {
       "term": "typed",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "typescript",
       "count": 1,
       "docFreq": 1
     },
@@ -27502,7 +27748,7 @@
       "docFreq": 1
     },
     {
-      "term": "using",
+      "term": "usings",
       "count": 1,
       "docFreq": 1
     },
@@ -27533,6 +27779,11 @@
     },
     {
       "term": "vector",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "verbatim",
       "count": 1,
       "docFreq": 1
     },
@@ -27668,11 +27919,6 @@
     },
     {
       "term": "wonder",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "workspace",
       "count": 1,
       "docFreq": 1
     },

@@ -20,9 +20,10 @@ The starting hypothesis was a pasted workflow that turned a PR diff into an arch
 3. **The change domain is a discriminated union.** Encode the domain in the type: an added component holds head files only, a removed component base files only, and a modified component holds added, removed, and changed files. A changed edge always holds the sites that prove it. `validateResult` checks these invariants before the JSON reaches disk.
 4. **Line shifts are not architecture changes.** An edge comparison uses file and specifier keys. Moving an unchanged import down a file does not mark the edge modified; adding or removing an import site does.
 5. **Component boundaries are directory prefixes.** `--depth` (default `2`) gives the first directory segments of a supported file. This is deterministic and explainable. Semantic boundaries and layer names can be added later without changing the extractor contract.
-6. **JavaScript/TypeScript and Python first.** Relative JS/TS imports resolve across extensions and index files; Python relative and repo-root imports resolve to modules and packages. Bare, aliased, and external imports are counted in diagnostics and not drawn. Unsupported language files are counted, not guessed.
-7. **The PNG renderer is optional.** `chart.mmd` works in GitHub's native Mermaid fence with no browser or PNG. `--render-visual DIR` adds `chart.html` and `chart.png` through the external skill. Missing renderers and refused Mermaid statements fail with exit `2`; the core files remain for diagnosis.
-8. **Static parsing only.** The tool reads git blobs and never checks out, executes, installs, or evaluates revision content. PR content is untrusted input.
+6. **Four static language adapters over one revision index.** Every adapter gets the revision's source files, all blob paths, and its manifest files, and returns an analyzer for extraction, resolution, and optional manifest edges. JS/TS resolves relative imports across extensions and index files; Python resolves relative and repo-root imports; Rust builds crates from `mod` declarations and resolves `use` paths; C# indexes namespaces and nested types and resolves `using` directives from the innermost enclosing namespace. External and unresolved imports are counted in diagnostics and not drawn.
+7. **Manifest dependencies are first-class edges.** Edge kinds are `import`, `crate`, and `project`. Rust reads `Cargo.toml` package names and path, subtable, and workspace dependencies. C# reads `.csproj` `ProjectReference Include` items. Manifests are parsed as text and never evaluated.
+8. **The PNG renderer is optional.** `chart.mmd` works in GitHub's native Mermaid fence with no browser or PNG. `--render-visual DIR` adds `chart.html` and `chart.png` through the external skill. Missing renderers and refused Mermaid statements fail with exit `2`; the core files remain for diagnosis.
+9. **Static parsing only.** The tool reads git blobs and never checks out, executes, installs, or evaluates revision content. PR content is untrusted input. Build tools that evaluate targets or build scripts (`cargo build`, `dotnet build`, MSBuild) are not used for this reason.
 
 ## Evidence from the real runs
 
@@ -30,14 +31,18 @@ Run on 2026-12-19 with Node 26, `render-visual` skill branch `ba971a5`, and Chro
 
 - **This repo, `03c71d1^..03c71d1` at depth 2:** 107 parsed files on each side, one modified component (`skills/statechart`), no changed edges, 428 external imports ignored, `.cs` x8 and `.java` x2 unsupported. The PNG rendered with `--theme paper --transparent`; it exposed the dark title on a transparent ground.
 - **axios, `530adb0^..530adb0` at depth 2:** 286 and 287 parsed files, 3 modified components (`lib/core`, `tests/browser`, `tests/unit`), 3 context nodes (`lib`, `lib/adapters`, `lib/defaults`), and 3 modified edges from `lib/core` to `lib`, `lib/adapters`, and `lib/defaults`. Diagnostics counted 12 unresolved relative imports, 962 external imports, and 16 `.vue` files. The `paper` PNG rendered; it showed label crowding with three edges from one node, and test files appearing as components.
+- **hyperium/http, `34a68ec^..fcb93d9` at depth 2 (Rust):** 36 parsed files per side, one modified component (`src/uri`), no changed edges, 0 unresolved and 277 external imports. The first pass reported 6 unresolved per side from inline-module `self` paths and a `macro_rules!` benchmark body; registering inline module names and ignoring macro bodies fixed both to 0.
+- **FluentValidation, `7af1c79..5903fa6` at depth 2 (C#):** 219 and 220 parsed files, 2 modified components (`src/FluentValidation`, `src/FluentValidation.Tests`), 0 unresolved and 920 external imports. A narrower run, `9439790..bae8916`, modified the `src/FluentValidation.Tests` -> `src/FluentValidation` import edge with `using Results;` resolved relative to `FluentValidation.Tests` into `FluentValidation.Results` (`ValidatorTesterTester.cs:28`).
 - **Determinism:** two runs on the axios range in separate folders produced byte-identical `result.json`, `chart.mmd`, `report.md`, and `manifest.json`; the CLI integration test requires the same on a temporary repo. The live renderer test checks that a real PNG is produced.
 
 ## Gaps and next steps
 
 - Aliased TypeScript paths (`tsconfig.json` `paths`) and workspace package names are not resolved yet. They show up in the external count.
+- Rust `cfg`-gated code, macro-generated items, renamed Cargo dependencies, and non-path dependencies are not evaluated. Bench and example roots are inferred from `lib.rs`, `main.rs`, and unlinked `mod.rs` files rather than from `[[bench]]` tables.
+- C# implicit SDK usings, `<Using>` items, MSBuild properties, conditional compilation, and project references built from property expressions are not evaluated. Unknown namespaces are treated as external assemblies instead of missing files.
 - Test files are parsed like source. A path filter is not implemented; raise `--depth` or read the report with that in mind.
-- Extraction is a lexer plus statement parser, not a full compiler AST. The tests cover comments, strings, templates, regex literals, Python triple-quoted strings, and multiline imports; exotic syntax can still be misread.
-- Only imports become edges. Runtime calls, HTTP, queues, and protocols need a separate extractor with its own evidence.
+- Extraction is a lexer plus statement parser, not a full compiler AST. The tests cover comments, strings, templates, regex literals, Python triple-quoted strings, Rust raw strings and nested comments, C# raw and interpolated strings, and multiline imports; exotic syntax can still be misread.
+- Only static imports and manifest dependencies become edges. Runtime calls, HTTP, queues, and protocols need a separate extractor with its own evidence.
 - The PNG layout is owned by `render-visual`. Crowding is a reason to use native Mermaid or a smaller depth, not to hand-edit edges.
 - One repeated background render in this session stalled inside `render.mjs` after writing `chart.html`, and was terminated. Foreground renders and the live test succeeded. Keep the PNG path optional and keep native Mermaid as the path with no browser.
 
@@ -48,4 +53,4 @@ cd skills/architecture-diff/scripts
 npm test
 ```
 
-`test/cli.test.ts` creates temporary git repositories, checks determinism and error paths, and runs the live renderer when `RENDER_VISUAL_SKILL` points at an installed `render-visual` skill directory.
+`test/cli.test.ts` and `test/cli-languages.test.ts` create temporary git repositories, check determinism and error paths, and run the live renderer when `RENDER_VISUAL_SKILL` points at an installed `render-visual` skill directory.

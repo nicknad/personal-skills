@@ -153,6 +153,29 @@ test("emits project edges from csproj ProjectReference items and ignores comment
   ]);
 });
 
+test("resolves using directives relative to the enclosing namespace", () => {
+  const files = {
+    "src/FluentValidation/Internal/Extensions.cs":
+      "namespace FluentValidation.Internal;\npublic class Extensions {}\n",
+    "src/FluentValidation/Validators/Validator.cs":
+      "namespace FluentValidation.Validators;\npublic class Validator {}\n",
+    "src/FluentValidation.Tests/FileScoped.cs":
+      "namespace FluentValidation.Tests;\nusing Internal;\nclass FileScoped {}\n",
+    "src/FluentValidation.Tests/Block.cs":
+      "namespace FluentValidation.Tests {\n  using Validators;\n  class Block {}\n}\n",
+  };
+  const analyzer = analyzerOf(files);
+  const fileScoped = analyzer.extract("src/FluentValidation.Tests/FileScoped.cs", files["src/FluentValidation.Tests/FileScoped.cs"]);
+  assert.deepEqual(fileScoped[0].scope, ["FluentValidation", "Tests"]);
+  assert.deepEqual(targetsOf(analyzer.resolve("src/FluentValidation.Tests/FileScoped.cs", fileScoped[0])), [
+    "src/FluentValidation/Internal/Extensions.cs",
+  ]);
+  const block = analyzer.extract("src/FluentValidation.Tests/Block.cs", files["src/FluentValidation.Tests/Block.cs"]);
+  assert.deepEqual(targetsOf(analyzer.resolve("src/FluentValidation.Tests/Block.cs", block[0])), [
+    "src/FluentValidation/Validators/Validator.cs",
+  ]);
+});
+
 test("ignores namespaces, types, and usings inside strings and comments", () => {
   const code = [
     "var raw = \"\"\"",

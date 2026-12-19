@@ -250,6 +250,7 @@ interface UseLeaf {
 interface ParsedRust {
   imports: RawImport[];
   mods: ModDecl[];
+  inlineMods: string[][];
 }
 
 const parseUseTree = (
@@ -333,6 +334,7 @@ export const parseRustFile = (text: string): ParsedRust => {
   const tokens = lexRust(text);
   const imports: RawImport[] = [];
   const mods: ModDecl[] = [];
+  const inlineMods: string[][] = [];
   const seen = new Set<string>();
   const scope: string[] = [];
   const braces: Array<{ inlineMod?: string }> = [];
@@ -349,6 +351,27 @@ export const parseRustFile = (text: string): ParsedRust => {
 
   while (i < tokens.length) {
     const token = tokens[i];
+    if (
+      token.type === "ident" &&
+      token.value === "macro_rules" &&
+      tokens[i + 1]?.value === "!" &&
+      tokens[i + 2]?.type === "ident"
+    ) {
+      const open = tokens[i + 3]?.value;
+      if (open === "{" || open === "(" || open === "[") {
+        const close = open === "{" ? "}" : open === "(" ? ")" : "]";
+        let depth = 1;
+        let j = i + 4;
+        while (j < tokens.length && depth > 0) {
+          if (tokens[j].value === open) depth++;
+          else if (tokens[j].value === close) depth--;
+          j++;
+        }
+        i = j;
+        pendingPath = undefined;
+        continue;
+      }
+    }
     if (token.value === "#") {
       let j = i + 1;
       if (tokens[j]?.value === "!") j++;
@@ -433,6 +456,7 @@ export const parseRustFile = (text: string): ParsedRust => {
         continue;
       }
       if (after?.value === "{") {
+        inlineMods.push([...scope, name]);
         scope.push(name);
         braces.push({ inlineMod: name });
         pendingPath = undefined;
@@ -448,7 +472,7 @@ export const parseRustFile = (text: string): ParsedRust => {
     }
     i++;
   }
-  return { imports, mods };
+  return { imports, mods, inlineMods };
 };
 
 interface CrateUnit {
@@ -676,6 +700,10 @@ const buildAnalyzer = (input: AnalyzerInput): LanguageAnalyzer => {
       if (!fileContext.has(file)) fileContext.set(file, { unit, path });
       const parsed = parsedByFile.get(file);
       if (!parsed) return;
+      for (const inlinePath of parsed.inlineMods) {
+        const inlineKey = moduleKey([...path, ...inlinePath]);
+        if (!unit.modules.has(inlineKey)) unit.modules.set(inlineKey, file);
+      }
       for (const decl of parsed.mods) {
         const target = resolveModFile(file, decl, input.files);
         if (!target) continue;
@@ -736,6 +764,11 @@ const buildAnalyzer = (input: AnalyzerInput): LanguageAnalyzer => {
       const key = pkgDir === "." ? "" : pkgDir;
       if (!packageRoots.has(key)) packageRoots.set(key, file);
     }
+  }
+  for (const file of sortedFiles) {
+    if (fileContext.has(file)) continue;
+    const base = posix.basename(file);
+    if (base === "mod.rs" || base === "lib.rs" || base === "main.rs") buildUnit(file, undefined);
   }
   for (const file of sortedFiles) {
     if (fileContext.has(file)) continue;

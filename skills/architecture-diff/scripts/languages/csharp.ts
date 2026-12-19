@@ -286,6 +286,7 @@ const parseDottedPath = (
 const parseUsing = (
   tokens: CsharpToken[],
   usingIndex: number,
+  scope: string[],
 ): { raw: RawImport; next: number } | undefined => {
   const line = tokens[usingIndex].line;
   let j = usingIndex + 1;
@@ -300,7 +301,9 @@ const parseUsing = (
   }
   const path = parseDottedPath(tokens, j);
   if (!path || tokens[path.next]?.value !== ";") return undefined;
-  return { raw: { specifier: path.name, line, mode }, next: path.next + 1 };
+  const raw: RawImport = { specifier: path.name, line, mode };
+  if (scope.length) raw.scope = scope;
+  return { raw, next: path.next + 1 };
 };
 
 export const parseCsharpFile = (text: string): ParsedCsharp => {
@@ -351,7 +354,8 @@ export const parseCsharpFile = (text: string): ParsedCsharp => {
       }
     }
     if (token.type === "ident" && token.value === "using") {
-      const directive = parseUsing(tokens, i);
+      const scope = activeNamespace().split(".").filter(Boolean);
+      const directive = parseUsing(tokens, i, scope);
       if (directive) {
         imports.push(directive.raw);
         i = directive.next;
@@ -470,22 +474,33 @@ const buildAnalyzer = (input: AnalyzerInput): LanguageAnalyzer => {
 
   const filesOf = (set: Set<string> | undefined): string[] => (set ? [...set].sort(byText) : []);
 
+  // C# resolves a using target from the innermost enclosing namespace outward.
+  const candidates = function* (specifier: string, scope: string[]): Generator<string> {
+    for (let i = scope.length; i >= 0; i--) {
+      const prefix = scope.slice(0, i).join(".");
+      yield prefix ? `${prefix}.${specifier}` : specifier;
+    }
+  };
+
   return {
     extract: (filePath) => parsedByFile.get(filePath)?.imports ?? [],
     manifestEdges: () => manifestEdges,
     resolve: (_fromFile, raw): Resolution => {
-      let targets: string[];
-      if (raw.mode === "type") {
-        targets = filesOf(typeIndex.get(raw.specifier));
-      } else if (raw.mode === "alias") {
-        targets = [
-          ...new Set([
-            ...filesOf(typeIndex.get(raw.specifier)),
-            ...filesOf(namespaceIndex.get(raw.specifier)),
-          ]),
-        ].sort(byText);
+      const scope = raw.scope ?? [];
+      let targets: string[] = [];
+      if (raw.mode === "alias") {
+        for (const candidate of candidates(raw.specifier, scope)) {
+          targets = filesOf(typeIndex.get(candidate));
+          if (targets.length) break;
+          targets = filesOf(namespaceIndex.get(candidate));
+          if (targets.length) break;
+        }
       } else {
-        targets = filesOf(namespaceIndex.get(raw.specifier));
+        const index = raw.mode === "type" ? typeIndex : namespaceIndex;
+        for (const candidate of candidates(raw.specifier, scope)) {
+          targets = filesOf(index.get(candidate));
+          if (targets.length) break;
+        }
       }
       return targets.length ? { status: "resolved", targets } : { status: "external" };
     },

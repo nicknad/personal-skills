@@ -170,6 +170,36 @@ test("resolves workspace crates from Cargo.toml package names and path modules",
   ]);
 });
 
+test("ignores macro_rules bodies and resolves self paths through inline module names", () => {
+  const code = [
+    "macro_rules! fake {",
+    "    () => { use fake_path::Thing; };",
+    "}",
+    "pub use self::inner::Item;",
+    "mod inner {",
+    "    pub struct Item;",
+    "}",
+  ].join("\n");
+  const analyzer = analyzerOf({ "src/lib.rs": code });
+  const imports = analyzer.extract("src/lib.rs", code);
+  assert.deepEqual(pickImports(imports), [{ specifier: "self::inner::Item", line: 4 }]);
+  assert.deepEqual(targetsOf(analyzer.resolve("src/lib.rs", imports[0])), ["src/lib.rs"]);
+});
+
+test("uses an unlinked mod.rs as a root before other unlinked files", () => {
+  const manifests = { "benches/Cargo.toml": '[package]\nname = "benches"\n' };
+  const files = {
+    "benches/src/header_map/mod.rs": "mod basic;\nmod vec_map;\n",
+    "benches/src/header_map/basic.rs": "use crate::vec_map::VecMap;\n",
+    "benches/src/header_map/vec_map.rs": "pub struct VecMap;\n",
+  };
+  const analyzer = analyzerOf(files, manifests);
+  const imports = analyzer.extract("benches/src/header_map/basic.rs", files["benches/src/header_map/basic.rs"]);
+  assert.deepEqual(targetsOf(analyzer.resolve("benches/src/header_map/basic.rs", imports[0])), [
+    "benches/src/header_map/vec_map.rs",
+  ]);
+});
+
 test("emits crate edges from inline, subtable, and workspace Cargo dependencies", () => {
   const manifests = {
     "Cargo.toml": [

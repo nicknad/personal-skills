@@ -46,9 +46,16 @@ The report labels each edge with the import sites that prove it. If the diagram 
 
 ## What it covers
 
-Supported languages: JavaScript and TypeScript (`.ts`, `.tsx`, `.mts`, `.cts`, `.js`, `.jsx`, `.mjs`, `.cjs`) and Python (`.py`). A component is the first `--depth` directory segments of a supported file. Edges are resolved static imports between components. Relative JS/TS imports, relative Python imports, and repo-root Python imports resolve to files. Bare or aliased imports are counted as external and not drawn. Internal imports within one component are not drawn. Imports inside strings, comments, templates, regex literals, and Python triple-quoted strings are ignored.
+Supported languages: JavaScript and TypeScript (`.ts`, `.tsx`, `.mts`, `.cts`, `.js`, `.jsx`, `.mjs`, `.cjs`), Python (`.py`), Rust (`.rs`), and C# (`.cs`). A component is the first `--depth` directory segments of a supported file. Edges are resolved static imports or manifest dependencies between components. Internal edges within one component are not drawn. Imports inside comments, strings, templates, regex literals, Python triple-quoted strings, Rust raw strings and macro bodies, and C# verbatim, interpolated, and raw strings are ignored.
 
-The tool does not infer runtime calls, HTTP routes, queues, SQL, or protocols, and it does not execute the revision. Treat PR content as untrusted: parsing is static, and no prompt or raw diff should be sent to an AI model to guess the diagram.
+- **JavaScript and TypeScript:** relative imports resolve across extensions and index files. Bare imports are external.
+- **Python:** relative imports and repo-root imports resolve to modules and packages. Other imports are external.
+- **Rust:** `mod` declarations build the module tree, including `#[path = "..."]` modules and inline module scopes. `use` trees expand grouped, glob, and aliased paths. `crate`, `self`, `super`, inline modules, and item paths resolve to files. `Cargo.toml` package names resolve workspace crate paths, and path, subtable, and workspace dependencies emit `crate` edges from manifests.
+- **C#:** `using`, `global using`, `using static`, and alias directives resolve through a namespace and nested-type index built from all files. Targets resolve from the innermost enclosing namespace outward. `.csproj` `ProjectReference Include` items emit `project` edges from manifests; commented-out and MSBuild-property references are ignored.
+
+Edges carry one of three kinds: `import` for a source directive, `crate` for a Cargo dependency, and `project` for a project reference. The report and diagram label the kind on every edge.
+
+The tool does not infer runtime calls, HTTP routes, queues, SQL, or protocols, and it does not execute the revision. Rust `cfg`-gated code, macro-generated items, and C# implicit SDK usings or `<Using>` items are not evaluated. Unknown C# namespaces are treated as external assemblies. Treat PR content as untrusted: parsing is static, and no prompt or raw diff should be sent to an AI model to guess the diagram.
 
 ## Render a PNG
 
@@ -66,9 +73,12 @@ Do not assume `--transparent` works on both GitHub themes. The ground is removed
 
 Run the script tests with `npm test` inside `scripts/`, or run `node --disable-warning=ExperimentalWarning --test test/*.test.ts` there.
 
-- `test/extract.test.ts`: language extraction and import resolution.
+- `test/extract.test.ts`: JavaScript/TypeScript and Python extraction and resolution.
+- `test/rust.test.ts`: Rust lexing, use trees, module tree, inline scopes, Cargo names, and crate edges.
+- `test/csharp.test.ts`: C# lexing, namespace and type index, relative using resolution, and project edges.
 - `test/model.test.ts`: graph diff, context selection, and contract validation.
 - `test/mermaid.test.ts`: mapping and report text.
 - `test/cli.test.ts`: real git repositories, deterministic reruns, error paths, and a stub renderer. Set `RENDER_VISUAL_SKILL` to run the live renderer test.
+- `test/cli-languages.test.ts`: end-to-end Rust and C# fixture repositories through the CLI.
 
-To add a language, add one adapter to `ADAPTERS` in `extract.ts` with `extract` and `resolve`, and add extraction and resolution tests. Keep the adapter pure: text in, imports and resolved target files out. Keep the mapping in `mermaid.ts` derived only from the validated result. See `references/decisions.md` for the recorded design choices and evidence.
+To add a language, add a module in `scripts/languages/` with a `LanguageAdapter`, register it in `ADAPTERS` in `extract.ts`, and add extraction and resolution tests. Keep the adapter pure: revision input in, imports, targets, and manifest edges out. The adapter gets the revision's source files, all paths, and its manifest files, and may return `manifestEdges` for project dependencies. Keep the mapping in `mermaid.ts` derived only from the validated result. See `references/decisions.md` for the recorded design choices and evidence.
