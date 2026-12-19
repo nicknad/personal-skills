@@ -10,6 +10,7 @@ import type {
   AnalyzerInput,
   LanguageAdapter,
   LanguageAnalyzer,
+  ManifestEdge,
   RawImport,
   Resolution,
 } from "../language.ts";
@@ -463,21 +464,167 @@ interface FileContext {
 
 const moduleKey = (segments: string[]): string => segments.join("::");
 
-const parseCargoPackageName = (text: string): string | undefined => {
-  let section = "";
-  for (const rawLine of text.split(/\r?\n/)) {
-    const line = rawLine.trim();
-    if (!line || line.startsWith("#")) continue;
-    const header = /^\[([^\]]+)\]/.exec(line);
-    if (header) {
-      section = header[1].trim();
+interface CargoDep {
+  key: string;
+  path?: string;
+  workspace: boolean;
+  line: number;
+}
+
+interface CargoManifest {
+  path: string;
+  dir: string;
+  packageName?: string;
+  isWorkspace: boolean;
+  workspaceDeps: Map<string, { path: string; line: number }>;
+  deps: CargoDep[];
+}
+
+const stripTomlComment = (raw: string): string => {
+  let quote: string | undefined;
+  for (let i = 0; i < raw.length; i++) {
+    const c = raw[i];
+    if (quote) {
+      if (c === "\\" && quote === '"') {
+        i++;
+        continue;
+      }
+      if (c === quote) quote = undefined;
+    } else if (c === '"' || c === "'") {
+      quote = c;
+    } else if (c === "#") {
+      return raw.slice(0, i);
+    }
+  }
+  return raw;
+};
+
+const firstEquals = (line: string): number => {
+  let quote: string | undefined;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (quote) {
+      if (c === "\\" && quote === '"') {
+        i++;
+        continue;
+      }
+      if (c === quote) quote = undefined;
+    } else if (c === '"' || c === "'") {
+      quote = c;
+    } else if (c === "=") {
+      return i;
+    }
+  }
+  return -1;
+};
+
+const cleanTomlKey = (key: string): string => key.trim().replace(/^["']|["']$/g, "");
+
+const tomlString = (value: string): string | undefined => {
+  const match = /^\s*(?:"([^"]*)"|'([^']*)')/.exec(value);
+  return match ? (match[1] ?? match[2]) : undefined;
+};
+
+const tomlPath = (value: string): string | undefined => {
+  const match = /\bpath\s*=\s*(?:"([^"]+)"|'([^']+)')/.exec(value);
+  return match ? (match[1] ?? match[2]) : undefined;
+};
+
+const isDependencyTable = (name: string): boolean =>
+  name === "dependencies" ||
+  name === "dev-dependencies" ||
+  name === "build-dependencies" ||
+  name.endsWith(".dependencies") ||
+  name.endsWith(".dev-dependencies") ||
+  name.endsWith(".build-dependencies");
+
+const parseCargoManifest = (manifestPath: string, text: string): CargoManifest => {
+  const rawDir = posix.dirname(manifestPath);
+  const manifest: CargoManifest = {
+    path: manifestPath,
+    dir: rawDir === "." ? "" : rawDir,
+    isWorkspace: false,
+    workspaceDeps: new Map(),
+    deps: [],
+  };
+  type Section = "none" | "package" | "workspace.dependencies" | "deps" | "subdep" | "other";
+  let section: Section = "none";
+  let subdep: CargoDep | undefined;
+  const lines = text.split(/\r?\n/);
+
+  for (let index = 0; index < lines.length; index++) {
+    const raw = stripTomlComment(lines[index]).trim();
+    const line = index + 1;
+    if (!raw) continue;
+    if (raw.startsWith("[") && raw.endsWith("]")) {
+      const header = raw.slice(1, -1).trim();
+      subdep = undefined;
+      if (header === "workspace") {
+        manifest.isWorkspace = true;
+        section = "other";
+        continue;
+      }
+      if (header === "package") {
+        section = "package";
+        continue;
+      }
+      if (header === "workspace.dependencies") {
+        section = "workspace.dependencies";
+        continue;
+      }
+      if (isDependencyTable(header)) {
+        section = "deps";
+        continue;
+      }
+      const dot = header.lastIndexOf(".");
+      if (dot > 0) {
+        const prefix = header.slice(0, dot);
+        const key = cleanTomlKey(header.slice(dot + 1));
+        if (isDependencyTable(prefix) && !prefix.startsWith("workspace.dependencies")) {
+          subdep = { key, workspace: false, line };
+          manifest.deps.push(subdep);
+          section = "subdep";
+          continue;
+        }
+      }
+      section = "other";
       continue;
     }
-    if (section !== "package") continue;
-    const name = /^name\s*=\s*["']([^"']+)["']/.exec(line);
-    if (name) return name[1];
+    const equals = firstEquals(raw);
+    if (equals < 0) continue;
+    const key = cleanTomlKey(raw.slice(0, equals));
+    const value = raw.slice(equals + 1).trim();
+    if (section === "package") {
+      if (key === "name") {
+        const name = tomlString(value);
+        if (name) manifest.packageName = name;
+      }
+    } else if (section === "workspace.dependencies") {
+      const path = tomlPath(value);
+      if (path) manifest.workspaceDeps.set(key, { path, line });
+    } else if (section === "deps") {
+      const path = tomlPath(value);
+      const workspace = /\bworkspace\s*=\s*true\b/.test(value);
+      if (path || workspace) manifest.deps.push({ key, path, workspace, line });
+    } else if (section === "subdep" && subdep) {
+      if (key === "path") {
+        const path = tomlString(value);
+        if (path) {
+          subdep.path = path;
+          subdep.line = line;
+        }
+      } else if (key === "workspace" && value === "true") {
+        subdep.workspace = true;
+        subdep.line = line;
+      }
+    }
   }
-  return undefined;
+  return manifest;
+};
+
+const dependencyDir = (base: string, relativePath: string): string => {
+  const normalized = posix.normalize(posix.join(base || ".", relativePath.replaceAll("\\", "/")));
+  return normalized === "." ? "" : normalized;
 };
 
 const normalizeCrateName = (name: string): string => name.replaceAll("-", "_");
@@ -547,12 +694,14 @@ const buildAnalyzer = (input: AnalyzerInput): LanguageAnalyzer => {
     if (!crateByName.has(key)) crateByName.set(key, unit);
   };
 
-  const packageDirs = new Map<string, string | undefined>();
+  const cargoManifests = new Map<string, CargoManifest>();
   for (const [manifestPath, text] of [...input.manifests.entries()].sort(([a], [b]) => byText(a, b))) {
     if (posix.basename(manifestPath) !== "Cargo.toml") continue;
-    const dir = posix.dirname(manifestPath);
-    packageDirs.set(dir === "." ? "" : dir, parseCargoPackageName(text));
+    cargoManifests.set(manifestPath, parseCargoManifest(manifestPath, text));
   }
+  const packageDirs = new Map<string, string | undefined>();
+  for (const manifest of cargoManifests.values()) packageDirs.set(manifest.dir, manifest.packageName);
+  const packageRoots = new Map<string, string>();
 
   for (const [dir, packageName] of [...packageDirs.entries()].sort(([a], [b]) => byText(a, b))) {
     const prefix = dir ? `${dir}/` : "";
@@ -563,10 +712,14 @@ const buildAnalyzer = (input: AnalyzerInput): LanguageAnalyzer => {
     if (input.files.has(libRoot)) {
       const unit = buildUnit(libRoot, name);
       registerName(name, unit);
+      packageRoots.set(dir, libRoot);
     }
     if (input.files.has(mainRoot) && !fileContext.has(mainRoot)) {
       const unit = buildUnit(mainRoot, name);
-      if (!input.files.has(libRoot)) registerName(name, unit);
+      if (!input.files.has(libRoot)) {
+        registerName(name, unit);
+        packageRoots.set(dir, mainRoot);
+      }
     }
   }
 
@@ -580,12 +733,67 @@ const buildAnalyzer = (input: AnalyzerInput): LanguageAnalyzer => {
       const name = pkgDir === "." ? undefined : posix.basename(pkgDir);
       const unit = buildUnit(file, name);
       if (name) registerName(name, unit);
+      const key = pkgDir === "." ? "" : pkgDir;
+      if (!packageRoots.has(key)) packageRoots.set(key, file);
     }
   }
   for (const file of sortedFiles) {
     if (fileContext.has(file)) continue;
     buildUnit(file, undefined);
   }
+
+  const findWorkspaceManifest = (dir: string): CargoManifest | undefined => {
+    let current = dir;
+    while (true) {
+      const path = current ? `${current}/Cargo.toml` : "Cargo.toml";
+      const manifest = cargoManifests.get(path);
+      if (manifest?.isWorkspace) return manifest;
+      if (!current) return undefined;
+      const parent = posix.dirname(current);
+      current = parent === "." ? "" : parent;
+    }
+  };
+
+  const manifestEdges: ManifestEdge[] = [];
+  for (const manifest of [...cargoManifests.values()].sort((a, b) => byText(a.path, b.path))) {
+    for (const dep of manifest.deps) {
+      let targetDir: string | undefined;
+      if (dep.path) {
+        targetDir = dependencyDir(manifest.dir, dep.path);
+      } else if (dep.workspace) {
+        const workspace = findWorkspaceManifest(manifest.dir);
+        const workspaceDep = workspace?.workspaceDeps.get(dep.key);
+        if (workspace && workspaceDep) {
+          targetDir = dependencyDir(workspace.dir, workspaceDep.path);
+        }
+      }
+      if (targetDir === undefined) continue;
+      const prefix = targetDir ? `${targetDir}/` : "";
+      const targetRoot =
+        packageRoots.get(targetDir) ??
+        (input.files.has(`${prefix}src/lib.rs`)
+          ? `${prefix}src/lib.rs`
+          : input.files.has(`${prefix}src/main.rs`)
+            ? `${prefix}src/main.rs`
+            : undefined);
+      if (!targetRoot) continue;
+      const targetManifest = cargoManifests.get(`${prefix}Cargo.toml`);
+      manifestEdges.push({
+        file: manifest.path,
+        line: dep.line,
+        specifier: dep.key,
+        targetFile: targetManifest?.path ?? targetRoot,
+        kind: "crate",
+      });
+    }
+  }
+  manifestEdges.sort(
+    (a, b) =>
+      byText(a.file, b.file) ||
+      a.line - b.line ||
+      byText(a.specifier, b.specifier) ||
+      byText(a.targetFile, b.targetFile),
+  );
 
   const deepestTarget = (unit: CrateUnit, segments: string[]): string | undefined => {
     if (!segments.length) return unit.modules.get("");
@@ -597,6 +805,7 @@ const buildAnalyzer = (input: AnalyzerInput): LanguageAnalyzer => {
 
   return {
     extract: (filePath) => parsedByFile.get(filePath)?.imports ?? [],
+    manifestEdges: () => manifestEdges,
     resolve: (fromFile, raw) => {
       const context = fileContext.get(fromFile);
       if (!context) return { status: "external" };

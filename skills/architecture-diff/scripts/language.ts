@@ -23,6 +23,14 @@ export type Resolution =
   | { status: "external" }
   | { status: "unresolved" };
 
+export interface ManifestEdge {
+  file: string;
+  line: number;
+  specifier: string;
+  targetFile: string;
+  kind: "crate" | "project";
+}
+
 export interface AnalyzerInput {
   // Supported source files for this adapter: repo-relative path -> text.
   files: ReadonlyMap<string, string>;
@@ -35,6 +43,7 @@ export interface AnalyzerInput {
 export interface LanguageAnalyzer {
   extract(filePath: string, text: string): RawImport[];
   resolve(filePath: string, raw: RawImport): Resolution;
+  manifestEdges?(): ManifestEdge[];
 }
 
 export interface LanguageAdapter {

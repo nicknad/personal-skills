@@ -170,6 +170,65 @@ test("resolves workspace crates from Cargo.toml package names and path modules",
   ]);
 });
 
+test("emits crate edges from inline, subtable, and workspace Cargo dependencies", () => {
+  const manifests = {
+    "Cargo.toml": [
+      "[workspace]",
+      'members = ["crates/core", "crates/util", "crates/app"]',
+      "",
+      "[workspace.dependencies]",
+      'shared-util = { path = "crates/util" }',
+    ].join("\n"),
+    "crates/core/Cargo.toml": [
+      "[package]",
+      'name = "acme-core"',
+      "",
+      "[dependencies.helper]",
+      'path = "../util"',
+    ].join("\n"),
+    "crates/util/Cargo.toml": '[package]\nname = "shared-util"\n',
+    "crates/app/Cargo.toml": [
+      "[package]",
+      'name = "acme-app"',
+      "",
+      "[dependencies]",
+      'acme-core = { path = "../core" }',
+      "shared-util = { workspace = true }",
+      '# ignored = { path = "../core" }',
+      'serde = "1"',
+    ].join("\n"),
+  };
+  const files = {
+    "crates/app/src/main.rs": "fn main() {}\n",
+    "crates/core/src/lib.rs": "pub fn core() {}\n",
+    "crates/util/src/lib.rs": "pub fn util() {}\n",
+  };
+  const analyzer = analyzerOf(files, manifests);
+  assert.deepEqual(analyzer.manifestEdges?.(), [
+    {
+      file: "crates/app/Cargo.toml",
+      line: 5,
+      specifier: "acme-core",
+      targetFile: "crates/core/Cargo.toml",
+      kind: "crate",
+    },
+    {
+      file: "crates/app/Cargo.toml",
+      line: 6,
+      specifier: "shared-util",
+      targetFile: "crates/util/Cargo.toml",
+      kind: "crate",
+    },
+    {
+      file: "crates/core/Cargo.toml",
+      line: 5,
+      specifier: "helper",
+      targetFile: "crates/util/Cargo.toml",
+      kind: "crate",
+    },
+  ]);
+});
+
 test("links #[path] modules and resolves their imports", () => {
   const files = {
     "src/lib.rs": 'mod models;\n#[path = "custom/extra.rs"]\nmod extra;\n',

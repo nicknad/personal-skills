@@ -3,12 +3,13 @@ import { test } from "node:test";
 import type { Resolution } from "../extract.ts";
 import { csharpAdapter, parseCsharpFile } from "../languages/csharp.ts";
 
-const analyzerOf = (files: Record<string, string>) => {
+const analyzerOf = (files: Record<string, string>, manifests: Record<string, string> = {}) => {
   const filesMap = new Map(Object.entries(files));
+  const manifestMap = new Map(Object.entries(manifests));
   return csharpAdapter.createAnalyzer({
     files: filesMap,
-    paths: new Set(filesMap.keys()),
-    manifests: new Map(),
+    paths: new Set([...filesMap.keys(), ...manifestMap.keys()]),
+    manifests: manifestMap,
   });
 };
 
@@ -110,6 +111,45 @@ test("resolves namespace, static type, alias, and nested type using directives",
   assert.deepEqual(targetsOf(analyzer.resolve("src/Billing/GlobalUsings.cs", global[0])), [
     "src/Billing/Invoice.cs",
     "src/Billing/Partial.cs",
+  ]);
+});
+
+test("emits project edges from csproj ProjectReference items and ignores comments and MSBuild properties", () => {
+  const manifests = {
+    "src/App/App.csproj": [
+      '<Project Sdk="Microsoft.NET.Sdk">',
+      "  <ItemGroup>",
+      '    <!-- <ProjectReference Include="..\\Deleted\\Deleted.csproj" /> -->',
+      '    <ProjectReference Include="..\\Core\\Core.csproj" />',
+      '    <ProjectReference Include="../Util/Util.csproj"></ProjectReference>',
+      '    <ProjectReference Include="$(Generated)Missing.csproj" />',
+      "  </ItemGroup>",
+      "</Project>",
+    ].join("\n"),
+    "src/Core/Core.csproj": '<Project Sdk="Microsoft.NET.Sdk" />\n',
+    "src/Util/Util.csproj": '<Project Sdk="Microsoft.NET.Sdk" />\n',
+  };
+  const files = {
+    "src/App/Program.cs": "namespace App; class Program {}\n",
+    "src/Core/Core.cs": "namespace Core; class Logic {}\n",
+    "src/Util/Util.cs": "namespace Util; class Helpers {}\n",
+  };
+  const analyzer = analyzerOf(files, manifests);
+  assert.deepEqual(analyzer.manifestEdges?.(), [
+    {
+      file: "src/App/App.csproj",
+      line: 4,
+      specifier: "..\\Core\\Core.csproj",
+      targetFile: "src/Core/Core.csproj",
+      kind: "project",
+    },
+    {
+      file: "src/App/App.csproj",
+      line: 5,
+      specifier: "../Util/Util.csproj",
+      targetFile: "src/Util/Util.csproj",
+      kind: "project",
+    },
   ]);
 });
 

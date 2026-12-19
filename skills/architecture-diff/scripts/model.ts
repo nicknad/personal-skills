@@ -7,7 +7,8 @@
 
 export const FORMAT_VERSION = 1 as const;
 export const EDGE_KIND = "import" as const;
-export type EdgeKind = typeof EDGE_KIND;
+export const EDGE_KINDS = ["import", "crate", "project"] as const;
+export type EdgeKind = (typeof EDGE_KINDS)[number];
 
 export type ChangeStatus = "added" | "modified" | "removed";
 export type NodeStatus = ChangeStatus | "unchanged";
@@ -564,7 +565,7 @@ export const validateResult = (value: unknown): ArchitectureDiffResult => {
     const path = `$.edges[${i}]`;
     const edge = object(path, entry);
     const status = oneOf(`${path}.status`, edge.status, ["added", "modified", "removed"] as const);
-    const kind = oneOf(`${path}.kind`, edge.kind, [EDGE_KIND] as const);
+    const kind = oneOf(`${path}.kind`, edge.kind, EDGE_KINDS);
     const from = string(`${path}.from`, edge.from);
     const to = string(`${path}.to`, edge.to);
     if (from === to) fail(path, "self edges are not drawn");

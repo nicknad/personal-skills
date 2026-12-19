@@ -5,10 +5,12 @@
 // `using A = N.T;` resolve through those indexes. Unknown targets are treated
 // as external assemblies because their source is not in the repository.
 
+import { posix } from "node:path";
 import type {
   AnalyzerInput,
   LanguageAdapter,
   LanguageAnalyzer,
+  ManifestEdge,
   RawImport,
   Resolution,
 } from "../language.ts";
@@ -392,6 +394,33 @@ export const parseCsharpFile = (text: string): ParsedCsharp => {
   return { imports, types };
 };
 
+interface ProjectReference {
+  include: string;
+  line: number;
+}
+
+const parseProjectReferences = (text: string): ProjectReference[] => {
+  const chars = text.split("");
+  for (const comment of text.matchAll(/<!--[\s\S]*?-->/g)) {
+    const start = comment.index ?? 0;
+    for (let i = start; i < start + comment[0].length; i++) {
+      if (chars[i] !== "\n" && chars[i] !== "\r") chars[i] = " ";
+    }
+  }
+  const masked = chars.join("");
+  const refs: ProjectReference[] = [];
+  for (const tag of masked.matchAll(/<ProjectReference\b([^>]*)>/g)) {
+    const attrs = tag[1];
+    const include = /\bInclude\s*=\s*(?:"([^"]+)"|'([^']+)')/.exec(attrs);
+    if (!include) continue;
+    const value = (include[1] ?? include[2]).trim();
+    if (!value || value.includes("$(")) continue;
+    const line = masked.slice(0, tag.index ?? 0).split(/\r?\n/).length;
+    refs.push({ include: value, line });
+  }
+  return refs;
+};
+
 const buildAnalyzer = (input: AnalyzerInput): LanguageAnalyzer => {
   const parsedByFile = new Map<string, ParsedCsharp>();
   const namespaceIndex = new Map<string, Set<string>>();
@@ -411,10 +440,39 @@ const buildAnalyzer = (input: AnalyzerInput): LanguageAnalyzer => {
     }
   }
 
+  const projectManifests = [...input.manifests.keys()]
+    .filter((file) => posix.extname(file).toLowerCase() === ".csproj")
+    .sort(byText);
+  const projectSet = new Set(projectManifests);
+  const manifestEdges: ManifestEdge[] = [];
+  for (const manifest of projectManifests) {
+    const dir = posix.dirname(manifest);
+    for (const reference of parseProjectReferences(input.manifests.get(manifest)!)) {
+      const include = reference.include.replaceAll("\\", "/");
+      const target = posix.normalize(posix.join(dir, include));
+      if (!projectSet.has(target)) continue;
+      manifestEdges.push({
+        file: manifest,
+        line: reference.line,
+        specifier: reference.include,
+        targetFile: target,
+        kind: "project",
+      });
+    }
+  }
+  manifestEdges.sort(
+    (a, b) =>
+      byText(a.file, b.file) ||
+      a.line - b.line ||
+      byText(a.specifier, b.specifier) ||
+      byText(a.targetFile, b.targetFile),
+  );
+
   const filesOf = (set: Set<string> | undefined): string[] => (set ? [...set].sort(byText) : []);
 
   return {
     extract: (filePath) => parsedByFile.get(filePath)?.imports ?? [],
+    manifestEdges: () => manifestEdges,
     resolve: (_fromFile, raw): Resolution => {
       let targets: string[];
       if (raw.mode === "type") {
@@ -437,5 +495,6 @@ const buildAnalyzer = (input: AnalyzerInput): LanguageAnalyzer => {
 export const csharpAdapter: LanguageAdapter = {
   id: "csharp",
   extensions: [".cs"],
+  manifests: (filePath) => posix.extname(filePath).toLowerCase() === ".csproj",
   createAnalyzer: buildAnalyzer,
 };

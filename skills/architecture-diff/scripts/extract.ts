@@ -27,6 +27,7 @@ export type {
   AnalyzerInput,
   LanguageAdapter,
   LanguageAnalyzer,
+  ManifestEdge,
   RawImport,
   Resolution,
 } from "./language.ts";
@@ -291,6 +292,17 @@ export const buildSnapshot = (
   }
 
   const evidence = new Map<string, GraphEdge>();
+  const addSite = (kind: GraphEdge["kind"], from: string, to: string, site: GraphEdge["sites"][number]) => {
+    if (to === from) return;
+    const key = `${kind}\0${from}\0${to}`;
+    let edge = evidence.get(key);
+    if (!edge) {
+      edge = { kind, from, to, sites: [] };
+      evidence.set(key, edge);
+    }
+    edge.sites.push(site);
+  };
+
   for (const [filePath, { text }] of files) {
     const adapter = adapterFor(filePath);
     if (!adapter) continue;
@@ -308,16 +320,20 @@ export const buildSnapshot = (
         continue;
       }
       for (const targetFile of resolution.targets) {
-        const to = componentIdOf(targetFile, options.depth);
-        if (to === from) continue;
-        const key = `${from}\0${to}`;
-        let edge = evidence.get(key);
-        if (!edge) {
-          edge = { kind: EDGE_KIND, from, to, sites: [] };
-          evidence.set(key, edge);
-        }
-        edge.sites.push({ file: filePath, line: raw.line, specifier: raw.specifier });
+        addSite(EDGE_KIND, from, componentIdOf(targetFile, options.depth), {
+          file: filePath,
+          line: raw.line,
+          specifier: raw.specifier,
+        });
       }
+    }
+  }
+
+  for (const analyzer of analyzers.values()) {
+    for (const edge of analyzer.manifestEdges?.() ?? []) {
+      const from = componentIdOf(edge.file, options.depth);
+      const to = componentIdOf(edge.targetFile, options.depth);
+      addSite(edge.kind, from, to, { file: edge.file, line: edge.line, specifier: edge.specifier });
     }
   }
 
@@ -330,7 +346,7 @@ export const buildSnapshot = (
 
   const edges: GraphEdge[] = [...evidence.values()]
     .map((edge) => ({ ...edge, sites: sortedSites(edge.sites) }))
-    .sort((a, b) => byText(a.from, b.from) || byText(a.to, b.to));
+    .sort((a, b) => byText(a.from, b.from) || byText(a.to, b.to) || byText(a.kind, b.kind));
 
   return { revision, tree, graph: { components, edges }, stats };
 };
