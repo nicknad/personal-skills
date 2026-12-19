@@ -1,9 +1,22 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ADAPTERS, componentIdOf, maskPython } from "../extract.ts";
+import { ADAPTERS, componentIdOf, type LanguageAdapter, type Resolution } from "../extract.ts";
+import { maskPython } from "../languages/python.ts";
 
 const js = ADAPTERS.find((adapter) => adapter.id === "js")!;
 const python = ADAPTERS.find((adapter) => adapter.id === "python")!;
+
+const analyzerOf = (adapter: LanguageAdapter, files: string[]) =>
+  adapter.createAnalyzer({
+    files: new Map(files.map((file) => [file, ""])),
+    paths: new Set(files),
+    manifests: new Map(),
+  });
+
+const targetsOf = (resolution: Resolution, message = "expected resolved imports"): string[] => {
+  assert.equal(resolution.status, "resolved", message);
+  return resolution.status === "resolved" ? resolution.targets : [];
+};
 
 test("extracts JS/TS imports and ignores comments, strings, templates, and regexes", () => {
   const code = [
@@ -23,7 +36,8 @@ test("extracts JS/TS imports and ignores comments, strings, templates, and regex
     "export { a }",
     "const later = 1;",
   ].join("\n");
-  const imports = js.extract(code).map(({ specifier, line }) => ({ specifier, line }));
+  const analyzer = analyzerOf(js, ["src/file.ts"]);
+  const imports = analyzer.extract("src/file.ts", code).map(({ specifier, line }) => ({ specifier, line }));
   assert.deepEqual(imports, [
     { specifier: "./a", line: 2 },
     { specifier: "../types", line: 3 },
@@ -37,20 +51,21 @@ test("extracts JS/TS imports and ignores comments, strings, templates, and regex
 });
 
 test("resolves relative JS/TS imports across extensions and index files", () => {
-  const files = new Set([
+  const files = [
     "src/api/a.ts",
     "src/core/index.ts",
     "src/core/b.tsx",
     "src/legacy/old.js",
-  ]);
+  ];
+  const analyzer = analyzerOf(js, files);
   const resolve = (specifier: string, from = "src/api/a.ts") =>
-    js.resolve(from, { specifier, line: 1 }, files);
-  assert.deepEqual(resolve("../core"), ["src/core/index.ts"]);
-  assert.deepEqual(resolve("../core/b.js"), ["src/core/b.tsx"]);
-  assert.deepEqual(resolve("../legacy/old"), ["src/legacy/old.js"]);
-  assert.deepEqual(resolve("react"), []);
-  assert.deepEqual(resolve("../../outside"), []);
-  assert.deepEqual(resolve("./a.ts"), ["src/api/a.ts"]);
+    analyzer.resolve(from, { specifier, line: 1 });
+  assert.deepEqual(targetsOf(resolve("../core")), ["src/core/index.ts"]);
+  assert.deepEqual(targetsOf(resolve("../core/b.js")), ["src/core/b.tsx"]);
+  assert.deepEqual(targetsOf(resolve("../legacy/old")), ["src/legacy/old.js"]);
+  assert.deepEqual(resolve("react"), { status: "external" });
+  assert.deepEqual(resolve("../../outside"), { status: "unresolved" });
+  assert.deepEqual(targetsOf(resolve("./a.ts")), ["src/api/a.ts"]);
 });
 
 test("extracts Python import forms and ignores comments and strings", () => {
@@ -70,7 +85,10 @@ test("extracts Python import forms and ignores comments and strings", () => {
     'x = "import nope2"',
   ].join("\n");
   assert.ok(!maskPython(code).includes("fake"));
-  const imports = python.extract(code).map(({ specifier, line, names }) => ({ specifier, line, names }));
+  const analyzer = analyzerOf(python, ["pkg/app.py"]);
+  const imports = analyzer
+    .extract("pkg/app.py", code)
+    .map(({ specifier, line, names }) => ({ specifier, line, names }));
   assert.deepEqual(imports, [
     { specifier: "os", line: 2, names: undefined },
     { specifier: "a.b", line: 2, names: undefined },
@@ -81,7 +99,7 @@ test("extracts Python import forms and ignores comments and strings", () => {
 });
 
 test("resolves Python relative and repo-root absolute imports", () => {
-  const files = new Set([
+  const files = [
     "pkg/__init__.py",
     "pkg/mod.py",
     "pkg/sub/__init__.py",
@@ -89,21 +107,23 @@ test("resolves Python relative and repo-root absolute imports", () => {
     "pkg/sub/two.py",
     "pkg/sub/caller.py",
     "src/app.py",
-  ]);
+  ];
+  const analyzer = analyzerOf(python, files);
   const resolve = (from: string, raw: { specifier: string; line: number; names?: string[] }) =>
-    python.resolve(from, raw, files);
-  assert.deepEqual(resolve("pkg/sub/caller.py", { specifier: ".", line: 1, names: ["one", "two"] }), [
+    analyzer.resolve(from, raw);
+  assert.deepEqual(targetsOf(resolve("pkg/sub/caller.py", { specifier: ".", line: 1, names: ["one", "two"] })), [
     "pkg/sub/one.py",
     "pkg/sub/two.py",
   ]);
-  assert.deepEqual(resolve("pkg/sub/caller.py", { specifier: "..mod", line: 1, names: ["thing"] }), [
+  assert.deepEqual(targetsOf(resolve("pkg/sub/caller.py", { specifier: "..mod", line: 1, names: ["thing"] })), [
     "pkg/mod.py",
   ]);
-  assert.deepEqual(resolve("pkg/sub/caller.py", { specifier: "pkg.mod", line: 1, names: ["x"] }), [
+  assert.deepEqual(targetsOf(resolve("pkg/sub/caller.py", { specifier: "pkg.mod", line: 1, names: ["x"] })), [
     "pkg/mod.py",
   ]);
-  assert.deepEqual(resolve("pkg/sub/caller.py", { specifier: "os", line: 1 }), []);
-  assert.deepEqual(resolve("pkg/sub/caller.py", { specifier: ".", line: 1, names: [] }), [
+  assert.deepEqual(resolve("pkg/sub/caller.py", { specifier: "os", line: 1 }), { status: "external" });
+  assert.deepEqual(resolve("pkg/sub/caller.py", { specifier: ".missing", line: 1 }), { status: "unresolved" });
+  assert.deepEqual(targetsOf(resolve("pkg/sub/caller.py", { specifier: ".", line: 1, names: [] })), [
     "pkg/sub/__init__.py",
   ]);
 });

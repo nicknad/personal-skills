@@ -14,453 +14,22 @@ import {
   type Graph,
   type GraphComponent,
   type GraphEdge,
-  type ImportSite,
   type RevisionInfo,
   type SnapshotStats,
 } from "./model.ts";
+import type { LanguageAdapter, LanguageAnalyzer } from "./language.ts";
+import { jsAdapter } from "./languages/js.ts";
+import { pythonAdapter } from "./languages/python.ts";
 
-export interface RawImport {
-  specifier: string;
-  line: number;
-  names?: string[];
-}
+export type {
+  AnalyzerInput,
+  LanguageAdapter,
+  LanguageAnalyzer,
+  RawImport,
+  Resolution,
+} from "./language.ts";
 
-export interface LanguageAdapter {
-  id: string;
-  extensions: string[];
-  extract(text: string): RawImport[];
-  resolve(fromFile: string, raw: RawImport, files: ReadonlySet<string>): string[];
-}
-
-const JS_EXTENSIONS = [".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"];
-const TS_FOR_JS: Record<string, string[]> = {
-  ".js": [".ts", ".tsx", ".js", ".jsx"],
-  ".jsx": [".tsx", ".ts", ".jsx", ".js"],
-  ".mjs": [".mts", ".mjs"],
-  ".cjs": [".cts", ".cjs"],
-};
-
-type TokenType = "ident" | "string" | "punct" | "template";
-interface Token {
-  type: TokenType;
-  value: string;
-  line: number;
-}
-
-const REGEX_PREV_KEYWORDS = new Set([
-  "return", "typeof", "case", "in", "of", "delete", "void", "throw", "new",
-  "do", "else", "yield", "await", "instanceof",
-]);
-const REGEX_PREV_PUNCT = new Set([
-  "(", ",", "=", ":", "[", "!", "&", "|", "?", "{", "}", ";", "+", "-", "*", "%", "<", "~", "^",
-]);
-
-export const lexJs = (text: string): Token[] => {
-  const tokens: Token[] = [];
-  let i = 0;
-  let line = 1;
-  const isIdentStart = (c: string) => /[A-Za-z_$]/.test(c);
-  const isIdentPart = (c: string) => /[\w$]/.test(c);
-
-  while (i < text.length) {
-    const ch = text[i];
-    if (ch === "\n") {
-      line++;
-      i++;
-      continue;
-    }
-    if (/\s/.test(ch)) {
-      i++;
-      continue;
-    }
-    if (ch === "/" && text[i + 1] === "/") {
-      i += 2;
-      while (i < text.length && text[i] !== "\n") i++;
-      continue;
-    }
-    if (ch === "/" && text[i + 1] === "*") {
-      i += 2;
-      while (i < text.length && !(text[i] === "*" && text[i + 1] === "/")) {
-        if (text[i] === "\n") line++;
-        i++;
-      }
-      i += 2;
-      continue;
-    }
-    if (ch === "'" || ch === '"') {
-      const startLine = line;
-      const quote = ch;
-      i++;
-      let value = "";
-      while (i < text.length && text[i] !== quote) {
-        if (text[i] === "\\") {
-          i++;
-          if (i < text.length) {
-            if (text[i] === "\n") line++;
-            value += text[i];
-            i++;
-          }
-        } else {
-          if (text[i] === "\n") line++;
-          value += text[i];
-          i++;
-        }
-      }
-      if (i < text.length && text[i] === quote) i++;
-      tokens.push({ type: "string", value, line: startLine });
-      continue;
-    }
-    if (ch === "`") {
-      const startLine = line;
-      i++;
-      let depth = 0;
-      while (i < text.length) {
-        const c = text[i];
-        if (c === "\\") {
-          if (text[i + 1] === "\n") line++;
-          i += 2;
-          continue;
-        }
-        if (c === "\n") {
-          line++;
-          i++;
-          continue;
-        }
-        if (depth === 0 && c === "`") {
-          i++;
-          break;
-        }
-        if (c === "$" && text[i + 1] === "{") {
-          depth++;
-          i += 2;
-          continue;
-        }
-        if (depth > 0 && c === "{") {
-          depth++;
-          i++;
-          continue;
-        }
-        if (depth > 0 && c === "}") {
-          depth--;
-          i++;
-          continue;
-        }
-        if (depth > 0 && (c === "'" || c === '"')) {
-          const quote = c;
-          i++;
-          while (i < text.length && text[i] !== quote) {
-            if (text[i] === "\\") {
-              if (text[i + 1] === "\n") line++;
-              i += 2;
-              continue;
-            }
-            if (text[i] === "\n") line++;
-            i++;
-          }
-          if (i < text.length) i++;
-          continue;
-        }
-        i++;
-      }
-      tokens.push({ type: "template", value: "", line: startLine });
-      continue;
-    }
-    if (ch === "/") {
-      const prev = tokens[tokens.length - 1];
-      const regexAllowed =
-        !prev ||
-        (prev.type === "punct" && REGEX_PREV_PUNCT.has(prev.value)) ||
-        (prev.type === "ident" && REGEX_PREV_KEYWORDS.has(prev.value));
-      if (regexAllowed) {
-        const startLine = line;
-        i++;
-        let inClass = false;
-        while (i < text.length) {
-          const c = text[i];
-          if (c === "\\") {
-            if (text[i + 1] === "\n") line++;
-            i += 2;
-            continue;
-          }
-          if (c === "\n") {
-            line++;
-            i++;
-            break;
-          }
-          if (c === "[") inClass = true;
-          else if (c === "]") inClass = false;
-          else if (c === "/" && !inClass) {
-            i++;
-            break;
-          }
-          i++;
-        }
-        while (i < text.length && /[a-z]/i.test(text[i])) i++;
-        tokens.push({ type: "punct", value: "/", line: startLine });
-        continue;
-      }
-      tokens.push({ type: "punct", value: "/", line });
-      i++;
-      continue;
-    }
-    if (isIdentStart(ch)) {
-      let j = i + 1;
-      while (j < text.length && isIdentPart(text[j])) j++;
-      tokens.push({ type: "ident", value: text.slice(i, j), line });
-      i = j;
-      continue;
-    }
-    if (/[0-9]/.test(ch)) {
-      let j = i + 1;
-      while (j < text.length && /[\w.]/.test(text[j])) j++;
-      tokens.push({ type: "punct", value: text.slice(i, j), line });
-      i = j;
-      continue;
-    }
-    tokens.push({ type: "punct", value: ch, line });
-    i++;
-  }
-  return tokens;
-};
-
-const extractJs = (text: string): RawImport[] => {
-  const tokens = lexJs(text);
-  const out: RawImport[] = [];
-  const seen = new Set<string>();
-  const add = (specifier: string, line: number) => {
-    const key = `${line}\0${specifier}`;
-    if (seen.has(key)) return;
-    seen.add(key);
-    out.push({ specifier, line });
-  };
-
-  for (let i = 0; i < tokens.length; i++) {
-    const tok = tokens[i];
-    if (tok.type !== "ident") continue;
-
-    if (tok.value === "require") {
-      const open = tokens[i + 1];
-      const arg = tokens[i + 2];
-      const close = tokens[i + 3];
-      if (open?.value === "(" && arg?.type === "string" && (close?.value === ")" || close?.value === ",")) {
-        add(arg.value, arg.line);
-      }
-      continue;
-    }
-
-    if (tok.value === "import") {
-      const next = tokens[i + 1];
-      if (!next || next.value === ".") continue;
-      if (next.value === "(") {
-        const arg = tokens[i + 2];
-        if (arg?.type === "string") add(arg.value, arg.line);
-        continue;
-      }
-      if (next.type === "string") {
-        add(next.value, next.line);
-        continue;
-      }
-      for (let j = i + 1; j < Math.min(tokens.length, i + 200); j++) {
-        const t = tokens[j];
-        if (t.type === "punct" && t.value === ";") break;
-        if (t.type === "ident" && (t.value === "import" || t.value === "export")) break;
-        if (t.type === "ident" && t.value === "from" && tokens[j + 1]?.type === "string") {
-          add(tokens[j + 1].value, tokens[j + 1].line);
-          break;
-        }
-      }
-      continue;
-    }
-
-    if (tok.value === "export") {
-      const next = tokens[i + 1];
-      if (!next) continue;
-      const lookahead = next.type === "ident" && next.value === "type" ? tokens[i + 2] : next;
-      if (!lookahead || !(lookahead.value === "*" || lookahead.value === "{")) continue;
-      for (let j = i + 1; j < Math.min(tokens.length, i + 200); j++) {
-        const t = tokens[j];
-        if (t.type === "punct" && t.value === ";") break;
-        if (t.type === "ident" && (t.value === "import" || t.value === "export")) break;
-        if (t.type === "ident" && t.value === "from" && tokens[j + 1]?.type === "string") {
-          add(tokens[j + 1].value, tokens[j + 1].line);
-          break;
-        }
-        const allowed =
-          t.type === "ident" ||
-          t.type === "string" ||
-          (t.type === "punct" && (t.value === "*" || t.value === "{" || t.value === "}" || t.value === ","));
-        if (!allowed) break;
-      }
-    }
-  }
-  return out;
-};
-
-const resolveJs = (fromFile: string, raw: RawImport, files: ReadonlySet<string>): string[] => {
-  const spec = raw.specifier;
-  if (!spec.startsWith("./") && !spec.startsWith("../") && spec !== "." && spec !== "..") return [];
-  const base = posix.normalize(posix.join(posix.dirname(fromFile), spec));
-  if (base === ".." || base.startsWith("../")) return [];
-
-  const ext = posix.extname(base);
-  const candidates: string[] = [];
-  if (JS_EXTENSIONS.includes(ext)) {
-    const stem = base.slice(0, -ext.length);
-    for (const alt of TS_FOR_JS[ext] ?? [ext]) candidates.push(stem + alt);
-    if (!candidates.includes(base)) candidates.push(base);
-  } else if (ext !== "") {
-    if (files.has(base)) return [base];
-    return [];
-  } else {
-    candidates.push(base);
-    for (const e of JS_EXTENSIONS) candidates.push(base + e);
-    for (const e of JS_EXTENSIONS) candidates.push(posix.join(base, "index" + e));
-  }
-  const target = candidates.find((candidate) => files.has(candidate));
-  return target ? [target] : [];
-};
-
-export const maskPython = (text: string): string => {
-  const chars = text.split("");
-  const blank = (start: number, end: number) => {
-    for (let k = start; k < end; k++) {
-      if (chars[k] !== "\n" && chars[k] !== "\r") chars[k] = " ";
-    }
-  };
-  let i = 0;
-  while (i < text.length) {
-    const c = text[i];
-    if (c === "#") {
-      let j = i;
-      while (j < text.length && text[j] !== "\n") j++;
-      blank(i, j);
-      i = j;
-      continue;
-    }
-    if (c === '"' || c === "'") {
-      const triple = text.slice(i, i + 3) === c.repeat(3);
-      const quote = triple ? c.repeat(3) : c;
-      let j = i + quote.length;
-      while (j < text.length) {
-        if (text[j] === "\\") {
-          j += 2;
-          continue;
-        }
-        if (text.startsWith(quote, j)) {
-          j += quote.length;
-          break;
-        }
-        j++;
-      }
-      blank(i, Math.min(j, text.length));
-      i = Math.min(j, text.length);
-      continue;
-    }
-    i++;
-  }
-  return chars.join("");
-};
-
-const countParen = (text: string, ch: string): number => text.split(ch).length - 1;
-
-const parseImportedNames = (tail: string): string[] => {
-  const cleaned = tail.replace(/[()]/g, " ").replace(/\s+/g, " ").trim();
-  if (!cleaned) return [];
-  return cleaned
-    .split(",")
-    .map((part) => part.trim().split(/\s+as\s+/)[0].trim())
-    .filter((name) => /^[A-Za-z_]\w*$/.test(name));
-};
-
-const extractPython = (text: string): RawImport[] => {
-  const lines = maskPython(text).split(/\r?\n/);
-  const out: RawImport[] = [];
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    const fromMatch = /^\s*from\s+(\.*[A-Za-z_][\w.]*|\.+)\s+import\s+([\s\S]*)$/.exec(line);
-    if (fromMatch) {
-      let j = i;
-      let tail = fromMatch[2];
-      while (countParen(tail, "(") > countParen(tail, ")") && j + 1 < lines.length) {
-        j++;
-        tail += " " + lines[j];
-      }
-      out.push({ specifier: fromMatch[1], line: i + 1, names: parseImportedNames(tail) });
-      i = j;
-      continue;
-    }
-    const importMatch = /^\s*import\s+([\s\S]*)$/.exec(line);
-    if (importMatch) {
-      const tail = importMatch[1].replace(/[()]/g, " ");
-      for (const part of tail.split(",")) {
-        const name = part.trim().split(/\s+/)[0];
-        if (name && /^[A-Za-z_][\w.]*$/.test(name)) {
-          out.push({ specifier: name, line: i + 1 });
-        }
-      }
-    }
-  }
-  return out;
-};
-
-const resolvePython = (fromFile: string, raw: RawImport, files: ReadonlySet<string>): string[] => {
-  const resolvePath = (base: string): string | undefined => {
-    const moduleFile = base ? `${base}.py` : ".py";
-    if (base && files.has(moduleFile)) return moduleFile;
-    const initFile = base ? `${base}/__init__.py` : "__init__.py";
-    if (files.has(initFile)) return initFile;
-    return undefined;
-  };
-  const targets = new Set<string>();
-  const spec = raw.specifier;
-
-  if (spec.startsWith(".")) {
-    const level = spec.length - spec.replace(/^\.+/, "").length;
-    const rest = spec.slice(level).replaceAll(".", "/");
-    let dir = posix.dirname(fromFile);
-    if (dir === ".") dir = "";
-    for (let l = 1; l < level; l++) {
-      dir = posix.dirname(dir || ".");
-      if (dir === ".") dir = "";
-    }
-    if (rest) {
-      const base = [dir, rest].filter(Boolean).join("/");
-      const direct = resolvePath(base);
-      if (direct) targets.add(direct);
-      for (const name of raw.names ?? []) {
-        const sub = resolvePath(`${base}/${name}`);
-        if (sub) targets.add(sub);
-      }
-    } else {
-      let any = false;
-      for (const name of raw.names ?? []) {
-        const target = resolvePath([dir, name].filter(Boolean).join("/"));
-        if (target) {
-          targets.add(target);
-          any = true;
-        }
-      }
-      if (!any) {
-        const pkg = resolvePath(dir);
-        if (pkg) targets.add(pkg);
-      }
-    }
-  } else {
-    const base = spec.replaceAll(".", "/");
-    const direct = resolvePath(base);
-    if (direct) targets.add(direct);
-    for (const name of raw.names ?? []) {
-      const sub = resolvePath(`${base}/${name}`);
-      if (sub) targets.add(sub);
-    }
-  }
-  return [...targets].sort(byText);
-};
-
-export const ADAPTERS: LanguageAdapter[] = [
-  { id: "js", extensions: JS_EXTENSIONS, extract: extractJs, resolve: resolveJs },
-  { id: "python", extensions: [".py"], extract: extractPython, resolve: resolvePython },
-];
+export const ADAPTERS: LanguageAdapter[] = [jsAdapter, pythonAdapter];
 
 export const SUPPORTED_EXTENSIONS = ADAPTERS.flatMap((adapter) => adapter.extensions);
 
@@ -612,6 +181,16 @@ const listTree = (repo: string, tree: string): TreeEntry[] => {
   return entries.sort((a, b) => byText(a.path, b.path));
 };
 
+interface SourceItem {
+  item: TreeEntry;
+  adapter: LanguageAdapter;
+}
+
+interface ManifestItem {
+  item: TreeEntry;
+  adapters: LanguageAdapter[];
+}
+
 export const buildSnapshot = (
   repo: string,
   revision: string,
@@ -626,28 +205,33 @@ export const buildSnapshot = (
     unresolvedImports: 0,
     externalImports: 0,
   };
-  const files = new Map<string, { entry: FileEntry; text: string }>();
+  const sources: SourceItem[] = [];
+  const manifests: ManifestItem[] = [];
+  const allPaths = new Set<string>();
 
-  const candidates: TreeEntry[] = [];
   for (const item of listTree(repo, tree)) {
     if (item.type !== "blob" || (item.mode !== "100644" && item.mode !== "100755")) continue;
-    const ext = posix.extname(item.path).toLowerCase();
-    if (!adapterFor(item.path)) {
+    allPaths.add(item.path);
+    const adapter = adapterFor(item.path);
+    if (adapter) {
+      sources.push({ item, adapter });
+    } else {
+      const ext = posix.extname(item.path).toLowerCase();
       if (UNSUPPORTED_SOURCE_EXTENSIONS.has(ext)) {
         stats.unsupportedLanguages[ext] = (stats.unsupportedLanguages[ext] ?? 0) + 1;
       }
-      continue;
     }
-    candidates.push(item);
+    const matching = ADAPTERS.filter((candidate) => candidate.manifests?.(item.path));
+    if (matching.length) manifests.push({ item, adapters: matching });
   }
-  const uniqueOids = [...new Set(candidates.map((item) => item.oid))].sort(byText);
+
+  const uniqueOids = [...new Set([...sources, ...manifests].map(({ item }) => item.oid))].sort(byText);
   const sizes = blobSizes(repo, uniqueOids);
-  const wanted: string[] = [];
-  for (const oid of uniqueOids) {
-    if ((sizes.get(oid) ?? 0) <= options.maxFileBytes) wanted.push(oid);
-  }
+  const wanted = uniqueOids.filter((oid) => (sizes.get(oid) ?? 0) <= options.maxFileBytes);
   const blobs = blobContents(repo, wanted);
-  for (const item of candidates) {
+
+  const files = new Map<string, { entry: FileEntry; text: string }>();
+  for (const { item } of sources) {
     const bytes = blobs.get(item.oid);
     if (!bytes) {
       stats.skippedLarge++;
@@ -664,7 +248,37 @@ export const buildSnapshot = (
     });
   }
   stats.parsedFiles = files.size;
-  const fileSet = new Set(files.keys());
+
+  const textsByAdapter = new Map<string, Map<string, string>>();
+  const manifestsByAdapter = new Map<string, Map<string, string>>();
+  for (const adapter of ADAPTERS) {
+    textsByAdapter.set(adapter.id, new Map());
+    manifestsByAdapter.set(adapter.id, new Map());
+  }
+  for (const [filePath, { text }] of files) {
+    const adapter = adapterFor(filePath);
+    if (adapter) textsByAdapter.get(adapter.id)!.set(filePath, text);
+  }
+  for (const { item, adapters } of manifests) {
+    const bytes = blobs.get(item.oid);
+    if (!bytes || bytes.includes(0)) continue;
+    const text = bytes.toString("utf8").replace(/^\uFEFF/, "");
+    for (const adapter of adapters) manifestsByAdapter.get(adapter.id)!.set(item.path, text);
+  }
+
+  const analyzers = new Map<string, LanguageAnalyzer>();
+  for (const adapter of ADAPTERS) {
+    const adapterFiles = textsByAdapter.get(adapter.id)!;
+    if (!adapterFiles.size) continue;
+    analyzers.set(
+      adapter.id,
+      adapter.createAnalyzer({
+        files: adapterFiles,
+        paths: allPaths,
+        manifests: manifestsByAdapter.get(adapter.id)!,
+      }),
+    );
+  }
 
   const componentFiles = new Map<string, FileEntry[]>();
   for (const [filePath, { entry }] of files) {
@@ -678,15 +292,20 @@ export const buildSnapshot = (
   for (const [filePath, { text }] of files) {
     const adapter = adapterFor(filePath);
     if (!adapter) continue;
+    const analyzer = analyzers.get(adapter.id);
+    if (!analyzer) continue;
     const from = componentIdOf(filePath, options.depth);
-    for (const raw of adapter.extract(text)) {
-      const targets = adapter.resolve(filePath, raw, fileSet);
-      if (!targets.length) {
-        if (raw.specifier.startsWith(".")) stats.unresolvedImports++;
-        else stats.externalImports++;
+    for (const raw of analyzer.extract(filePath, text)) {
+      const resolution = analyzer.resolve(filePath, raw);
+      if (resolution.status === "external") {
+        stats.externalImports++;
         continue;
       }
-      for (const targetFile of targets) {
+      if (resolution.status === "unresolved" || !resolution.targets.length) {
+        stats.unresolvedImports++;
+        continue;
+      }
+      for (const targetFile of resolution.targets) {
         const to = componentIdOf(targetFile, options.depth);
         if (to === from) continue;
         const key = `${from}\0${to}`;
