@@ -20,6 +20,7 @@ import {
 import type { LanguageAdapter, LanguageAnalyzer } from "./language.ts";
 import { jsAdapter } from "./languages/js.ts";
 import { pythonAdapter } from "./languages/python.ts";
+import { csharpAdapter } from "./languages/csharp.ts";
 import { rustAdapter } from "./languages/rust.ts";
 
 export type {
@@ -30,7 +31,7 @@ export type {
   Resolution,
 } from "./language.ts";
 
-export const ADAPTERS: LanguageAdapter[] = [jsAdapter, pythonAdapter, rustAdapter];
+export const ADAPTERS: LanguageAdapter[] = [jsAdapter, pythonAdapter, rustAdapter, csharpAdapter];
 
 export const SUPPORTED_EXTENSIONS = ADAPTERS.flatMap((adapter) => adapter.extensions);
 
@@ -40,7 +41,7 @@ const adapterFor = (filePath: string): LanguageAdapter | undefined => {
 };
 
 const UNSUPPORTED_SOURCE_EXTENSIONS = new Set([
-  ".cs", ".go", ".java", ".kt", ".kts", ".rb", ".swift", ".php", ".c", ".cc",
+  ".go", ".java", ".kt", ".kts", ".rb", ".swift", ".php", ".c", ".cc",
   ".cpp", ".cxx", ".h", ".hpp", ".scala", ".m", ".mm", ".lua", ".pl", ".r", ".ex",
   ".exs", ".dart", ".vue", ".svelte",
 ]);
