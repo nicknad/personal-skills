@@ -1,7 +1,458 @@
 {
-  "generatedAt": "2026-12-15T03:54:29.321Z",
-  "skillCount": 38,
+  "generatedAt": "2026-12-19T04:50:10.153Z",
+  "skillCount": 39,
   "skills": [
+    {
+      "skill": "architecture-diff",
+      "label": {
+        "skill": "architecture-diff",
+        "layer": "explanation",
+        "job": "Draw an evidence-backed architecture diff between two git revisions.",
+        "audience": "agent",
+        "voice": "imperative"
+      },
+      "name": "architecture-diff",
+      "description": "Draw an evidence-backed architecture diff between two git revisions. Use for @architecture-diff or an architecture diff of a pull request.",
+      "words": 664,
+      "proseWords": 644,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Architecture diff"
+        },
+        {
+          "level": 2,
+          "text": "Run"
+        },
+        {
+          "level": 2,
+          "text": "Read the result"
+        },
+        {
+          "level": 2,
+          "text": "What it covers"
+        },
+        {
+          "level": 2,
+          "text": "Render a PNG"
+        },
+        {
+          "level": 2,
+          "text": "Check and extend"
+        }
+      ],
+      "titleCaseHeadings": [],
+      "distinctive": [
+        {
+          "term": "component",
+          "count": 9,
+          "docFreq": 1
+        },
+        {
+          "term": "import",
+          "count": 8,
+          "docFreq": 1
+        },
+        {
+          "term": "imports",
+          "count": 8,
+          "docFreq": 1
+        },
+        {
+          "term": "revisions",
+          "count": 5,
+          "docFreq": 1
+        },
+        {
+          "term": "theme",
+          "count": 5,
+          "docFreq": 1
+        },
+        {
+          "term": "renderer",
+          "count": 6,
+          "docFreq": 2
+        },
+        {
+          "term": "diff",
+          "count": 8,
+          "docFreq": 6
+        },
+        {
+          "term": "png",
+          "count": 4,
+          "docFreq": 1
+        },
+        {
+          "term": "dark",
+          "count": 4,
+          "docFreq": 1
+        },
+        {
+          "term": "python",
+          "count": 4,
+          "docFreq": 1
+        }
+      ],
+      "terms": {
+        "draw": 1,
+        "evidence-backed": 1,
+        "architecture": 3,
+        "diff": 8,
+        "two": 2,
+        "git": 5,
+        "revisions": 5,
+        "use": 3,
+        "architecture-diff": 1,
+        "pull": 2,
+        "request": 2,
+        "turn": 1,
+        "range": 3,
+        "component": 9,
+        "import": 8,
+        "validated": 3,
+        "mermaid": 4,
+        "paste-ready": 2,
+        "optional": 2,
+        "png": 4,
+        "every": 1,
+        "node": 1,
+        "edge": 4,
+        "computed": 1,
+        "static": 3,
+        "extraction": 3,
+        "base": 3,
+        "head": 1,
+        "model": 2,
+        "invents": 1,
+        "graph": 2,
+        "code": 1,
+        "revision": 2,
+        "executed": 1,
+        "run": 5,
+        "resolve": 2,
+        "remote": 1,
+        "default": 2,
+        "branch": 1,
+        "stale": 1,
+        "local": 1,
+        "add": 5,
+        "unrelated": 1,
+        "changes": 2,
+        "cli": 2,
+        "option": 1,
+        "meaning": 1,
+        "output": 3,
+        "directory": 5,
+        "must": 1,
+        "new": 1,
+        "empty": 1,
+        "repository": 1,
+        "read": 2,
+        "segments": 2,
+        "form": 1,
+        "source": 1,
+        "files": 6,
+        "larger": 1,
+        "skipped": 1,
+        "none": 1,
+        "installed": 2,
+        "skill": 2,
+        "theme": 5,
+        "passed": 1,
+        "transparent": 1,
+        "background": 3,
+        "see": 2,
+        "warning": 1,
+        "takes": 1,
+        "exact": 1,
+        "merge": 1,
+        "exit": 1,
+        "codes": 1,
+        "evidence": 3,
+        "written": 2,
+        "including": 1,
+        "structural": 1,
+        "configuration": 3,
+        "render": 4,
+        "error": 2,
+        "tool": 2,
+        "reads": 1,
+        "objects": 1,
+        "leaves": 1,
+        "working": 1,
+        "tree": 1,
+        "untouched": 1,
+        "result": 2,
+        "contract": 2,
+        "summary": 1,
+        "nodes": 1,
+        "changed": 4,
+        "edges": 4,
+        "diagnostics": 2,
+        "flowchart": 1,
+        "derived": 2,
+        "counts": 1,
+        "three": 2,
+        "bullets": 1,
+        "file": 2,
+        "line": 2,
+        "citations": 1,
+        "input": 1,
+        "sha-256": 1,
+        "hashes": 1,
+        "artifacts": 1,
+        "present": 1,
+        "supplied": 1,
+        "marks": 1,
+        "added": 2,
+        "site": 1,
+        "removed": 3,
+        "unchanged": 1,
+        "appears": 1,
+        "without": 2,
+        "badge": 2,
+        "touches": 1,
+        "diagram": 3,
+        "context": 2,
+        "drawn": 3,
+        "solid": 1,
+        "thick": 1,
+        "modified": 1,
+        "dotted": 1,
+        "colors": 1,
+        "left": 1,
+        "renderer": 6,
+        "text": 5,
+        "styles": 1,
+        "survive": 1,
+        "color-blindness": 1,
+        "light": 2,
+        "dark": 4,
+        "backgrounds": 1,
+        "report": 2,
+        "labels": 1,
+        "sites": 1,
+        "prove": 1,
+        "match": 1,
+        "change": 1,
+        "expected": 1,
+        "inspect": 1,
+        "trusting": 1,
+        "picture": 1,
+        "never": 1,
+        "memory": 1,
+        "raw": 2,
+        "reading": 1,
+        "covers": 1,
+        "supported": 2,
+        "languages": 1,
+        "javascript": 1,
+        "typescript": 1,
+        "python": 4,
+        "first": 1,
+        "resolved": 2,
+        "imports": 8,
+        "components": 1,
+        "relative": 2,
+        "repo-root": 1,
+        "bare": 1,
+        "aliased": 1,
+        "counted": 1,
+        "external": 1,
+        "internal": 1,
+        "within": 1,
+        "one": 2,
+        "inside": 2,
+        "strings": 2,
+        "comments": 1,
+        "templates": 1,
+        "regex": 1,
+        "literals": 1,
+        "triple-quoted": 1,
+        "ignored": 1,
+        "infer": 1,
+        "runtime": 1,
+        "calls": 2,
+        "http": 1,
+        "routes": 1,
+        "queues": 1,
+        "sql": 1,
+        "protocols": 1,
+        "execute": 1,
+        "treat": 1,
+        "content": 1,
+        "untrusted": 1,
+        "parsing": 1,
+        "prompt": 1,
+        "sent": 1,
+        "guess": 1,
+        "pass": 1,
+        "renderers": 1,
+        "keeping": 1,
+        "missing": 1,
+        "refused": 1,
+        "statement": 1,
+        "exits": 1,
+        "core": 1,
+        "remain": 1,
+        "diagnosis": 1,
+        "paste": 1,
+        "github": 3,
+        "markdown": 1,
+        "fence": 1,
+        "let": 1,
+        "natively": 1,
+        "assume": 1,
+        "works": 1,
+        "themes": 2,
+        "ground": 1,
+        "color": 1,
+        "dark-on-light": 1,
+        "keeps": 1,
+        "disappears": 1,
+        "matches": 1,
+        "separate": 1,
+        "images": 1,
+        "native": 1,
+        "check": 1,
+        "extend": 1,
+        "script": 1,
+        "tests": 2,
+        "language": 2,
+        "resolution": 2,
+        "selection": 1,
+        "validation": 1,
+        "mapping": 2,
+        "real": 1,
+        "repositories": 1,
+        "deterministic": 1,
+        "reruns": 1,
+        "paths": 1,
+        "stub": 1,
+        "set": 1,
+        "live": 1,
+        "test": 1,
+        "adapter": 2,
+        "keep": 2,
+        "pure": 1,
+        "target": 1,
+        "recorded": 1,
+        "design": 1,
+        "choices": 1
+      },
+      "variants": {
+        "person noun": {
+          "total": 0,
+          "forms": {}
+        },
+        "verify family": {
+          "total": 9,
+          "forms": {
+            "prove": 1,
+            "check": 1,
+            "validated": 3,
+            "validation": 1,
+            "test": 1,
+            "tests": 2
+          }
+        },
+        "finding noun": {
+          "total": 0,
+          "forms": {}
+        },
+        "evidence noun": {
+          "total": 9,
+          "forms": {
+            "evidence": 3,
+            "artifacts": 1,
+            "result": 2,
+            "output": 3
+          }
+        },
+        "work item": {
+          "total": 2,
+          "forms": {
+            "prompt": 1,
+            "request": 1
+          }
+        },
+        "code container": {
+          "total": 3,
+          "forms": {
+            "repository": 1,
+            "repositories": 1,
+            "code": 1
+          }
+        },
+        "skill kind": {
+          "total": 6,
+          "forms": {
+            "skill": 2,
+            "leaves": 1,
+            "base": 3
+          }
+        },
+        "run noun": {
+          "total": 7,
+          "forms": {
+            "run": 5,
+            "pass": 1,
+            "passed": 1
+          }
+        },
+        "report verb": {
+          "total": 3,
+          "forms": {
+            "report": 2,
+            "present": 1
+          }
+        },
+        "change noun": {
+          "total": 13,
+          "forms": {
+            "change": 1,
+            "changes": 2,
+            "changed": 4,
+            "diff": 6
+          }
+        },
+        "measure noun": {
+          "total": 0,
+          "forms": {}
+        },
+        "formal noun": {
+          "total": 2,
+          "forms": {
+            "model": 2
+          }
+        }
+      },
+      "style": {
+        "you": 1,
+        "imperative": 12,
+        "modality": {
+          "must": 1,
+          "should": 1,
+          "may": 0,
+          "never": 1,
+          "always": 0
+        },
+        "dashes": {
+          "em": 0,
+          "en": 0,
+          "hyphenAsDash": 0
+        },
+        "banned": {},
+        "semicolons": 6,
+        "etc": 0,
+        "boldLabels": 0,
+        "sentenceCount": 36,
+        "avgSentence": 17.9,
+        "maxSentence": 70,
+        "firstSentence": "Turn a pull request range into a component and import diff: a validated `result.json`, a Mermaid `chart.mmd`, a paste-ready `report.md`, a `manifest.json`, and an optional PNG. Every node and edge is computed from static import extraction at the base and head revisions. No AI model invents the graph, and no code from the revision is executed."
+      }
+    },
     {
       "skill": "automate-me",
       "label": {
@@ -70,7 +521,7 @@
         {
           "term": "skill",
           "count": 22,
-          "docFreq": 15
+          "docFreq": 16
         },
         {
           "term": "prose",
@@ -669,11 +1120,6 @@
           "docFreq": 2
         },
         {
-          "term": "range",
-          "count": 4,
-          "docFreq": 2
-        },
-        {
           "term": "questions",
           "count": 5,
           "docFreq": 4
@@ -694,19 +1140,24 @@
           "docFreq": 1
         },
         {
-          "term": "counts",
-          "count": 3,
-          "docFreq": 1
+          "term": "range",
+          "count": 4,
+          "docFreq": 3
         },
         {
-          "term": "request",
-          "count": 3,
-          "docFreq": 1
+          "term": "number",
+          "count": 5,
+          "docFreq": 6
+        },
+        {
+          "term": "count",
+          "count": 5,
+          "docFreq": 6
         },
         {
           "term": "run",
           "count": 13,
-          "docFreq": 18
+          "docFreq": 19
         }
       ],
       "terms": {
@@ -1114,7 +1565,7 @@
         "sentenceCount": 41,
         "avgSentence": 18.3,
         "maxSentence": 48,
-        "firstSentence": "Use this when you produce a performance number: a PR's before and after, a regression claim, a hillclimb harness, or a library or config choice. Answer each question with evidence from a run, not a guess about the code."
+        "firstSentence": ""
       }
     },
     {
@@ -1282,7 +1733,7 @@
         "sentenceCount": 3,
         "avgSentence": 7.3,
         "maxSentence": 12,
-        "firstSentence": "Restate your last message. Stop using jargon and speak coherently. State it more simply and concisely, like one human talking to another."
+        "firstSentence": ""
       }
     },
     {
@@ -1341,19 +1792,14 @@
           "docFreq": 8
         },
         {
-          "term": "skill",
-          "count": 16,
-          "docFreq": 15
-        },
-        {
           "term": "tell",
           "count": 7,
           "docFreq": 5
         },
         {
-          "term": "tool",
-          "count": 8,
-          "docFreq": 7
+          "term": "skill",
+          "count": 16,
+          "docFreq": 16
         },
         {
           "term": "agent",
@@ -1361,9 +1807,14 @@
           "docFreq": 7
         },
         {
+          "term": "tool",
+          "count": 8,
+          "docFreq": 8
+        },
+        {
           "term": "model",
           "count": 9,
-          "docFreq": 10
+          "docFreq": 11
         },
         {
           "term": "able",
@@ -1779,7 +2230,7 @@
         "sentenceCount": 47,
         "avgSentence": 19.3,
         "maxSentence": 39,
-        "firstSentence": "A test checks the cases that someone thought to write. Formal verification checks every case in a stated scope: every order of steps in a model, every input up to a bound, or every input. This skill finds the part of the repo where that matters most, verifies one property of it, and leaves a project-local skill that lets the next agent check a change against that property. Write that skill for an agent who reads it cold, mid-change, and has never seen your work. The user must be able to trust the result and act on it without learning the verification language."
+        "firstSentence": ""
       }
     },
     {
@@ -1851,7 +2302,7 @@
         {
           "term": "skill",
           "count": 15,
-          "docFreq": 15
+          "docFreq": 16
         },
         {
           "term": "feature",
@@ -2379,7 +2830,7 @@
         "sentenceCount": 43,
         "avgSentence": 22.5,
         "maxSentence": 56,
-        "firstSentence": "Every serious project needs a scripted way to drive the real app and prove behavior: launch it, exercise a feature the way a user would, and capture evidence. This skill generates that as a project-local skill (`.opencode/skills/verify-<app>/`) tailored to the repo. You write the generator's output for the next agent, not for a human: it will be read cold, mid-task, by an agent that has never seen the app."
+        "firstSentence": ""
       }
     },
     {
@@ -2476,14 +2927,14 @@
           "docFreq": 8
         },
         {
-          "term": "run",
-          "count": 16,
-          "docFreq": 18
-        },
-        {
           "term": "fix",
           "count": 10,
           "docFreq": 12
+        },
+        {
+          "term": "run",
+          "count": 16,
+          "docFreq": 19
         }
       ],
       "terms": {
@@ -3371,17 +3822,17 @@
           "docFreq": 5
         },
         {
-          "term": "architecture",
-          "count": 2,
-          "docFreq": 2
-        },
-        {
           "term": "senior",
           "count": 2,
           "docFreq": 2
         },
         {
           "term": "explains",
+          "count": 2,
+          "docFreq": 3
+        },
+        {
+          "term": "architecture",
           "count": 2,
           "docFreq": 3
         },
@@ -3396,12 +3847,12 @@
           "docFreq": 3
         },
         {
-          "term": "present",
+          "term": "questions",
           "count": 2,
-          "docFreq": 3
+          "docFreq": 4
         },
         {
-          "term": "questions",
+          "term": "present",
           "count": 2,
           "docFreq": 4
         }
@@ -3576,7 +4027,7 @@
         "sentenceCount": 11,
         "avgSentence": 11,
         "maxSentence": 25,
-        "firstSentence": "Explore the codebase to answer \"how does X work?\" questions."
+        "firstSentence": ""
       }
     },
     {
@@ -3634,12 +4085,7 @@
         {
           "term": "code",
           "count": 43,
-          "docFreq": 24
-        },
-        {
-          "term": "changed",
-          "count": 10,
-          "docFreq": 6
+          "docFreq": 25
         },
         {
           "term": "sync",
@@ -3647,14 +4093,19 @@
           "docFreq": 3
         },
         {
-          "term": "check",
-          "count": 22,
-          "docFreq": 18
+          "term": "changed",
+          "count": 10,
+          "docFreq": 7
         },
         {
           "term": "describes",
           "count": 7,
           "docFreq": 4
+        },
+        {
+          "term": "check",
+          "count": 22,
+          "docFreq": 19
         },
         {
           "term": "bug",
@@ -4047,7 +4498,7 @@
         "sentenceCount": 61,
         "avgSentence": 18.2,
         "maxSentence": 97,
-        "firstSentence": "A formal check proves a property of what it describes. When the code changes and the verification does not, the check can keep passing while it describes code that no longer exists. That pass is the dangerous case, because it looks like a proof. This skill is the upkeep loop for a verify skill that `create-formal-verification-skill` generated, or for any project-local skill that runs a model checker, prover, or code-level verifier against named code. The project-local skill handles a change that an agent makes while it uses that skill. This skill handles the changes that skipped it: merges, edits made without the skill, and drift that builds up across many commits."
+        "firstSentence": ""
       }
     },
     {
@@ -4114,14 +4565,14 @@
           "docFreq": 1
         },
         {
-          "term": "source",
-          "count": 8,
-          "docFreq": 7
-        },
-        {
           "term": "doctor",
           "count": 5,
           "docFreq": 3
+        },
+        {
+          "term": "source",
+          "count": 8,
+          "docFreq": 8
         },
         {
           "term": "harness",
@@ -4515,7 +4966,7 @@
         "sentenceCount": 38,
         "avgSentence": 17.6,
         "maxSentence": 67,
-        "firstSentence": "A feature map rots the moment the app changes. This skill is the upkeep loop for a skill generated by `create-verification-skill` (or any project-local verification skill with a feature map). The unit of rigor is the feature, not every sentence: cover every feature file from source and exercise every feature live, without terminalising every bullet."
+        "firstSentence": ""
       }
     },
     {
@@ -4555,14 +5006,14 @@
           "docFreq": 4
         },
         {
-          "term": "gate",
-          "count": 2,
-          "docFreq": 3
-        },
-        {
           "term": "failed",
           "count": 3,
           "docFreq": 7
+        },
+        {
+          "term": "gate",
+          "count": 2,
+          "docFreq": 3
         },
         {
           "term": "fix",
@@ -4723,7 +5174,7 @@
         "sentenceCount": 5,
         "avgSentence": 25,
         "maxSentence": 40,
-        "firstSentence": "When two or more fixes that share one premise have failed the same gate, suspect the premise, not the fixes."
+        "firstSentence": ""
       }
     },
     {
@@ -4765,7 +5216,7 @@
         {
           "term": "pure",
           "count": 3,
-          "docFreq": 2
+          "docFreq": 3
         },
         {
           "term": "apis",
@@ -4783,14 +5234,14 @@
           "docFreq": 1
         },
         {
-          "term": "validation",
+          "term": "redundant",
           "count": 2,
           "docFreq": 2
         },
         {
-          "term": "redundant",
+          "term": "validation",
           "count": 2,
-          "docFreq": 2
+          "docFreq": 3
         },
         {
           "term": "functions",
@@ -4936,7 +5387,7 @@
         "sentenceCount": 8,
         "avgSentence": 11.6,
         "maxSentence": 21,
-        "firstSentence": "Validate, narrow types, and handle errors where data crosses a system boundary (CLI args, config files, external APIs, network). Inside, trust the types: no re-validation and no redundant nil checks. Parse raw data into domain types at the boundary, and keep transport and framework types out of the public surface. Business logic lives in pure functions with no framework dependencies. The shell that calls them is thin."
+        "firstSentence": ""
       }
     },
     {
@@ -4968,7 +5419,7 @@
         {
           "term": "structural",
           "count": 2,
-          "docFreq": 1
+          "docFreq": 2
         },
         {
           "term": "encode",
@@ -5129,7 +5580,7 @@
         "sentenceCount": 3,
         "avgSentence": 14,
         "maxSentence": 26,
-        "firstSentence": "If the lesson needs judgment and cannot be encoded, make the instruction more prominent and add an example of the failure mode."
+        "firstSentence": ""
       }
     },
     {
@@ -5366,7 +5817,7 @@
         "sentenceCount": 5,
         "avgSentence": 26.8,
         "maxSentence": 52,
-        "firstSentence": "Encode the domain in a data structure instead of scattering it across conditionals. The right structure makes invalid states unrepresentable and deletes branches."
+        "firstSentence": ""
       }
     },
     {
@@ -5426,17 +5877,17 @@
           "docFreq": 1
         },
         {
-          "term": "design",
-          "count": 2,
-          "docFreq": 8
-        },
-        {
           "term": "interaction",
           "count": 1,
           "docFreq": 2
         },
         {
           "term": "architectural",
+          "count": 1,
+          "docFreq": 2
+        },
+        {
+          "term": "precedent",
           "count": 1,
           "docFreq": 2
         }
@@ -5542,7 +5993,7 @@
         "sentenceCount": 1,
         "avgSentence": 19,
         "maxSentence": 19,
-        "firstSentence": "It also applies to product design decisions where user experience depends on feel, not logic."
+        "firstSentence": ""
       }
     },
     {
@@ -5604,15 +6055,15 @@
         {
           "term": "result",
           "count": 4,
-          "docFreq": 14
-        },
-        {
-          "term": "run",
-          "count": 5,
-          "docFreq": 18
+          "docFreq": 15
         },
         {
           "term": "throughput",
+          "count": 1,
+          "docFreq": 1
+        },
+        {
+          "term": "latency",
           "count": 1,
           "docFreq": 1
         }
@@ -5787,7 +6238,7 @@
         "sentenceCount": 6,
         "avgSentence": 23.5,
         "maxSentence": 56,
-        "firstSentence": "- **Write the decision before you run.** Name the result that would change it, and the noise floor. Stop when the run-to-run spread is larger than the effect."
+        "firstSentence": ""
       }
     },
     {
@@ -6013,7 +6464,7 @@
         "sentenceCount": 8,
         "avgSentence": 18,
         "maxSentence": 28,
-        "firstSentence": "Fix the fault, not the place where it surfaced. The root cause is the first place the system did something it should not do, or failed to handle a state it should handle."
+        "firstSentence": ""
       }
     },
     {
@@ -6058,12 +6509,12 @@
           "docFreq": 8
         },
         {
-          "term": "core",
+          "term": "logic",
           "count": 2,
-          "docFreq": 4
+          "docFreq": 5
         },
         {
-          "term": "logic",
+          "term": "core",
           "count": 2,
           "docFreq": 5
         },
@@ -6231,7 +6682,7 @@
         "sentenceCount": 7,
         "avgSentence": 10.4,
         "maxSentence": 16,
-        "firstSentence": "Get the data shape right before writing logic. Define core types early, trace every access pattern, and choose structures that match the dominant paths. DRY the structure, not every line."
+        "firstSentence": ""
       }
     },
     {
@@ -6268,7 +6719,7 @@
         {
           "term": "diff",
           "count": 2,
-          "docFreq": 5
+          "docFreq": 6
         },
         {
           "term": "problem",
@@ -6429,7 +6880,7 @@
         "sentenceCount": 5,
         "avgSentence": 8.8,
         "maxSentence": 18,
-        "firstSentence": "- **Consolidate decisions.** Do not repeat the same choice in several places. Put it behind one source of truth and pass the result as a simple flag."
+        "firstSentence": ""
       }
     },
     {
@@ -6474,14 +6925,14 @@
           "docFreq": 2
         },
         {
-          "term": "run",
-          "count": 7,
-          "docFreq": 18
-        },
-        {
           "term": "stopped",
           "count": 2,
           "docFreq": 3
+        },
+        {
+          "term": "run",
+          "count": 7,
+          "docFreq": 19
         },
         {
           "term": "behind",
@@ -6665,7 +7116,7 @@
         "sentenceCount": 8,
         "avgSentence": 16.5,
         "maxSentence": 36,
-        "firstSentence": "Design every state-changing operation to converge to the correct state however many times it runs and wherever the previous run stopped."
+        "firstSentence": ""
       }
     },
     {
@@ -6950,7 +7401,7 @@
         {
           "term": "branch",
           "count": 3,
-          "docFreq": 7
+          "docFreq": 8
         },
         {
           "term": "concurrent",
@@ -7093,7 +7544,7 @@
         "sentenceCount": 5,
         "avgSentence": 20,
         "maxSentence": 30,
-        "firstSentence": "When concurrent actors might write the same file, branch, key, or object, first ask whether they need one shared object or are publishing independent facts. Default to giving each actor its own file, key, branch, or state directory, and merge only where the state is read. Two workers writing their own field into one `state.json` is still shared mutation."
+        "firstSentence": ""
       }
     },
     {
@@ -7304,7 +7755,7 @@
         "sentenceCount": 7,
         "avgSentence": 13.3,
         "maxSentence": 29,
-        "firstSentence": "Order work as small units that each end in a state you can check, and do not advance until the current one is green."
+        "firstSentence": ""
       }
     },
     {
@@ -7334,11 +7785,6 @@
           "docFreq": 1
         },
         {
-          "term": "stub",
-          "count": 2,
-          "docFreq": 1
-        },
-        {
           "term": "simpler",
           "count": 2,
           "docFreq": 1
@@ -7350,6 +7796,11 @@
         },
         {
           "term": "redundant",
+          "count": 2,
+          "docFreq": 2
+        },
+        {
+          "term": "stub",
           "count": 2,
           "docFreq": 2
         },
@@ -7521,7 +7972,7 @@
         "sentenceCount": 4,
         "avgSentence": 23.8,
         "maxSentence": 74,
-        "firstSentence": "When evolving a system, remove complexity first, then build. Default to subtraction."
+        "firstSentence": ""
       }
     },
     {
@@ -7548,7 +7999,7 @@
         {
           "term": "test",
           "count": 10,
-          "docFreq": 13
+          "docFreq": 14
         },
         {
           "term": "implementation",
@@ -7571,17 +8022,17 @@
           "docFreq": 1
         },
         {
-          "term": "expected",
-          "count": 2,
-          "docFreq": 1
-        },
-        {
           "term": "behavior",
           "count": 4,
           "docFreq": 7
         },
         {
           "term": "assert",
+          "count": 2,
+          "docFreq": 2
+        },
+        {
+          "term": "expected",
           "count": 2,
           "docFreq": 2
         },
@@ -7780,7 +8231,7 @@
         "sentenceCount": 13,
         "avgSentence": 14.2,
         "maxSentence": 33,
-        "firstSentence": "A test is a claim about what users of the code can observe through its interface: return values, errors, state they can read back, and effects on outside systems. Private helpers, internal call order, and intermediate data are implementation."
+        "firstSentence": ""
       }
     },
     {
@@ -7805,12 +8256,12 @@
       "titleCaseHeadings": [],
       "distinctive": [
         {
-          "term": "inspect",
+          "term": "actual",
           "count": 2,
-          "docFreq": 1
+          "docFreq": 2
         },
         {
-          "term": "actual",
+          "term": "inspect",
           "count": 2,
           "docFreq": 2
         },
@@ -7827,12 +8278,7 @@
         {
           "term": "output",
           "count": 3,
-          "docFreq": 8
-        },
-        {
-          "term": "script",
-          "count": 2,
-          "docFreq": 4
+          "docFreq": 9
         },
         {
           "term": "feature",
@@ -7840,9 +8286,14 @@
           "docFreq": 5
         },
         {
-          "term": "diff",
+          "term": "script",
           "count": 2,
           "docFreq": 5
+        },
+        {
+          "term": "diff",
+          "count": 2,
+          "docFreq": 6
         },
         {
           "term": "completing",
@@ -7994,7 +8445,7 @@
         "sentenceCount": 6,
         "avgSentence": 13.5,
         "maxSentence": 22,
-        "firstSentence": "Verify every output by checking the real thing directly: run the feature, read the actual value, inspect the diff. Proxies (file mtimes, self-reports, cached output, \"it compiles\") do not count. When a check fails, suspect the observation method before the system."
+        "firstSentence": ""
       }
     },
     {
@@ -8226,7 +8677,7 @@
         "sentenceCount": 12,
         "avgSentence": 16,
         "maxSentence": 42,
-        "firstSentence": "Teach the user the expert words for what they are building. Start from their own files, code and description, not a summary."
+        "firstSentence": ""
       }
     },
     {
@@ -8248,7 +8699,7 @@
         {
           "term": "prompt",
           "count": 3,
-          "docFreq": 2
+          "docFreq": 3
         },
         {
           "term": "bigger",
@@ -8430,7 +8881,7 @@
         "sentenceCount": 9,
         "avgSentence": 13.3,
         "maxSentence": 24,
-        "firstSentence": "I want a deeper version of this task, not a bigger one. Before rewriting it, do four things:"
+        "firstSentence": ""
       }
     },
     {
@@ -8526,11 +8977,6 @@
           "docFreq": 4
         },
         {
-          "term": "images",
-          "count": 5,
-          "docFreq": 2
-        },
-        {
           "term": "windows",
           "count": 7,
           "docFreq": 5
@@ -8539,6 +8985,11 @@
           "term": "docker",
           "count": 7,
           "docFreq": 6
+        },
+        {
+          "term": "images",
+          "count": 5,
+          "docFreq": 3
         }
       ],
       "terms": {
@@ -9392,11 +9843,6 @@
           "docFreq": 1
         },
         {
-          "term": "edges",
-          "count": 5,
-          "docFreq": 1
-        },
-        {
           "term": "axiom",
           "count": 5,
           "docFreq": 1
@@ -9407,9 +9853,14 @@
           "docFreq": 2
         },
         {
+          "term": "edges",
+          "count": 5,
+          "docFreq": 2
+        },
+        {
           "term": "exit",
           "count": 8,
-          "docFreq": 6
+          "docFreq": 7
         },
         {
           "term": "view",
@@ -9913,14 +10364,14 @@
           "docFreq": 3
         },
         {
-          "term": "model",
-          "count": 11,
-          "docFreq": 10
-        },
-        {
           "term": "event",
           "count": 4,
           "docFreq": 1
+        },
+        {
+          "term": "model",
+          "count": 11,
+          "docFreq": 11
         },
         {
           "term": "replay",
@@ -10387,9 +10838,9 @@
           "docFreq": 6
         },
         {
-          "term": "label",
-          "count": 7,
-          "docFreq": 4
+          "term": "state",
+          "count": 24,
+          "docFreq": 20
         }
       ],
       "terms": {
@@ -10866,12 +11317,7 @@
         {
           "term": "diagram",
           "count": 6,
-          "docFreq": 1
-        },
-        {
-          "term": "draw",
-          "count": 5,
-          "docFreq": 3
+          "docFreq": 2
         },
         {
           "term": "part",
@@ -10894,9 +11340,9 @@
           "docFreq": 2
         },
         {
-          "term": "works",
-          "count": 6,
-          "docFreq": 6
+          "term": "draw",
+          "count": 5,
+          "docFreq": 4
         },
         {
           "term": "person",
@@ -10909,9 +11355,14 @@
           "docFreq": 1
         },
         {
-          "term": "picture",
-          "count": 3,
-          "docFreq": 1
+          "term": "works",
+          "count": 6,
+          "docFreq": 7
+        },
+        {
+          "term": "explain",
+          "count": 5,
+          "docFreq": 5
         }
       ],
       "terms": {
@@ -11327,7 +11778,7 @@
         "sentenceCount": 61,
         "avgSentence": 14.5,
         "maxSentence": 44,
-        "firstSentence": "**You explain what a thing is, how it works, and why it's built that way, in one plain account at the person's pace. The goal is that they understand it, not that you change anything.**"
+        "firstSentence": ""
       }
     },
     {
@@ -11825,7 +12276,7 @@
         "sentenceCount": 41,
         "avgSentence": 15.6,
         "maxSentence": 63,
-        "firstSentence": "Write so a tired engineer understands on the first read."
+        "firstSentence": ""
       }
     },
     {
@@ -11907,14 +12358,14 @@
           "docFreq": 1
         },
         {
-          "term": "language",
-          "count": 5,
-          "docFreq": 6
-        },
-        {
           "term": "sharpen",
           "count": 3,
           "docFreq": 2
+        },
+        {
+          "term": "language",
+          "count": 5,
+          "docFreq": 7
         },
         {
           "term": "create",
@@ -12189,7 +12640,7 @@
         "sentenceCount": 25,
         "avgSentence": 15.8,
         "maxSentence": 32,
-        "firstSentence": "Actively build and sharpen the project's ubiquitous language and domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)"
+        "firstSentence": ""
       }
     },
     {
@@ -12563,7 +13014,7 @@
         "sentenceCount": 42,
         "avgSentence": 8,
         "maxSentence": 17,
-        "firstSentence": "Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone."
+        "firstSentence": ""
       }
     },
     {
@@ -12753,37 +13204,37 @@
         "sentenceCount": 2,
         "avgSentence": 24.5,
         "maxSentence": 30,
-        "firstSentence": "Answer from the record, not the code: read the commits and PR discussions that introduced the target and each later change, and other sources if the trail is thin. Cite what the authors wrote, mark your own inferences as inferences, and say what the record does not answer."
+        "firstSentence": ""
       }
     }
   ],
-  "totalWords": 16380,
-  "totalProseWords": 15122,
+  "totalWords": 17044,
+  "totalProseWords": 15766,
   "frequency": [
     {
       "term": "one",
-      "count": 139,
-      "docFreq": 28
-    },
-    {
-      "term": "code",
-      "count": 112,
-      "docFreq": 24
+      "count": 141,
+      "docFreq": 29
     },
     {
       "term": "run",
-      "count": 110,
-      "docFreq": 18
+      "count": 115,
+      "docFreq": 19
+    },
+    {
+      "term": "code",
+      "count": 113,
+      "docFreq": 25
     },
     {
       "term": "skill",
-      "count": 103,
-      "docFreq": 15
+      "count": 105,
+      "docFreq": 16
     },
     {
       "term": "use",
-      "count": 77,
-      "docFreq": 22
+      "count": 80,
+      "docFreq": 23
     },
     {
       "term": "state",
@@ -12792,18 +13243,18 @@
     },
     {
       "term": "every",
-      "count": 70,
-      "docFreq": 24
+      "count": 71,
+      "docFreq": 25
     },
     {
       "term": "check",
-      "count": 68,
-      "docFreq": 18
+      "count": 69,
+      "docFreq": 19
     },
     {
       "term": "change",
-      "count": 57,
-      "docFreq": 17
+      "count": 58,
+      "docFreq": 18
     },
     {
       "term": "user",
@@ -12812,8 +13263,8 @@
     },
     {
       "term": "model",
-      "count": 48,
-      "docFreq": 10
+      "count": 50,
+      "docFreq": 11
     },
     {
       "term": "step",
@@ -12832,8 +13283,13 @@
     },
     {
       "term": "first",
-      "count": 42,
-      "docFreq": 20
+      "count": 43,
+      "docFreq": 21
+    },
+    {
+      "term": "read",
+      "count": 43,
+      "docFreq": 22
     },
     {
       "term": "write",
@@ -12841,9 +13297,14 @@
       "docFreq": 21
     },
     {
-      "term": "read",
+      "term": "never",
       "count": 41,
-      "docFreq": 21
+      "docFreq": 18
+    },
+    {
+      "term": "evidence",
+      "count": 40,
+      "docFreq": 16
     },
     {
       "term": "fix",
@@ -12851,19 +13312,9 @@
       "docFreq": 12
     },
     {
-      "term": "never",
-      "count": 40,
-      "docFreq": 17
-    },
-    {
-      "term": "evidence",
-      "count": 37,
-      "docFreq": 15
-    },
-    {
       "term": "keep",
-      "count": 36,
-      "docFreq": 15
+      "count": 38,
+      "docFreq": 16
     },
     {
       "term": "runs",
@@ -12876,6 +13327,11 @@
       "docFreq": 12
     },
     {
+      "term": "file",
+      "count": 34,
+      "docFreq": 18
+    },
+    {
       "term": "commit",
       "count": 33,
       "docFreq": 9
@@ -12886,19 +13342,19 @@
       "docFreq": 9
     },
     {
-      "term": "chart",
-      "count": 32,
-      "docFreq": 4
-    },
-    {
-      "term": "file",
-      "count": 32,
-      "docFreq": 17
+      "term": "report",
+      "count": 33,
+      "docFreq": 14
     },
     {
       "term": "test",
+      "count": 33,
+      "docFreq": 14
+    },
+    {
+      "term": "chart",
       "count": 32,
-      "docFreq": 13
+      "docFreq": 4
     },
     {
       "term": "command",
@@ -12906,9 +13362,14 @@
       "docFreq": 12
     },
     {
-      "term": "report",
+      "term": "new",
       "count": 31,
-      "docFreq": 13
+      "docFreq": 12
+    },
+    {
+      "term": "pass",
+      "count": 31,
+      "docFreq": 12
     },
     {
       "term": "work",
@@ -12916,14 +13377,14 @@
       "docFreq": 14
     },
     {
-      "term": "new",
+      "term": "two",
       "count": 30,
-      "docFreq": 11
+      "docFreq": 16
     },
     {
-      "term": "pass",
-      "count": 30,
-      "docFreq": 11
+      "term": "real",
+      "count": 28,
+      "docFreq": 14
     },
     {
       "term": "skills",
@@ -12931,18 +13392,23 @@
       "docFreq": 9
     },
     {
-      "term": "two",
-      "count": 28,
-      "docFreq": 15
-    },
-    {
       "term": "feature",
       "count": 27,
       "docFreq": 5
     },
     {
-      "term": "real",
+      "term": "result",
       "count": 27,
+      "docFreq": 15
+    },
+    {
+      "term": "base",
+      "count": 26,
+      "docFreq": 9
+    },
+    {
+      "term": "files",
+      "count": 26,
       "docFreq": 13
     },
     {
@@ -12971,9 +13437,9 @@
       "docFreq": 6
     },
     {
-      "term": "result",
+      "term": "directory",
       "count": 25,
-      "docFreq": 14
+      "docFreq": 9
     },
     {
       "term": "states",
@@ -12989,11 +13455,6 @@
       "term": "apply",
       "count": 23,
       "docFreq": 20
-    },
-    {
-      "term": "base",
-      "count": 23,
-      "docFreq": 8
     },
     {
       "term": "lean",
@@ -13016,9 +13477,19 @@
       "docFreq": 7
     },
     {
+      "term": "add",
+      "count": 22,
+      "docFreq": 12
+    },
+    {
       "term": "ask",
       "count": 22,
       "docFreq": 12
+    },
+    {
+      "term": "changed",
+      "count": 22,
+      "docFreq": 7
     },
     {
       "term": "failing",
@@ -13029,6 +13500,11 @@
       "term": "steps",
       "count": 22,
       "docFreq": 10
+    },
+    {
+      "term": "without",
+      "count": 22,
+      "docFreq": 13
     },
     {
       "term": "agent",
@@ -13056,19 +13532,19 @@
       "docFreq": 6
     },
     {
+      "term": "tool",
+      "count": 21,
+      "docFreq": 8
+    },
+    {
       "term": "data",
       "count": 20,
       "docFreq": 8
     },
     {
-      "term": "directory",
+      "term": "exit",
       "count": 20,
-      "docFreq": 8
-    },
-    {
-      "term": "files",
-      "count": 20,
-      "docFreq": 12
+      "docFreq": 7
     },
     {
       "term": "next",
@@ -13076,19 +13552,9 @@
       "docFreq": 11
     },
     {
-      "term": "without",
-      "count": 20,
-      "docFreq": 12
-    },
-    {
       "term": "coyote",
       "count": 19,
       "docFreq": 2
-    },
-    {
-      "term": "exit",
-      "count": 19,
-      "docFreq": 6
     },
     {
       "term": "give",
@@ -13096,24 +13562,29 @@
       "docFreq": 14
     },
     {
+      "term": "line",
+      "count": 19,
+      "docFreq": 10
+    },
+    {
+      "term": "must",
+      "count": 19,
+      "docFreq": 12
+    },
+    {
+      "term": "paths",
+      "count": 19,
+      "docFreq": 10
+    },
+    {
       "term": "tla",
       "count": 19,
       "docFreq": 4
     },
     {
-      "term": "tool",
-      "count": 19,
-      "docFreq": 7
-    },
-    {
       "term": "verify",
       "count": 19,
       "docFreq": 8
-    },
-    {
-      "term": "changed",
-      "count": 18,
-      "docFreq": 6
     },
     {
       "term": "claim",
@@ -13136,12 +13607,7 @@
       "docFreq": 5
     },
     {
-      "term": "must",
-      "count": 18,
-      "docFreq": 11
-    },
-    {
-      "term": "paths",
+      "term": "output",
       "count": 18,
       "docFreq": 9
     },
@@ -13149,6 +13615,11 @@
       "term": "still",
       "count": 18,
       "docFreq": 9
+    },
+    {
+      "term": "target",
+      "count": 18,
+      "docFreq": 10
     },
     {
       "term": "tlc",
@@ -13161,9 +13632,14 @@
       "docFreq": 5
     },
     {
-      "term": "add",
+      "term": "branch",
       "count": 17,
-      "docFreq": 11
+      "docFreq": 8
+    },
+    {
+      "term": "cli",
+      "count": 17,
+      "docFreq": 8
     },
     {
       "term": "engine",
@@ -13174,11 +13650,6 @@
       "term": "harness",
       "count": 17,
       "docFreq": 5
-    },
-    {
-      "term": "line",
-      "count": 17,
-      "docFreq": 9
     },
     {
       "term": "proof",
@@ -13196,24 +13667,24 @@
       "docFreq": 13
     },
     {
-      "term": "target",
-      "count": 17,
-      "docFreq": 9
-    },
-    {
       "term": "writing",
       "count": 17,
       "docFreq": 10
     },
     {
-      "term": "branch",
-      "count": 16,
-      "docFreq": 7
-    },
-    {
       "term": "checks",
       "count": 16,
       "docFreq": 9
+    },
+    {
+      "term": "codes",
+      "count": 16,
+      "docFreq": 10
+    },
+    {
+      "term": "diff",
+      "count": 16,
+      "docFreq": 6
     },
     {
       "term": "drive",
@@ -13224,6 +13695,11 @@
       "term": "end",
       "count": 16,
       "docFreq": 6
+    },
+    {
+      "term": "error",
+      "count": 16,
+      "docFreq": 9
     },
     {
       "term": "failure",
@@ -13244,6 +13720,11 @@
       "term": "shape",
       "count": 16,
       "docFreq": 12
+    },
+    {
+      "term": "text",
+      "count": 16,
+      "docFreq": 8
     },
     {
       "term": "version",
@@ -13271,19 +13752,19 @@
       "docFreq": 7
     },
     {
-      "term": "cli",
+      "term": "changes",
       "count": 15,
-      "docFreq": 7
-    },
-    {
-      "term": "codes",
-      "count": 15,
-      "docFreq": 9
+      "docFreq": 10
     },
     {
       "term": "current",
       "count": 15,
       "docFreq": 9
+    },
+    {
+      "term": "default",
+      "count": 15,
+      "docFreq": 7
     },
     {
       "term": "docker",
@@ -13296,14 +13777,24 @@
       "docFreq": 3
     },
     {
+      "term": "language",
+      "count": 15,
+      "docFreq": 7
+    },
+    {
       "term": "means",
       "count": 15,
       "docFreq": 9
     },
     {
-      "term": "output",
+      "term": "missing",
       "count": 15,
-      "docFreq": 8
+      "docFreq": 10
+    },
+    {
+      "term": "node",
+      "count": 15,
+      "docFreq": 7
     },
     {
       "term": "show",
@@ -13316,49 +13807,9 @@
       "docFreq": 6
     },
     {
-      "term": "system",
+      "term": "source",
       "count": 15,
-      "docFreq": 11
-    },
-    {
-      "term": "app",
-      "count": 14,
-      "docFreq": 2
-    },
-    {
-      "term": "counterexample",
-      "count": 14,
-      "docFreq": 6
-    },
-    {
-      "term": "error",
-      "count": 14,
       "docFreq": 8
-    },
-    {
-      "term": "instead",
-      "count": 14,
-      "docFreq": 10
-    },
-    {
-      "term": "last",
-      "count": 14,
-      "docFreq": 8
-    },
-    {
-      "term": "list",
-      "count": 14,
-      "docFreq": 10
-    },
-    {
-      "term": "missing",
-      "count": 14,
-      "docFreq": 9
-    },
-    {
-      "term": "needs",
-      "count": 14,
-      "docFreq": 9
     }
   ],
   "bigrams": [
@@ -13384,23 +13835,23 @@
     },
     {
       "phrase": "or a",
-      "count": 37,
-      "docFreq": 15
+      "count": 38,
+      "docFreq": 16
     },
     {
       "phrase": "if the",
-      "count": 35,
-      "docFreq": 19
-    },
-    {
-      "phrase": "with the",
-      "count": 35,
+      "count": 36,
       "docFreq": 20
     },
     {
-      "phrase": "do not",
-      "count": 34,
+      "phrase": "with the",
+      "count": 36,
       "docFreq": 21
+    },
+    {
+      "phrase": "do not",
+      "count": 35,
+      "docFreq": 22
     },
     {
       "phrase": "when the",
@@ -13409,13 +13860,23 @@
     },
     {
       "phrase": "to the",
-      "count": 31,
+      "count": 32,
+      "docFreq": 19
+    },
+    {
+      "phrase": "from the",
+      "count": 30,
       "docFreq": 18
     },
     {
       "phrase": "the same",
       "count": 30,
       "docFreq": 19
+    },
+    {
+      "phrase": "does not",
+      "count": 28,
+      "docFreq": 12
     },
     {
       "phrase": "in a",
@@ -13433,9 +13894,9 @@
       "docFreq": 3
     },
     {
-      "phrase": "from the",
+      "phrase": "is the",
       "count": 27,
-      "docFreq": 17
+      "docFreq": 15
     },
     {
       "phrase": "what the",
@@ -13443,24 +13904,24 @@
       "docFreq": 15
     },
     {
-      "phrase": "is the",
-      "count": 25,
-      "docFreq": 14
-    },
-    {
       "phrase": "such as",
       "count": 25,
       "docFreq": 8
     },
     {
-      "phrase": "does not",
-      "count": 24,
-      "docFreq": 11
+      "phrase": "of the",
+      "count": 22,
+      "docFreq": 15
     },
     {
       "phrase": "the model",
       "count": 22,
       "docFreq": 5
+    },
+    {
+      "phrase": "when a",
+      "count": 22,
+      "docFreq": 17
     },
     {
       "phrase": "for a",
@@ -13473,19 +13934,14 @@
       "docFreq": 13
     },
     {
-      "phrase": "of the",
-      "count": 21,
-      "docFreq": 14
-    },
-    {
       "phrase": "or the",
       "count": 21,
       "docFreq": 13
     },
     {
-      "phrase": "when a",
+      "phrase": "the skill",
       "count": 21,
-      "docFreq": 16
+      "docFreq": 8
     },
     {
       "phrase": "not a",
@@ -13498,11 +13954,6 @@
       "docFreq": 13
     },
     {
-      "phrase": "the skill",
-      "count": 20,
-      "docFreq": 7
-    },
-    {
       "phrase": "as a",
       "count": 19,
       "docFreq": 11
@@ -13511,6 +13962,11 @@
       "phrase": "use the",
       "count": 19,
       "docFreq": 13
+    },
+    {
+      "phrase": "read the",
+      "count": 18,
+      "docFreq": 11
     },
     {
       "phrase": "the chart",
@@ -13523,14 +13979,19 @@
       "docFreq": 9
     },
     {
+      "phrase": "use for",
+      "count": 18,
+      "docFreq": 18
+    },
+    {
       "phrase": "before you",
       "count": 17,
       "docFreq": 9
     },
     {
-      "phrase": "read the",
+      "phrase": "not the",
       "count": 17,
-      "docFreq": 10
+      "docFreq": 13
     },
     {
       "phrase": "the check",
@@ -13543,9 +14004,9 @@
       "docFreq": 7
     },
     {
-      "phrase": "use for",
-      "count": 17,
-      "docFreq": 17
+      "phrase": "for the",
+      "count": 16,
+      "docFreq": 9
     },
     {
       "phrase": "it is",
@@ -13553,19 +14014,29 @@
       "docFreq": 9
     },
     {
-      "phrase": "not the",
-      "count": 16,
-      "docFreq": 12
-    },
-    {
       "phrase": "the run",
       "count": 16,
       "docFreq": 8
     },
     {
+      "phrase": "what it",
+      "count": 16,
+      "docFreq": 12
+    },
+    {
       "phrase": "with a",
       "count": 16,
       "docFreq": 12
+    },
+    {
+      "phrase": "only when",
+      "count": 15,
+      "docFreq": 10
+    },
+    {
+      "phrase": "run the",
+      "count": 15,
+      "docFreq": 11
     },
     {
       "phrase": "that the",
@@ -13583,19 +14054,9 @@
       "docFreq": 9
     },
     {
-      "phrase": "what it",
-      "count": 15,
-      "docFreq": 11
-    },
-    {
-      "phrase": "for the",
-      "count": 14,
-      "docFreq": 8
-    },
-    {
       "phrase": "the first",
-      "count": 14,
-      "docFreq": 9
+      "count": 15,
+      "docFreq": 10
     },
     {
       "phrase": "the operator",
@@ -13603,7 +14064,12 @@
       "docFreq": 5
     },
     {
-      "phrase": "only when",
+      "phrase": "at the",
+      "count": 13,
+      "docFreq": 10
+    },
+    {
+      "phrase": "on a",
       "count": 13,
       "docFreq": 9
     },
@@ -13613,14 +14079,19 @@
       "docFreq": 7
     },
     {
+      "phrase": "the result",
+      "count": 13,
+      "docFreq": 11
+    },
+    {
+      "phrase": "and a",
+      "count": 12,
+      "docFreq": 8
+    },
+    {
       "phrase": "apply when",
       "count": 12,
       "docFreq": 12
-    },
-    {
-      "phrase": "at the",
-      "count": 12,
-      "docFreq": 9
     },
     {
       "phrase": "it and",
@@ -13628,29 +14099,19 @@
       "docFreq": 8
     },
     {
-      "phrase": "on a",
-      "count": 12,
-      "docFreq": 8
-    },
-    {
-      "phrase": "run the",
-      "count": 12,
-      "docFreq": 10
-    },
-    {
       "phrase": "say what",
       "count": 12,
       "docFreq": 9
     },
     {
+      "phrase": "the base",
+      "count": 12,
+      "docFreq": 7
+    },
+    {
       "phrase": "the host",
       "count": 12,
       "docFreq": 5
-    },
-    {
-      "phrase": "the result",
-      "count": 12,
-      "docFreq": 10
     },
     {
       "phrase": "a check",
@@ -13663,6 +14124,11 @@
       "docFreq": 6
     },
     {
+      "phrase": "exit codes",
+      "count": 11,
+      "docFreq": 7
+    },
+    {
       "phrase": "instead of",
       "count": 11,
       "docFreq": 7
@@ -13673,6 +14139,11 @@
       "docFreq": 10
     },
     {
+      "phrase": "of a",
+      "count": 11,
+      "docFreq": 7
+    },
+    {
       "phrase": "state the",
       "count": 11,
       "docFreq": 9
@@ -13681,6 +14152,11 @@
       "phrase": "the failing",
       "count": 11,
       "docFreq": 3
+    },
+    {
+      "phrase": "the report",
+      "count": 11,
+      "docFreq": 7
     },
     {
       "phrase": "where it",
@@ -13703,11 +14179,6 @@
       "docFreq": 7
     },
     {
-      "phrase": "exit codes",
-      "count": 10,
-      "docFreq": 6
-    },
-    {
       "phrase": "give the",
       "count": 10,
       "docFreq": 10
@@ -13718,19 +14189,14 @@
       "docFreq": 7
     },
     {
-      "phrase": "the base",
+      "phrase": "the change",
       "count": 10,
-      "docFreq": 6
+      "docFreq": 5
     },
     {
       "phrase": "the property",
       "count": 10,
       "docFreq": 2
-    },
-    {
-      "phrase": "the report",
-      "count": 10,
-      "docFreq": 6
     },
     {
       "phrase": "the target",
@@ -13746,21 +14212,6 @@
       "phrase": "a bug",
       "count": 9,
       "docFreq": 5
-    },
-    {
-      "phrase": "a change",
-      "count": 9,
-      "docFreq": 6
-    },
-    {
-      "phrase": "a real",
-      "count": 9,
-      "docFreq": 6
-    },
-    {
-      "phrase": "after the",
-      "count": 9,
-      "docFreq": 8
     }
   ],
   "trigrams": [
@@ -13838,6 +14289,11 @@
       "phrase": "is not a",
       "count": 5,
       "docFreq": 4
+    },
+    {
+      "phrase": "it does not",
+      "count": 5,
+      "docFreq": 5
     },
     {
       "phrase": "it to the",
@@ -14006,11 +14462,6 @@
     },
     {
       "phrase": "is that base",
-      "count": 4,
-      "docFreq": 4
-    },
-    {
-      "phrase": "it does not",
       "count": 4,
       "docFreq": 4
     },
@@ -14205,21 +14656,22 @@
     },
     "verify family": {
       "totals": {
-        "check": 63,
+        "check": 64,
         "verification": 40,
-        "test": 28,
+        "test": 29,
         "verify": 17,
         "checks": 15,
         "proof": 15,
+        "tests": 9,
+        "prove": 8,
         "confirm": 8,
-        "tests": 7,
-        "prove": 7,
         "verified": 6,
         "proves": 6,
         "checked": 6,
+        "validated": 3,
+        "validation": 3,
         "confirmed": 3,
         "proven": 3,
-        "validation": 2,
         "assert": 2,
         "assertion": 2,
         "testing": 2,
@@ -14239,6 +14691,7 @@
         "principle-test-behavior-not-implementation": 12,
         "maintain-verification-skill": 10,
         "statechart": 10,
+        "architecture-diff": 9,
         "fix-ci": 9,
         "hitl-mode": 9,
         "statechart-tla": 9,
@@ -14304,19 +14757,20 @@
     },
     "evidence noun": {
       "totals": {
-        "evidence": 34,
-        "result": 24,
-        "output": 15,
+        "evidence": 37,
+        "result": 26,
+        "output": 18,
         "proof": 15,
         "artifact": 4,
+        "artifacts": 3,
         "results": 2,
-        "artifacts": 2,
         "outputs": 1,
         "proofs": 1
       },
       "skillsUsing": {
         "create-verification-skill": 13,
         "maintain-formal-verification-skill": 11,
+        "architecture-diff": 9,
         "benchmark-checklist": 9,
         "hitl-mode": 9,
         "statechart": 9,
@@ -14350,10 +14804,10 @@
         "task": 7,
         "instructions": 6,
         "goal": 6,
+        "prompt": 5,
         "job": 5,
         "instruction": 5,
-        "prompt": 4,
-        "request": 3,
+        "request": 4,
         "descriptions": 2,
         "goals": 2,
         "prompts": 1
@@ -14371,6 +14825,7 @@
         "principle-make-the-claim-checkable": 3,
         "sharpen": 3,
         "teach": 3,
+        "architecture-diff": 2,
         "create-formal-verification-skill": 2,
         "how": 2,
         "principle-encode-lessons-in-structure": 2,
@@ -14384,13 +14839,14 @@
     },
     "code container": {
       "totals": {
-        "code": 102,
+        "code": 103,
         "repo": 28,
         "project": 16,
         "codebase": 5,
+        "repository": 4,
         "checkout": 3,
-        "repository": 3,
         "workspace": 2,
+        "repositories": 1,
         "workspaces": 1,
         "repos": 1
       },
@@ -14407,6 +14863,7 @@
         "benchmark-checklist": 4,
         "hitl-mode": 4,
         "technical-writing": 4,
+        "architecture-diff": 3,
         "how": 3,
         "principle-explain-the-number": 3,
         "principle-test-behavior-not-implementation": 3,
@@ -14424,14 +14881,14 @@
     },
     "skill kind": {
       "totals": {
-        "skill": 104,
+        "skill": 106,
         "agent": 21,
+        "base": 20,
         "engine": 18,
-        "base": 17,
         "mode": 15,
         "skills": 13,
+        "leaves": 7,
         "engines": 7,
-        "leaves": 6,
         "subagent": 5,
         "subagents": 3,
         "modes": 2,
@@ -14449,6 +14906,7 @@
         "statechart-lean": 8,
         "statechart-tla": 8,
         "statechart-spin": 7,
+        "architecture-diff": 6,
         "technical-writing": 6,
         "fix-ci": 4,
         "ubiquitous-language": 3,
@@ -14466,15 +14924,15 @@
     },
     "run noun": {
       "totals": {
-        "run": 107,
+        "run": 112,
         "runs": 32,
-        "pass": 29,
+        "pass": 30,
         "session": 7,
         "ran": 5,
         "running": 5,
         "passes": 5,
+        "passed": 4,
         "sessions": 4,
-        "passed": 3,
         "passing": 2,
         "iteration": 2,
         "iterations": 1,
@@ -14495,6 +14953,7 @@
         "automate-me": 9,
         "statechart-lean": 9,
         "principle-make-operations-idempotent": 8,
+        "architecture-diff": 7,
         "principle-explain-the-number": 7,
         "teach": 6,
         "hitl-mode": 5,
@@ -14510,13 +14969,13 @@
       "totals": {
         "state": 66,
         "say": 34,
-        "report": 28,
+        "report": 30,
         "states": 23,
         "tell": 13,
         "hand off": 7,
         "says": 6,
         "reports": 6,
-        "present": 4,
+        "present": 5,
         "stated": 3,
         "said": 2,
         "reply": 2,
@@ -14541,6 +15000,7 @@
         "fix-ci": 6,
         "principle-fix-root-causes": 4,
         "unslop": 4,
+        "architecture-diff": 3,
         "how": 3,
         "principle-encode-the-domain": 3,
         "principle-make-operations-idempotent": 3,
@@ -14559,14 +15019,14 @@
     },
     "change noun": {
       "totals": {
-        "change": 52,
+        "change": 53,
         "fix": 36,
-        "changed": 18,
+        "changed": 22,
         "update": 16,
+        "changes": 14,
         "edit": 13,
-        "changes": 12,
+        "diff": 12,
         "edits": 8,
-        "diff": 6,
         "rewrite": 6,
         "updated": 4,
         "fixed": 3,
@@ -14580,6 +15040,7 @@
         "maintain-formal-verification-skill": 45,
         "fix-ci": 31,
         "maintain-verification-skill": 18,
+        "architecture-diff": 13,
         "create-formal-verification-skill": 13,
         "hitl-mode": 12,
         "automate-me": 8,
@@ -14633,7 +15094,7 @@
     },
     "formal noun": {
       "totals": {
-        "model": 43,
+        "model": 45,
         "property": 21,
         "verifier": 8,
         "theorem": 7,
@@ -14650,6 +15111,7 @@
         "statechart-tla": 11,
         "statechart-lean": 7,
         "statechart": 4,
+        "architecture-diff": 2,
         "maintain-verification-skill": 2,
         "ubiquitous-language": 2,
         "automate-me": 1,
@@ -14667,15 +15129,15 @@
     "emDash": 0,
     "enDash": 0,
     "hyphenAsDash": 29,
-    "semicolons": 46,
+    "semicolons": 52,
     "etc": 1,
     "boldLabels": 0,
-    "you": 103,
+    "you": 104,
     "modality": {
-      "must": 18,
-      "should": 10,
+      "must": 19,
+      "should": 11,
       "may": 6,
-      "never": 40,
+      "never": 41,
       "always": 4
     },
     "banned": {
@@ -14706,28 +15168,28 @@
   "allFrequency": [
     {
       "term": "one",
-      "count": 139,
-      "docFreq": 28
-    },
-    {
-      "term": "code",
-      "count": 112,
-      "docFreq": 24
+      "count": 141,
+      "docFreq": 29
     },
     {
       "term": "run",
-      "count": 110,
-      "docFreq": 18
+      "count": 115,
+      "docFreq": 19
+    },
+    {
+      "term": "code",
+      "count": 113,
+      "docFreq": 25
     },
     {
       "term": "skill",
-      "count": 103,
-      "docFreq": 15
+      "count": 105,
+      "docFreq": 16
     },
     {
       "term": "use",
-      "count": 77,
-      "docFreq": 22
+      "count": 80,
+      "docFreq": 23
     },
     {
       "term": "state",
@@ -14736,18 +15198,18 @@
     },
     {
       "term": "every",
-      "count": 70,
-      "docFreq": 24
+      "count": 71,
+      "docFreq": 25
     },
     {
       "term": "check",
-      "count": 68,
-      "docFreq": 18
+      "count": 69,
+      "docFreq": 19
     },
     {
       "term": "change",
-      "count": 57,
-      "docFreq": 17
+      "count": 58,
+      "docFreq": 18
     },
     {
       "term": "user",
@@ -14756,8 +15218,8 @@
     },
     {
       "term": "model",
-      "count": 48,
-      "docFreq": 10
+      "count": 50,
+      "docFreq": 11
     },
     {
       "term": "step",
@@ -14776,8 +15238,13 @@
     },
     {
       "term": "first",
-      "count": 42,
-      "docFreq": 20
+      "count": 43,
+      "docFreq": 21
+    },
+    {
+      "term": "read",
+      "count": 43,
+      "docFreq": 22
     },
     {
       "term": "write",
@@ -14785,9 +15252,14 @@
       "docFreq": 21
     },
     {
-      "term": "read",
+      "term": "never",
       "count": 41,
-      "docFreq": 21
+      "docFreq": 18
+    },
+    {
+      "term": "evidence",
+      "count": 40,
+      "docFreq": 16
     },
     {
       "term": "fix",
@@ -14795,19 +15267,9 @@
       "docFreq": 12
     },
     {
-      "term": "never",
-      "count": 40,
-      "docFreq": 17
-    },
-    {
-      "term": "evidence",
-      "count": 37,
-      "docFreq": 15
-    },
-    {
       "term": "keep",
-      "count": 36,
-      "docFreq": 15
+      "count": 38,
+      "docFreq": 16
     },
     {
       "term": "runs",
@@ -14820,6 +15282,11 @@
       "docFreq": 12
     },
     {
+      "term": "file",
+      "count": 34,
+      "docFreq": 18
+    },
+    {
       "term": "commit",
       "count": 33,
       "docFreq": 9
@@ -14830,19 +15297,19 @@
       "docFreq": 9
     },
     {
-      "term": "chart",
-      "count": 32,
-      "docFreq": 4
-    },
-    {
-      "term": "file",
-      "count": 32,
-      "docFreq": 17
+      "term": "report",
+      "count": 33,
+      "docFreq": 14
     },
     {
       "term": "test",
+      "count": 33,
+      "docFreq": 14
+    },
+    {
+      "term": "chart",
       "count": 32,
-      "docFreq": 13
+      "docFreq": 4
     },
     {
       "term": "command",
@@ -14850,9 +15317,14 @@
       "docFreq": 12
     },
     {
-      "term": "report",
+      "term": "new",
       "count": 31,
-      "docFreq": 13
+      "docFreq": 12
+    },
+    {
+      "term": "pass",
+      "count": 31,
+      "docFreq": 12
     },
     {
       "term": "work",
@@ -14860,14 +15332,14 @@
       "docFreq": 14
     },
     {
-      "term": "new",
+      "term": "two",
       "count": 30,
-      "docFreq": 11
+      "docFreq": 16
     },
     {
-      "term": "pass",
-      "count": 30,
-      "docFreq": 11
+      "term": "real",
+      "count": 28,
+      "docFreq": 14
     },
     {
       "term": "skills",
@@ -14875,18 +15347,23 @@
       "docFreq": 9
     },
     {
-      "term": "two",
-      "count": 28,
-      "docFreq": 15
-    },
-    {
       "term": "feature",
       "count": 27,
       "docFreq": 5
     },
     {
-      "term": "real",
+      "term": "result",
       "count": 27,
+      "docFreq": 15
+    },
+    {
+      "term": "base",
+      "count": 26,
+      "docFreq": 9
+    },
+    {
+      "term": "files",
+      "count": 26,
       "docFreq": 13
     },
     {
@@ -14915,9 +15392,9 @@
       "docFreq": 6
     },
     {
-      "term": "result",
+      "term": "directory",
       "count": 25,
-      "docFreq": 14
+      "docFreq": 9
     },
     {
       "term": "states",
@@ -14933,11 +15410,6 @@
       "term": "apply",
       "count": 23,
       "docFreq": 20
-    },
-    {
-      "term": "base",
-      "count": 23,
-      "docFreq": 8
     },
     {
       "term": "lean",
@@ -14960,9 +15432,19 @@
       "docFreq": 7
     },
     {
+      "term": "add",
+      "count": 22,
+      "docFreq": 12
+    },
+    {
       "term": "ask",
       "count": 22,
       "docFreq": 12
+    },
+    {
+      "term": "changed",
+      "count": 22,
+      "docFreq": 7
     },
     {
       "term": "failing",
@@ -14973,6 +15455,11 @@
       "term": "steps",
       "count": 22,
       "docFreq": 10
+    },
+    {
+      "term": "without",
+      "count": 22,
+      "docFreq": 13
     },
     {
       "term": "agent",
@@ -15000,19 +15487,19 @@
       "docFreq": 6
     },
     {
+      "term": "tool",
+      "count": 21,
+      "docFreq": 8
+    },
+    {
       "term": "data",
       "count": 20,
       "docFreq": 8
     },
     {
-      "term": "directory",
+      "term": "exit",
       "count": 20,
-      "docFreq": 8
-    },
-    {
-      "term": "files",
-      "count": 20,
-      "docFreq": 12
+      "docFreq": 7
     },
     {
       "term": "next",
@@ -15020,19 +15507,9 @@
       "docFreq": 11
     },
     {
-      "term": "without",
-      "count": 20,
-      "docFreq": 12
-    },
-    {
       "term": "coyote",
       "count": 19,
       "docFreq": 2
-    },
-    {
-      "term": "exit",
-      "count": 19,
-      "docFreq": 6
     },
     {
       "term": "give",
@@ -15040,24 +15517,29 @@
       "docFreq": 14
     },
     {
+      "term": "line",
+      "count": 19,
+      "docFreq": 10
+    },
+    {
+      "term": "must",
+      "count": 19,
+      "docFreq": 12
+    },
+    {
+      "term": "paths",
+      "count": 19,
+      "docFreq": 10
+    },
+    {
       "term": "tla",
       "count": 19,
       "docFreq": 4
     },
     {
-      "term": "tool",
-      "count": 19,
-      "docFreq": 7
-    },
-    {
       "term": "verify",
       "count": 19,
       "docFreq": 8
-    },
-    {
-      "term": "changed",
-      "count": 18,
-      "docFreq": 6
     },
     {
       "term": "claim",
@@ -15080,12 +15562,7 @@
       "docFreq": 5
     },
     {
-      "term": "must",
-      "count": 18,
-      "docFreq": 11
-    },
-    {
-      "term": "paths",
+      "term": "output",
       "count": 18,
       "docFreq": 9
     },
@@ -15093,6 +15570,11 @@
       "term": "still",
       "count": 18,
       "docFreq": 9
+    },
+    {
+      "term": "target",
+      "count": 18,
+      "docFreq": 10
     },
     {
       "term": "tlc",
@@ -15105,9 +15587,14 @@
       "docFreq": 5
     },
     {
-      "term": "add",
+      "term": "branch",
       "count": 17,
-      "docFreq": 11
+      "docFreq": 8
+    },
+    {
+      "term": "cli",
+      "count": 17,
+      "docFreq": 8
     },
     {
       "term": "engine",
@@ -15118,11 +15605,6 @@
       "term": "harness",
       "count": 17,
       "docFreq": 5
-    },
-    {
-      "term": "line",
-      "count": 17,
-      "docFreq": 9
     },
     {
       "term": "proof",
@@ -15140,24 +15622,24 @@
       "docFreq": 13
     },
     {
-      "term": "target",
-      "count": 17,
-      "docFreq": 9
-    },
-    {
       "term": "writing",
       "count": 17,
       "docFreq": 10
     },
     {
-      "term": "branch",
-      "count": 16,
-      "docFreq": 7
-    },
-    {
       "term": "checks",
       "count": 16,
       "docFreq": 9
+    },
+    {
+      "term": "codes",
+      "count": 16,
+      "docFreq": 10
+    },
+    {
+      "term": "diff",
+      "count": 16,
+      "docFreq": 6
     },
     {
       "term": "drive",
@@ -15168,6 +15650,11 @@
       "term": "end",
       "count": 16,
       "docFreq": 6
+    },
+    {
+      "term": "error",
+      "count": 16,
+      "docFreq": 9
     },
     {
       "term": "failure",
@@ -15188,6 +15675,11 @@
       "term": "shape",
       "count": 16,
       "docFreq": 12
+    },
+    {
+      "term": "text",
+      "count": 16,
+      "docFreq": 8
     },
     {
       "term": "version",
@@ -15215,19 +15707,19 @@
       "docFreq": 7
     },
     {
-      "term": "cli",
+      "term": "changes",
       "count": 15,
-      "docFreq": 7
-    },
-    {
-      "term": "codes",
-      "count": 15,
-      "docFreq": 9
+      "docFreq": 10
     },
     {
       "term": "current",
       "count": 15,
       "docFreq": 9
+    },
+    {
+      "term": "default",
+      "count": 15,
+      "docFreq": 7
     },
     {
       "term": "docker",
@@ -15240,14 +15732,24 @@
       "docFreq": 3
     },
     {
+      "term": "language",
+      "count": 15,
+      "docFreq": 7
+    },
+    {
       "term": "means",
       "count": 15,
       "docFreq": 9
     },
     {
-      "term": "output",
+      "term": "missing",
       "count": 15,
-      "docFreq": 8
+      "docFreq": 10
+    },
+    {
+      "term": "node",
+      "count": 15,
+      "docFreq": 7
     },
     {
       "term": "show",
@@ -15258,6 +15760,11 @@
       "term": "side",
       "count": 15,
       "docFreq": 6
+    },
+    {
+      "term": "source",
+      "count": 15,
+      "docFreq": 8
     },
     {
       "term": "system",
@@ -15275,11 +15782,6 @@
       "docFreq": 6
     },
     {
-      "term": "error",
-      "count": 14,
-      "docFreq": 8
-    },
-    {
       "term": "instead",
       "count": 14,
       "docFreq": 10
@@ -15295,19 +15797,9 @@
       "docFreq": 10
     },
     {
-      "term": "missing",
-      "count": 14,
-      "docFreq": 9
-    },
-    {
       "term": "needs",
       "count": 14,
       "docFreq": 9
-    },
-    {
-      "term": "node",
-      "count": 14,
-      "docFreq": 6
     },
     {
       "term": "operator",
@@ -15330,9 +15822,9 @@
       "docFreq": 7
     },
     {
-      "term": "source",
+      "term": "three",
       "count": 14,
-      "docFreq": 7
+      "docFreq": 10
     },
     {
       "term": "whether",
@@ -15355,14 +15847,9 @@
       "docFreq": 7
     },
     {
-      "term": "changes",
+      "term": "design",
       "count": 13,
       "docFreq": 9
-    },
-    {
-      "term": "default",
-      "count": 13,
-      "docFreq": 6
     },
     {
       "term": "edit",
@@ -15376,11 +15863,6 @@
     },
     {
       "term": "generated",
-      "count": 13,
-      "docFreq": 6
-    },
-    {
-      "term": "language",
       "count": 13,
       "docFreq": 6
     },
@@ -15415,6 +15897,11 @@
       "docFreq": 5
     },
     {
+      "term": "tree",
+      "count": 13,
+      "docFreq": 7
+    },
+    {
       "term": "answer",
       "count": 12,
       "docFreq": 10
@@ -15433,11 +15920,6 @@
       "term": "commands",
       "count": 12,
       "docFreq": 7
-    },
-    {
-      "term": "design",
-      "count": 12,
-      "docFreq": 8
     },
     {
       "term": "exists",
@@ -15510,14 +15992,9 @@
       "docFreq": 6
     },
     {
-      "term": "three",
+      "term": "works",
       "count": 12,
-      "docFreq": 9
-    },
-    {
-      "term": "tree",
-      "count": 12,
-      "docFreq": 6
+      "docFreq": 7
     },
     {
       "term": "back",
@@ -15555,7 +16032,17 @@
       "docFreq": 8
     },
     {
+      "term": "live",
+      "count": 11,
+      "docFreq": 6
+    },
+    {
       "term": "makes",
+      "count": 11,
+      "docFreq": 5
+    },
+    {
+      "term": "mermaid",
       "count": 11,
       "docFreq": 5
     },
@@ -15580,7 +16067,7 @@
       "docFreq": 7
     },
     {
-      "term": "text",
+      "term": "tests",
       "count": 11,
       "docFreq": 7
     },
@@ -15603,11 +16090,6 @@
       "term": "windows",
       "count": 11,
       "docFreq": 5
-    },
-    {
-      "term": "works",
-      "count": 11,
-      "docFreq": 6
     },
     {
       "term": "across",
@@ -15650,6 +16132,11 @@
       "docFreq": 7
     },
     {
+      "term": "inside",
+      "count": 10,
+      "docFreq": 6
+    },
+    {
       "term": "install",
       "count": 10,
       "docFreq": 7
@@ -15665,14 +16152,14 @@
       "docFreq": 3
     },
     {
-      "term": "live",
-      "count": 10,
-      "docFreq": 5
-    },
-    {
       "term": "primary",
       "count": 10,
       "docFreq": 7
+    },
+    {
+      "term": "prove",
+      "count": 10,
+      "docFreq": 6
     },
     {
       "term": "question",
@@ -15688,6 +16175,11 @@
       "term": "rerun",
       "count": 10,
       "docFreq": 4
+    },
+    {
+      "term": "see",
+      "count": 10,
+      "docFreq": 9
     },
     {
       "term": "small",
@@ -15715,6 +16207,11 @@
       "docFreq": 5
     },
     {
+      "term": "written",
+      "count": 10,
+      "docFreq": 6
+    },
+    {
       "term": "broken",
       "count": 9,
       "docFreq": 5
@@ -15725,6 +16222,11 @@
       "docFreq": 7
     },
     {
+      "term": "component",
+      "count": 9,
+      "docFreq": 1
+    },
+    {
       "term": "config",
       "count": 9,
       "docFreq": 4
@@ -15733,6 +16235,26 @@
       "term": "cut",
       "count": 9,
       "docFreq": 6
+    },
+    {
+      "term": "diagram",
+      "count": 9,
+      "docFreq": 2
+    },
+    {
+      "term": "draw",
+      "count": 9,
+      "docFreq": 4
+    },
+    {
+      "term": "edge",
+      "count": 9,
+      "docFreq": 5
+    },
+    {
+      "term": "edges",
+      "count": 9,
+      "docFreq": 2
     },
     {
       "term": "edits",
@@ -15748,6 +16270,11 @@
       "term": "follow",
       "count": 9,
       "docFreq": 7
+    },
+    {
+      "term": "labels",
+      "count": 9,
+      "docFreq": 4
     },
     {
       "term": "like",
@@ -15775,6 +16302,11 @@
       "docFreq": 3
     },
     {
+      "term": "none",
+      "count": 9,
+      "docFreq": 7
+    },
+    {
       "term": "open",
       "count": 9,
       "docFreq": 9
@@ -15790,9 +16322,9 @@
       "docFreq": 4
     },
     {
-      "term": "prove",
+      "term": "raw",
       "count": 9,
-      "docFreq": 5
+      "docFreq": 6
     },
     {
       "term": "read-only",
@@ -15821,11 +16353,6 @@
     },
     {
       "term": "short",
-      "count": 9,
-      "docFreq": 6
-    },
-    {
-      "term": "tests",
       "count": 9,
       "docFreq": 6
     },
@@ -15895,11 +16422,6 @@
       "docFreq": 6
     },
     {
-      "term": "diff",
-      "count": 8,
-      "docFreq": 5
-    },
-    {
       "term": "directly",
       "count": 8,
       "docFreq": 5
@@ -15913,11 +16435,6 @@
       "term": "domain",
       "count": 8,
       "docFreq": 4
-    },
-    {
-      "term": "draw",
-      "count": 8,
-      "docFreq": 3
     },
     {
       "term": "else",
@@ -15960,24 +16477,29 @@
       "docFreq": 6
     },
     {
+      "term": "git",
+      "count": 8,
+      "docFreq": 4
+    },
+    {
       "term": "hand",
       "count": 8,
       "docFreq": 6
     },
     {
-      "term": "inside",
+      "term": "import",
       "count": 8,
-      "docFreq": 5
+      "docFreq": 1
+    },
+    {
+      "term": "imports",
+      "count": 8,
+      "docFreq": 1
     },
     {
       "term": "just",
       "count": 8,
       "docFreq": 6
-    },
-    {
-      "term": "labels",
-      "count": 8,
-      "docFreq": 3
     },
     {
       "term": "launch",
@@ -16010,14 +16532,14 @@
       "docFreq": 6
     },
     {
-      "term": "none",
-      "count": 8,
-      "docFreq": 6
-    },
-    {
       "term": "owns",
       "count": 8,
       "docFreq": 5
+    },
+    {
+      "term": "range",
+      "count": 8,
+      "docFreq": 3
     },
     {
       "term": "reach",
@@ -16043,11 +16565,6 @@
       "term": "sections",
       "count": 8,
       "docFreq": 5
-    },
-    {
-      "term": "see",
-      "count": 8,
-      "docFreq": 8
     },
     {
       "term": "sentences",
@@ -16085,11 +16602,6 @@
       "docFreq": 3
     },
     {
-      "term": "written",
-      "count": 8,
-      "docFreq": 5
-    },
-    {
       "term": "already",
       "count": 7,
       "docFreq": 6
@@ -16110,6 +16622,11 @@
       "docFreq": 4
     },
     {
+      "term": "calls",
+      "count": 7,
+      "docFreq": 4
+    },
+    {
       "term": "cleanup",
       "count": 7,
       "docFreq": 2
@@ -16123,6 +16640,16 @@
       "term": "container",
       "count": 7,
       "docFreq": 6
+    },
+    {
+      "term": "context",
+      "count": 7,
+      "docFreq": 5
+    },
+    {
+      "term": "core",
+      "count": 7,
+      "docFreq": 5
     },
     {
       "term": "dashes",
@@ -16200,6 +16727,11 @@
       "docFreq": 6
     },
     {
+      "term": "images",
+      "count": 7,
+      "docFreq": 3
+    },
+    {
       "term": "implementation",
       "count": 7,
       "docFreq": 3
@@ -16215,6 +16747,11 @@
       "docFreq": 3
     },
     {
+      "term": "internal",
+      "count": 7,
+      "docFreq": 6
+    },
+    {
       "term": "invalid",
       "count": 7,
       "docFreq": 4
@@ -16223,6 +16760,11 @@
       "term": "invariant",
       "count": 7,
       "docFreq": 4
+    },
+    {
+      "term": "leaves",
+      "count": 7,
+      "docFreq": 6
     },
     {
       "term": "lemma",
@@ -16245,14 +16787,19 @@
       "docFreq": 2
     },
     {
+      "term": "match",
+      "count": 7,
+      "docFreq": 5
+    },
+    {
       "term": "measured",
       "count": 7,
       "docFreq": 3
     },
     {
-      "term": "mermaid",
+      "term": "merge",
       "count": 7,
-      "docFreq": 4
+      "docFreq": 5
     },
     {
       "term": "models",
@@ -16300,11 +16847,6 @@
       "docFreq": 6
     },
     {
-      "term": "raw",
-      "count": 7,
-      "docFreq": 5
-    },
-    {
       "term": "reader",
       "count": 7,
       "docFreq": 6
@@ -16320,6 +16862,21 @@
       "docFreq": 7
     },
     {
+      "term": "removed",
+      "count": 7,
+      "docFreq": 5
+    },
+    {
+      "term": "render",
+      "count": 7,
+      "docFreq": 4
+    },
+    {
+      "term": "renderer",
+      "count": 7,
+      "docFreq": 2
+    },
+    {
       "term": "repos",
       "count": 7,
       "docFreq": 4
@@ -16330,9 +16887,19 @@
       "docFreq": 5
     },
     {
+      "term": "script",
+      "count": 7,
+      "docFreq": 5
+    },
+    {
       "term": "second",
       "count": 7,
       "docFreq": 6
+    },
+    {
+      "term": "skipped",
+      "count": 7,
+      "docFreq": 7
     },
     {
       "term": "something",
@@ -16378,6 +16945,11 @@
       "term": "applies",
       "count": 6,
       "docFreq": 5
+    },
+    {
+      "term": "architecture",
+      "count": 6,
+      "docFreq": 3
     },
     {
       "term": "arrow",
@@ -16435,11 +17007,6 @@
       "docFreq": 5
     },
     {
-      "term": "core",
-      "count": 6,
-      "docFreq": 4
-    },
-    {
       "term": "cover",
       "count": 6,
       "docFreq": 4
@@ -16450,14 +17017,14 @@
       "docFreq": 3
     },
     {
+      "term": "covers",
+      "count": 6,
+      "docFreq": 4
+    },
+    {
       "term": "deeper",
       "count": 6,
       "docFreq": 2
-    },
-    {
-      "term": "diagram",
-      "count": 6,
-      "docFreq": 1
     },
     {
       "term": "discipline",
@@ -16473,6 +17040,16 @@
       "term": "docs",
       "count": 6,
       "docFreq": 6
+    },
+    {
+      "term": "exits",
+      "count": 6,
+      "docFreq": 4
+    },
+    {
+      "term": "external",
+      "count": 6,
+      "docFreq": 5
     },
     {
       "term": "fail",
@@ -16495,6 +17072,11 @@
       "docFreq": 5
     },
     {
+      "term": "github",
+      "count": 6,
+      "docFreq": 2
+    },
+    {
       "term": "glossary",
       "count": 6,
       "docFreq": 1
@@ -16515,14 +17097,14 @@
       "docFreq": 3
     },
     {
-      "term": "images",
-      "count": 6,
-      "docFreq": 2
-    },
-    {
       "term": "inline",
       "count": 6,
       "docFreq": 3
+    },
+    {
+      "term": "input",
+      "count": 6,
+      "docFreq": 4
     },
     {
       "term": "inputs",
@@ -16535,17 +17117,12 @@
       "docFreq": 5
     },
     {
-      "term": "internal",
-      "count": 6,
-      "docFreq": 5
-    },
-    {
       "term": "leave",
       "count": 6,
       "docFreq": 5
     },
     {
-      "term": "leaves",
+      "term": "let",
       "count": 6,
       "docFreq": 5
     },
@@ -16565,19 +17142,14 @@
       "docFreq": 6
     },
     {
-      "term": "match",
-      "count": 6,
-      "docFreq": 4
-    },
-    {
       "term": "may",
       "count": 6,
       "docFreq": 6
     },
     {
-      "term": "merge",
+      "term": "meaning",
       "count": 6,
-      "docFreq": 4
+      "docFreq": 6
     },
     {
       "term": "need",
@@ -16620,6 +17192,11 @@
       "docFreq": 2
     },
     {
+      "term": "prompt",
+      "count": 6,
+      "docFreq": 3
+    },
+    {
       "term": "properties",
       "count": 6,
       "docFreq": 4
@@ -16635,14 +17212,14 @@
       "docFreq": 5
     },
     {
+      "term": "runtime",
+      "count": 6,
+      "docFreq": 6
+    },
+    {
       "term": "says",
       "count": 6,
       "docFreq": 5
-    },
-    {
-      "term": "script",
-      "count": 6,
-      "docFreq": 4
     },
     {
       "term": "sequence",
@@ -16663,11 +17240,6 @@
       "term": "single",
       "count": 6,
       "docFreq": 4
-    },
-    {
-      "term": "skipped",
-      "count": 6,
-      "docFreq": 6
     },
     {
       "term": "spec",
@@ -16695,6 +17267,11 @@
       "docFreq": 4
     },
     {
+      "term": "turn",
+      "count": 6,
+      "docFreq": 5
+    },
+    {
       "term": "unproven",
       "count": 6,
       "docFreq": 1
@@ -16706,6 +17283,16 @@
     },
     {
       "term": "usually",
+      "count": 6,
+      "docFreq": 4
+    },
+    {
+      "term": "within",
+      "count": 6,
+      "docFreq": 4
+    },
+    {
+      "term": "working",
       "count": 6,
       "docFreq": 4
     },
@@ -16775,11 +17362,6 @@
       "docFreq": 1
     },
     {
-      "term": "calls",
-      "count": 5,
-      "docFreq": 3
-    },
-    {
       "term": "cause",
       "count": 5,
       "docFreq": 3
@@ -16815,19 +17397,19 @@
       "docFreq": 3
     },
     {
-      "term": "context",
+      "term": "configuration",
       "count": 5,
-      "docFreq": 4
+      "docFreq": 3
+    },
+    {
+      "term": "contract",
+      "count": 5,
+      "docFreq": 2
     },
     {
       "term": "copy",
       "count": 5,
       "docFreq": 5
-    },
-    {
-      "term": "covers",
-      "count": 5,
-      "docFreq": 3
     },
     {
       "term": "database",
@@ -16855,22 +17437,7 @@
       "docFreq": 4
     },
     {
-      "term": "edge",
-      "count": 5,
-      "docFreq": 4
-    },
-    {
-      "term": "edges",
-      "count": 5,
-      "docFreq": 1
-    },
-    {
       "term": "exception",
-      "count": 5,
-      "docFreq": 3
-    },
-    {
-      "term": "exits",
       "count": 5,
       "docFreq": 3
     },
@@ -16878,11 +17445,6 @@
       "term": "export",
       "count": 5,
       "docFreq": 3
-    },
-    {
-      "term": "external",
-      "count": 5,
-      "docFreq": 4
     },
     {
       "term": "facts",
@@ -16930,6 +17492,11 @@
       "docFreq": 3
     },
     {
+      "term": "graph",
+      "count": 5,
+      "docFreq": 3
+    },
+    {
       "term": "happens",
       "count": 5,
       "docFreq": 5
@@ -16950,11 +17517,6 @@
       "docFreq": 2
     },
     {
-      "term": "input",
-      "count": 5,
-      "docFreq": 3
-    },
-    {
       "term": "key",
       "count": 5,
       "docFreq": 3
@@ -16970,9 +17532,9 @@
       "docFreq": 3
     },
     {
-      "term": "let",
+      "term": "local",
       "count": 5,
-      "docFreq": 4
+      "docFreq": 5
     },
     {
       "term": "looks",
@@ -16986,11 +17548,6 @@
     },
     {
       "term": "macos",
-      "count": 5,
-      "docFreq": 5
-    },
-    {
-      "term": "meaning",
       "count": 5,
       "docFreq": 5
     },
@@ -17065,17 +17622,17 @@
       "docFreq": 5
     },
     {
+      "term": "present",
+      "count": 5,
+      "docFreq": 4
+    },
+    {
       "term": "print",
       "count": 5,
       "docFreq": 2
     },
     {
       "term": "promela",
-      "count": 5,
-      "docFreq": 2
-    },
-    {
-      "term": "prompt",
       "count": 5,
       "docFreq": 2
     },
@@ -17090,14 +17647,24 @@
       "docFreq": 4
     },
     {
+      "term": "pure",
+      "count": 5,
+      "docFreq": 3
+    },
+    {
       "term": "ran",
       "count": 5,
       "docFreq": 4
     },
     {
-      "term": "range",
+      "term": "reading",
       "count": 5,
-      "docFreq": 2
+      "docFreq": 5
+    },
+    {
+      "term": "reads",
+      "count": 5,
+      "docFreq": 5
     },
     {
       "term": "recent",
@@ -17105,9 +17672,29 @@
       "docFreq": 3
     },
     {
+      "term": "relative",
+      "count": 5,
+      "docFreq": 4
+    },
+    {
+      "term": "request",
+      "count": 5,
+      "docFreq": 2
+    },
+    {
+      "term": "resolved",
+      "count": 5,
+      "docFreq": 3
+    },
+    {
       "term": "retries",
       "count": 5,
       "docFreq": 5
+    },
+    {
+      "term": "revisions",
+      "count": 5,
+      "docFreq": 1
     },
     {
       "term": "root",
@@ -17125,14 +17712,14 @@
       "docFreq": 5
     },
     {
-      "term": "runtime",
-      "count": 5,
-      "docFreq": 5
-    },
-    {
       "term": "section",
       "count": 5,
       "docFreq": 3
+    },
+    {
+      "term": "separate",
+      "count": 5,
+      "docFreq": 5
     },
     {
       "term": "sessions",
@@ -17165,6 +17752,16 @@
       "docFreq": 3
     },
     {
+      "term": "stale",
+      "count": 5,
+      "docFreq": 4
+    },
+    {
+      "term": "static",
+      "count": 5,
+      "docFreq": 3
+    },
+    {
       "term": "stay",
       "count": 5,
       "docFreq": 5
@@ -17175,9 +17772,24 @@
       "docFreq": 3
     },
     {
+      "term": "strings",
+      "count": 5,
+      "docFreq": 3
+    },
+    {
       "term": "subagents",
       "count": 5,
       "docFreq": 2
+    },
+    {
+      "term": "summary",
+      "count": 5,
+      "docFreq": 4
+    },
+    {
+      "term": "theme",
+      "count": 5,
+      "docFreq": 1
     },
     {
       "term": "times",
@@ -17185,29 +17797,24 @@
       "docFreq": 3
     },
     {
+      "term": "touches",
+      "count": 5,
+      "docFreq": 5
+    },
+    {
+      "term": "treat",
+      "count": 5,
+      "docFreq": 5
+    },
+    {
       "term": "true",
       "count": 5,
       "docFreq": 5
     },
     {
-      "term": "turn",
-      "count": 5,
-      "docFreq": 4
-    },
-    {
       "term": "understand",
       "count": 5,
       "docFreq": 4
-    },
-    {
-      "term": "within",
-      "count": 5,
-      "docFreq": 3
-    },
-    {
-      "term": "working",
-      "count": 5,
-      "docFreq": 3
     },
     {
       "term": "active",
@@ -17305,12 +17912,22 @@
       "docFreq": 4
     },
     {
+      "term": "counts",
+      "count": 4,
+      "docFreq": 2
+    },
+    {
       "term": "coverage",
       "count": 4,
       "docFreq": 2
     },
     {
       "term": "cve",
+      "count": 4,
+      "docFreq": 1
+    },
+    {
+      "term": "dark",
       "count": 4,
       "docFreq": 1
     },
@@ -17350,6 +17967,11 @@
       "docFreq": 4
     },
     {
+      "term": "empty",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
       "term": "ends",
       "count": 4,
       "docFreq": 3
@@ -17373,6 +17995,11 @@
       "term": "events",
       "count": 4,
       "docFreq": 2
+    },
+    {
+      "term": "exact",
+      "count": 4,
+      "docFreq": 3
     },
     {
       "term": "exactly",
@@ -17403,6 +18030,11 @@
       "term": "explores",
       "count": 4,
       "docFreq": 3
+    },
+    {
+      "term": "extraction",
+      "count": 4,
+      "docFreq": 2
     },
     {
       "term": "features",
@@ -17475,6 +18107,11 @@
       "docFreq": 4
     },
     {
+      "term": "including",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
       "term": "index",
       "count": 4,
       "docFreq": 4
@@ -17500,6 +18137,11 @@
       "docFreq": 4
     },
     {
+      "term": "keeps",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
       "term": "know",
       "count": 4,
       "docFreq": 3
@@ -17515,6 +18157,11 @@
       "docFreq": 4
     },
     {
+      "term": "left",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
       "term": "lint",
       "count": 4,
       "docFreq": 3
@@ -17523,11 +18170,6 @@
       "term": "lives",
       "count": 4,
       "docFreq": 3
-    },
-    {
-      "term": "local",
-      "count": 4,
-      "docFreq": 4
     },
     {
       "term": "location",
@@ -17556,6 +18198,11 @@
     },
     {
       "term": "matter",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
+      "term": "memory",
       "count": 4,
       "docFreq": 4
     },
@@ -17595,6 +18242,16 @@
       "docFreq": 2
     },
     {
+      "term": "option",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
+      "term": "optional",
+      "count": 4,
+      "docFreq": 3
+    },
+    {
       "term": "outside",
       "count": 4,
       "docFreq": 3
@@ -17605,7 +18262,17 @@
       "docFreq": 3
     },
     {
+      "term": "passed",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
       "term": "past",
+      "count": 4,
+      "docFreq": 3
+    },
+    {
+      "term": "paste",
       "count": 4,
       "docFreq": 3
     },
@@ -17620,17 +18287,22 @@
       "docFreq": 1
     },
     {
+      "term": "picture",
+      "count": 4,
+      "docFreq": 2
+    },
+    {
       "term": "piece",
       "count": 4,
       "docFreq": 3
     },
     {
-      "term": "prefer",
+      "term": "png",
       "count": 4,
-      "docFreq": 3
+      "docFreq": 1
     },
     {
-      "term": "present",
+      "term": "prefer",
       "count": 4,
       "docFreq": 3
     },
@@ -17665,22 +18337,12 @@
       "docFreq": 1
     },
     {
-      "term": "pure",
+      "term": "python",
       "count": 4,
-      "docFreq": 2
+      "docFreq": 1
     },
     {
       "term": "rather",
-      "count": 4,
-      "docFreq": 4
-    },
-    {
-      "term": "reading",
-      "count": 4,
-      "docFreq": 4
-    },
-    {
-      "term": "reads",
       "count": 4,
       "docFreq": 4
     },
@@ -17700,11 +18362,6 @@
       "docFreq": 3
     },
     {
-      "term": "removed",
-      "count": 4,
-      "docFreq": 4
-    },
-    {
       "term": "removing",
       "count": 4,
       "docFreq": 4
@@ -17715,9 +18372,19 @@
       "docFreq": 4
     },
     {
+      "term": "repository",
+      "count": 4,
+      "docFreq": 4
+    },
+    {
       "term": "requirement",
       "count": 4,
       "docFreq": 2
+    },
+    {
+      "term": "reruns",
+      "count": 4,
+      "docFreq": 3
     },
     {
       "term": "response",
@@ -17770,11 +18437,6 @@
       "docFreq": 3
     },
     {
-      "term": "separate",
-      "count": 4,
-      "docFreq": 4
-    },
-    {
       "term": "several",
       "count": 4,
       "docFreq": 4
@@ -17800,11 +18462,6 @@
       "docFreq": 1
     },
     {
-      "term": "stale",
-      "count": 4,
-      "docFreq": 3
-    },
-    {
       "term": "stops",
       "count": 4,
       "docFreq": 3
@@ -17820,12 +18477,12 @@
       "docFreq": 2
     },
     {
-      "term": "summary",
+      "term": "symptom",
       "count": 4,
       "docFreq": 3
     },
     {
-      "term": "symptom",
+      "term": "takes",
       "count": 4,
       "docFreq": 3
     },
@@ -17840,17 +18497,7 @@
       "docFreq": 4
     },
     {
-      "term": "touches",
-      "count": 4,
-      "docFreq": 4
-    },
-    {
       "term": "trace",
-      "count": 4,
-      "docFreq": 4
-    },
-    {
-      "term": "treat",
       "count": 4,
       "docFreq": 4
     },
@@ -17875,6 +18522,11 @@
       "docFreq": 4
     },
     {
+      "term": "validation",
+      "count": 4,
+      "docFreq": 3
+    },
+    {
       "term": "values",
       "count": 4,
       "docFreq": 4
@@ -17888,6 +18540,11 @@
       "term": "walk",
       "count": 4,
       "docFreq": 2
+    },
+    {
+      "term": "warning",
+      "count": 4,
+      "docFreq": 3
     },
     {
       "term": "weaken",
@@ -17920,6 +18577,11 @@
       "docFreq": 2
     },
     {
+      "term": "added",
+      "count": 3,
+      "docFreq": 2
+    },
+    {
       "term": "agrees",
       "count": 3,
       "docFreq": 3
@@ -17935,17 +18597,17 @@
       "docFreq": 2
     },
     {
-      "term": "architecture",
-      "count": 3,
-      "docFreq": 2
-    },
-    {
       "term": "area",
       "count": 3,
       "docFreq": 2
     },
     {
       "term": "arguments",
+      "count": 3,
+      "docFreq": 3
+    },
+    {
+      "term": "artifacts",
       "count": 3,
       "docFreq": 3
     },
@@ -17968,6 +18630,11 @@
       "term": "away",
       "count": 3,
       "docFreq": 2
+    },
+    {
+      "term": "background",
+      "count": 3,
+      "docFreq": 1
     },
     {
       "term": "baseline",
@@ -18008,6 +18675,11 @@
       "term": "building",
       "count": 3,
       "docFreq": 2
+    },
+    {
+      "term": "bullets",
+      "count": 3,
+      "docFreq": 3
     },
     {
       "term": "catches",
@@ -18085,19 +18757,14 @@
       "docFreq": 3
     },
     {
-      "term": "contract",
+      "term": "content",
       "count": 3,
-      "docFreq": 1
+      "docFreq": 3
     },
     {
       "term": "converge",
       "count": 3,
       "docFreq": 2
-    },
-    {
-      "term": "counts",
-      "count": 3,
-      "docFreq": 1
     },
     {
       "term": "coyotes",
@@ -18155,6 +18822,21 @@
       "docFreq": 1
     },
     {
+      "term": "diagnostics",
+      "count": 3,
+      "docFreq": 2
+    },
+    {
+      "term": "dotted",
+      "count": 3,
+      "docFreq": 2
+    },
+    {
+      "term": "drawn",
+      "count": 3,
+      "docFreq": 1
+    },
+    {
       "term": "driving",
       "count": 3,
       "docFreq": 2
@@ -18175,24 +18857,19 @@
       "docFreq": 3
     },
     {
-      "term": "empty",
-      "count": 3,
-      "docFreq": 3
-    },
-    {
       "term": "entry",
       "count": 3,
       "docFreq": 3
     },
     {
-      "term": "exact",
-      "count": 3,
-      "docFreq": 2
-    },
-    {
       "term": "expect",
       "count": 3,
       "docFreq": 3
+    },
+    {
+      "term": "expected",
+      "count": 3,
+      "docFreq": 2
     },
     {
       "term": "explored",
@@ -18245,27 +18922,17 @@
       "docFreq": 3
     },
     {
-      "term": "git",
-      "count": 3,
-      "docFreq": 3
-    },
-    {
-      "term": "github",
-      "count": 3,
-      "docFreq": 1
-    },
-    {
       "term": "gives",
       "count": 3,
       "docFreq": 2
     },
     {
-      "term": "graph",
+      "term": "guard",
       "count": 3,
-      "docFreq": 2
+      "docFreq": 3
     },
     {
-      "term": "guard",
+      "term": "guess",
       "count": 3,
       "docFreq": 3
     },
@@ -18280,12 +18947,17 @@
       "docFreq": 3
     },
     {
-      "term": "including",
+      "term": "inconclusive",
       "count": 3,
-      "docFreq": 3
+      "docFreq": 2
     },
     {
-      "term": "inconclusive",
+      "term": "inspect",
+      "count": 3,
+      "docFreq": 2
+    },
+    {
+      "term": "installed",
       "count": 3,
       "docFreq": 2
     },
@@ -18335,7 +19007,7 @@
       "docFreq": 1
     },
     {
-      "term": "keeps",
+      "term": "keeping",
       "count": 3,
       "docFreq": 3
     },
@@ -18350,12 +19022,12 @@
       "docFreq": 3
     },
     {
-      "term": "left",
+      "term": "legend",
       "count": 3,
-      "docFreq": 3
+      "docFreq": 2
     },
     {
-      "term": "legend",
+      "term": "light",
       "count": 3,
       "docFreq": 2
     },
@@ -18415,11 +19087,6 @@
       "docFreq": 3
     },
     {
-      "term": "memory",
-      "count": 3,
-      "docFreq": 3
-    },
-    {
       "term": "merges",
       "count": 3,
       "docFreq": 2
@@ -18460,6 +19127,11 @@
       "docFreq": 2
     },
     {
+      "term": "native",
+      "count": 3,
+      "docFreq": 2
+    },
+    {
       "term": "neither",
       "count": 3,
       "docFreq": 2
@@ -18478,11 +19150,6 @@
       "term": "omit",
       "count": 3,
       "docFreq": 2
-    },
-    {
-      "term": "option",
-      "count": 3,
-      "docFreq": 3
     },
     {
       "term": "otherwise",
@@ -18505,19 +19172,9 @@
       "docFreq": 3
     },
     {
-      "term": "passed",
-      "count": 3,
-      "docFreq": 3
-    },
-    {
       "term": "passing",
       "count": 3,
       "docFreq": 3
-    },
-    {
-      "term": "paste",
-      "count": 3,
-      "docFreq": 2
     },
     {
       "term": "pause",
@@ -18548,11 +19205,6 @@
       "term": "picked",
       "count": 3,
       "docFreq": 3
-    },
-    {
-      "term": "picture",
-      "count": 3,
-      "docFreq": 1
     },
     {
       "term": "pin",
@@ -18655,19 +19307,9 @@
       "docFreq": 1
     },
     {
-      "term": "relative",
-      "count": 3,
-      "docFreq": 3
-    },
-    {
       "term": "release",
       "count": 3,
       "docFreq": 2
-    },
-    {
-      "term": "render",
-      "count": 3,
-      "docFreq": 3
     },
     {
       "term": "replace",
@@ -18680,11 +19322,6 @@
       "docFreq": 2
     },
     {
-      "term": "repository",
-      "count": 3,
-      "docFreq": 3
-    },
-    {
       "term": "repro",
       "count": 3,
       "docFreq": 2
@@ -18693,21 +19330,6 @@
       "term": "reproduce",
       "count": 3,
       "docFreq": 3
-    },
-    {
-      "term": "request",
-      "count": 3,
-      "docFreq": 1
-    },
-    {
-      "term": "reruns",
-      "count": 3,
-      "docFreq": 2
-    },
-    {
-      "term": "resolved",
-      "count": 3,
-      "docFreq": 2
     },
     {
       "term": "scheduling",
@@ -18743,6 +19365,11 @@
       "term": "serialize",
       "count": 3,
       "docFreq": 2
+    },
+    {
+      "term": "set",
+      "count": 3,
+      "docFreq": 3
     },
     {
       "term": "setup",
@@ -18785,6 +19412,11 @@
       "docFreq": 3
     },
     {
+      "term": "solid",
+      "count": 3,
+      "docFreq": 3
+    },
+    {
       "term": "solves",
       "count": 3,
       "docFreq": 2
@@ -18820,7 +19452,7 @@
       "docFreq": 3
     },
     {
-      "term": "strings",
+      "term": "structural",
       "count": 3,
       "docFreq": 2
     },
@@ -18828,6 +19460,11 @@
       "term": "structured",
       "count": 3,
       "docFreq": 1
+    },
+    {
+      "term": "stub",
+      "count": 3,
+      "docFreq": 2
     },
     {
       "term": "stuck",
@@ -18845,6 +19482,11 @@
       "docFreq": 2
     },
     {
+      "term": "supplied",
+      "count": 3,
+      "docFreq": 2
+    },
+    {
       "term": "supporting",
       "count": 3,
       "docFreq": 1
@@ -18853,11 +19495,6 @@
       "term": "tag",
       "count": 3,
       "docFreq": 1
-    },
-    {
-      "term": "takes",
-      "count": 3,
-      "docFreq": 2
     },
     {
       "term": "taxis",
@@ -18885,6 +19522,11 @@
       "docFreq": 2
     },
     {
+      "term": "thick",
+      "count": 3,
+      "docFreq": 2
+    },
+    {
       "term": "things",
       "count": 3,
       "docFreq": 3
@@ -18898,6 +19540,11 @@
       "term": "trigger",
       "count": 3,
       "docFreq": 2
+    },
+    {
+      "term": "trusting",
+      "count": 3,
+      "docFreq": 3
     },
     {
       "term": "tui",
@@ -18935,9 +19582,9 @@
       "docFreq": 2
     },
     {
-      "term": "validation",
+      "term": "validated",
       "count": 3,
-      "docFreq": 2
+      "docFreq": 1
     },
     {
       "term": "variable",
@@ -18980,11 +19627,6 @@
       "docFreq": 1
     },
     {
-      "term": "warning",
-      "count": 3,
-      "docFreq": 2
-    },
-    {
       "term": "whatever",
       "count": 3,
       "docFreq": 2
@@ -19013,6 +19655,11 @@
       "term": "accepting",
       "count": 2,
       "docFreq": 2
+    },
+    {
+      "term": "adapter",
+      "count": 2,
+      "docFreq": 1
     },
     {
       "term": "adapters",
@@ -19100,11 +19747,6 @@
       "docFreq": 1
     },
     {
-      "term": "artifacts",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
       "term": "assemblies",
       "count": 2,
       "docFreq": 1
@@ -19113,6 +19755,11 @@
       "term": "assertion",
       "count": 2,
       "docFreq": 1
+    },
+    {
+      "term": "assume",
+      "count": 2,
+      "docFreq": 2
     },
     {
       "term": "assumed",
@@ -19153,6 +19800,11 @@
       "term": "bad",
       "count": 2,
       "docFreq": 2
+    },
+    {
+      "term": "badge",
+      "count": 2,
+      "docFreq": 1
     },
     {
       "term": "ballpark",
@@ -19208,11 +19860,6 @@
       "term": "browser",
       "count": 2,
       "docFreq": 1
-    },
-    {
-      "term": "bullets",
-      "count": 2,
-      "docFreq": 2
     },
     {
       "term": "business",
@@ -19300,12 +19947,22 @@
       "docFreq": 2
     },
     {
+      "term": "choices",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
       "term": "choosing",
       "count": 2,
       "docFreq": 2
     },
     {
       "term": "chosen",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
+      "term": "citations",
       "count": 2,
       "docFreq": 2
     },
@@ -19335,12 +19992,32 @@
       "docFreq": 1
     },
     {
+      "term": "color",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
+      "term": "colors",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
       "term": "comma",
       "count": 2,
       "docFreq": 2
     },
     {
+      "term": "comments",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
       "term": "committing",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
+      "term": "computed",
       "count": 2,
       "docFreq": 2
     },
@@ -19360,11 +20037,6 @@
       "docFreq": 1
     },
     {
-      "term": "configuration",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
       "term": "constants",
       "count": 2,
       "docFreq": 2
@@ -19373,11 +20045,6 @@
       "term": "contains",
       "count": 2,
       "docFreq": 1
-    },
-    {
-      "term": "content",
-      "count": 2,
-      "docFreq": 2
     },
     {
       "term": "contradicted",
@@ -19391,6 +20058,11 @@
     },
     {
       "term": "correction",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
+      "term": "counted",
       "count": 2,
       "docFreq": 2
     },
@@ -19465,12 +20137,22 @@
       "docFreq": 2
     },
     {
+      "term": "derived",
+      "count": 2,
+      "docFreq": 1
+    },
+    {
       "term": "detail",
       "count": 2,
       "docFreq": 2
     },
     {
       "term": "details",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
+      "term": "deterministic",
       "count": 2,
       "docFreq": 2
     },
@@ -19498,11 +20180,6 @@
       "term": "documented",
       "count": 2,
       "docFreq": 2
-    },
-    {
-      "term": "dotted",
-      "count": 2,
-      "docFreq": 1
     },
     {
       "term": "double",
@@ -19575,12 +20252,12 @@
       "docFreq": 2
     },
     {
-      "term": "exhaustively",
+      "term": "executed",
       "count": 2,
-      "docFreq": 1
+      "docFreq": 2
     },
     {
-      "term": "expected",
+      "term": "exhaustively",
       "count": 2,
       "docFreq": 1
     },
@@ -19730,11 +20407,6 @@
       "docFreq": 2
     },
     {
-      "term": "guess",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
       "term": "habits",
       "count": 2,
       "docFreq": 1
@@ -19756,6 +20428,11 @@
     },
     {
       "term": "harnesses",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
+      "term": "hashes",
       "count": 2,
       "docFreq": 2
     },
@@ -19800,6 +20477,11 @@
       "docFreq": 2
     },
     {
+      "term": "http",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
       "term": "important",
       "count": 2,
       "docFreq": 2
@@ -19823,11 +20505,6 @@
       "term": "ing",
       "count": 2,
       "docFreq": 2
-    },
-    {
-      "term": "inspect",
-      "count": 2,
-      "docFreq": 1
     },
     {
       "term": "intent",
@@ -19905,11 +20582,6 @@
       "docFreq": 2
     },
     {
-      "term": "keeping",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
       "term": "kill",
       "count": 2,
       "docFreq": 1
@@ -19918,6 +20590,11 @@
       "term": "lake",
       "count": 2,
       "docFreq": 1
+    },
+    {
+      "term": "larger",
+      "count": 2,
+      "docFreq": 2
     },
     {
       "term": "layers",
@@ -19998,6 +20675,11 @@
       "term": "many",
       "count": 2,
       "docFreq": 2
+    },
+    {
+      "term": "mapping",
+      "count": 2,
+      "docFreq": 1
     },
     {
       "term": "matching",
@@ -20090,11 +20772,6 @@
       "docFreq": 2
     },
     {
-      "term": "native",
-      "count": 2,
-      "docFreq": 1
-    },
-    {
       "term": "neighboring",
       "count": 2,
       "docFreq": 1
@@ -20108,6 +20785,11 @@
       "term": "nobody",
       "count": 2,
       "docFreq": 1
+    },
+    {
+      "term": "nodes",
+      "count": 2,
+      "docFreq": 2
     },
     {
       "term": "normalized",
@@ -20165,11 +20847,6 @@
       "docFreq": 2
     },
     {
-      "term": "optional",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
       "term": "others",
       "count": 2,
       "docFreq": 2
@@ -20215,12 +20892,22 @@
       "docFreq": 2
     },
     {
+      "term": "parsing",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
       "term": "partial",
       "count": 2,
       "docFreq": 2
     },
     {
       "term": "passive",
+      "count": 2,
+      "docFreq": 1
+    },
+    {
+      "term": "paste-ready",
       "count": 2,
       "docFreq": 1
     },
@@ -20375,6 +21062,11 @@
       "docFreq": 1
     },
     {
+      "term": "pull",
+      "count": 2,
+      "docFreq": 1
+    },
+    {
       "term": "push",
       "count": 2,
       "docFreq": 2
@@ -20460,6 +21152,16 @@
       "docFreq": 2
     },
     {
+      "term": "remain",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
+      "term": "remote",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
       "term": "rename",
       "count": 2,
       "docFreq": 2
@@ -20525,6 +21227,16 @@
       "docFreq": 1
     },
     {
+      "term": "resolution",
+      "count": 2,
+      "docFreq": 1
+    },
+    {
+      "term": "resolve",
+      "count": 2,
+      "docFreq": 1
+    },
+    {
       "term": "respond",
       "count": 2,
       "docFreq": 2
@@ -20555,7 +21267,17 @@
       "docFreq": 2
     },
     {
+      "term": "revision",
+      "count": 2,
+      "docFreq": 1
+    },
+    {
       "term": "rewritten",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
+      "term": "routes",
       "count": 2,
       "docFreq": 2
     },
@@ -20615,9 +21337,19 @@
       "docFreq": 1
     },
     {
+      "term": "segments",
+      "count": 2,
+      "docFreq": 1
+    },
+    {
       "term": "send",
       "count": 2,
       "docFreq": 1
+    },
+    {
+      "term": "sent",
+      "count": 2,
+      "docFreq": 2
     },
     {
       "term": "separately",
@@ -20651,11 +21383,6 @@
     },
     {
       "term": "service",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
-      "term": "set",
       "count": 2,
       "docFreq": 2
     },
@@ -20706,11 +21433,6 @@
     },
     {
       "term": "smaller",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
-      "term": "solid",
       "count": 2,
       "docFreq": 2
     },
@@ -20780,27 +21502,12 @@
       "docFreq": 2
     },
     {
-      "term": "static",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
       "term": "ste",
       "count": 2,
       "docFreq": 1
     },
     {
-      "term": "structural",
-      "count": 2,
-      "docFreq": 1
-    },
-    {
       "term": "structurally",
-      "count": 2,
-      "docFreq": 1
-    },
-    {
-      "term": "stub",
       "count": 2,
       "docFreq": 1
     },
@@ -20830,12 +21537,17 @@
       "docFreq": 1
     },
     {
-      "term": "supplied",
+      "term": "supported",
       "count": 2,
       "docFreq": 1
     },
     {
       "term": "surprising",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
+      "term": "survive",
       "count": 2,
       "docFreq": 2
     },
@@ -20885,6 +21597,11 @@
       "docFreq": 1
     },
     {
+      "term": "templates",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
       "term": "tempted",
       "count": 2,
       "docFreq": 2
@@ -20895,7 +21612,7 @@
       "docFreq": 2
     },
     {
-      "term": "thick",
+      "term": "themes",
       "count": 2,
       "docFreq": 1
     },
@@ -20975,14 +21692,14 @@
       "docFreq": 2
     },
     {
-      "term": "trusting",
-      "count": 2,
-      "docFreq": 2
-    },
-    {
       "term": "tune",
       "count": 2,
       "docFreq": 1
+    },
+    {
+      "term": "unchanged",
+      "count": 2,
+      "docFreq": 2
     },
     {
       "term": "understanding",
@@ -20996,6 +21713,11 @@
     },
     {
       "term": "unknown",
+      "count": 2,
+      "docFreq": 2
+    },
+    {
+      "term": "unrelated",
       "count": 2,
       "docFreq": 2
     },
@@ -21205,11 +21927,6 @@
       "docFreq": 1
     },
     {
-      "term": "added",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "additionally",
       "count": 1,
       "docFreq": 1
@@ -21241,6 +21958,11 @@
     },
     {
       "term": "agreement",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "aliased",
       "count": 1,
       "docFreq": 1
     },
@@ -21330,12 +22052,22 @@
       "docFreq": 1
     },
     {
+      "term": "appears",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "append",
       "count": 1,
       "docFreq": 1
     },
     {
       "term": "approve",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "architecture-diff",
       "count": 1,
       "docFreq": 1
     },
@@ -21401,11 +22133,6 @@
     },
     {
       "term": "assistant",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "assume",
       "count": 1,
       "docFreq": 1
     },
@@ -21490,6 +22217,11 @@
       "docFreq": 1
     },
     {
+      "term": "backgrounds",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "badges",
       "count": 1,
       "docFreq": 1
@@ -21501,6 +22233,11 @@
     },
     {
       "term": "bar",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "bare",
       "count": 1,
       "docFreq": 1
     },
@@ -21835,11 +22572,6 @@
       "docFreq": 1
     },
     {
-      "term": "choices",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "chose",
       "count": 1,
       "docFreq": 1
@@ -21851,11 +22583,6 @@
     },
     {
       "term": "citation",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "citations",
       "count": 1,
       "docFreq": 1
     },
@@ -21985,12 +22712,7 @@
       "docFreq": 1
     },
     {
-      "term": "color",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "colors",
+      "term": "color-blindness",
       "count": 1,
       "docFreq": 1
     },
@@ -22011,11 +22733,6 @@
     },
     {
       "term": "coming",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "comments",
       "count": 1,
       "docFreq": 1
     },
@@ -22085,12 +22802,12 @@
       "docFreq": 1
     },
     {
-      "term": "computation",
+      "term": "components",
       "count": 1,
       "docFreq": 1
     },
     {
-      "term": "computed",
+      "term": "computation",
       "count": 1,
       "docFreq": 1
     },
@@ -22295,11 +23012,6 @@
       "docFreq": 1
     },
     {
-      "term": "counted",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "counters",
       "count": 1,
       "docFreq": 1
@@ -22366,6 +23078,11 @@
     },
     {
       "term": "dangerous",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "dark-on-light",
       "count": 1,
       "docFreq": 1
     },
@@ -22545,11 +23262,6 @@
       "docFreq": 1
     },
     {
-      "term": "deterministic",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "dev",
       "count": 1,
       "docFreq": 1
@@ -22565,7 +23277,7 @@
       "docFreq": 1
     },
     {
-      "term": "diagnostics",
+      "term": "diagnosis",
       "count": 1,
       "docFreq": 1
     },
@@ -22601,6 +23313,11 @@
     },
     {
       "term": "disagree",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "disappears",
       "count": 1,
       "docFreq": 1
     },
@@ -22960,6 +23677,11 @@
       "docFreq": 1
     },
     {
+      "term": "evidence-backed",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "evolving",
       "count": 1,
       "docFreq": 1
@@ -22980,7 +23702,7 @@
       "docFreq": 1
     },
     {
-      "term": "executed",
+      "term": "execute",
       "count": 1,
       "docFreq": 1
     },
@@ -23030,12 +23752,12 @@
       "docFreq": 1
     },
     {
-      "term": "extra",
+      "term": "extend",
       "count": 1,
       "docFreq": 1
     },
     {
-      "term": "extraction",
+      "term": "extra",
       "count": 1,
       "docFreq": 1
     },
@@ -23095,6 +23817,11 @@
       "docFreq": 1
     },
     {
+      "term": "fence",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "figure",
       "count": 1,
       "docFreq": 1
@@ -23145,6 +23872,11 @@
       "docFreq": 1
     },
     {
+      "term": "flowchart",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "flywheel",
       "count": 1,
       "docFreq": 1
@@ -23176,6 +23908,11 @@
     },
     {
       "term": "forks",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "form",
       "count": 1,
       "docFreq": 1
     },
@@ -23285,6 +24022,11 @@
       "docFreq": 1
     },
     {
+      "term": "ground",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "grounded",
       "count": 1,
       "docFreq": 1
@@ -23370,7 +24112,7 @@
       "docFreq": 1
     },
     {
-      "term": "hashes",
+      "term": "head",
       "count": 1,
       "docFreq": 1
     },
@@ -23470,11 +24212,6 @@
       "docFreq": 1
     },
     {
-      "term": "http",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "hunting",
       "count": 1,
       "docFreq": 1
@@ -23521,6 +24258,11 @@
     },
     {
       "term": "ids",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "ignored",
       "count": 1,
       "docFreq": 1
     },
@@ -23595,6 +24337,11 @@
       "docFreq": 1
     },
     {
+      "term": "infer",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "infrastructure",
       "count": 1,
       "docFreq": 1
@@ -23616,11 +24363,6 @@
     },
     {
       "term": "insight",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "installed",
       "count": 1,
       "docFreq": 1
     },
@@ -23705,6 +24447,11 @@
       "docFreq": 1
     },
     {
+      "term": "invents",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "investigating",
       "count": 1,
       "docFreq": 1
@@ -23766,6 +24513,11 @@
     },
     {
       "term": "iterations",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "javascript",
       "count": 1,
       "docFreq": 1
     },
@@ -23855,7 +24607,7 @@
       "docFreq": 1
     },
     {
-      "term": "larger",
+      "term": "languages",
       "count": 1,
       "docFreq": 1
     },
@@ -23965,11 +24717,6 @@
       "docFreq": 1
     },
     {
-      "term": "light",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "lightweight",
       "count": 1,
       "docFreq": 1
@@ -23991,6 +24738,11 @@
     },
     {
       "term": "literal",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "literals",
       "count": 1,
       "docFreq": 1
     },
@@ -24085,6 +24837,11 @@
       "docFreq": 1
     },
     {
+      "term": "markdown",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "marked",
       "count": 1,
       "docFreq": 1
@@ -24096,6 +24853,16 @@
     },
     {
       "term": "markers",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "marks",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "matches",
       "count": 1,
       "docFreq": 1
     },
@@ -24265,6 +25032,11 @@
       "docFreq": 1
     },
     {
+      "term": "modified",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "modifies",
       "count": 1,
       "docFreq": 1
@@ -24325,6 +25097,11 @@
       "docFreq": 1
     },
     {
+      "term": "natively",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "needed",
       "count": 1,
       "docFreq": 1
@@ -24346,11 +25123,6 @@
     },
     {
       "term": "nil",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "nodes",
       "count": 1,
       "docFreq": 1
     },
@@ -24386,6 +25158,11 @@
     },
     {
       "term": "nuget",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "objects",
       "count": 1,
       "docFreq": 1
     },
@@ -24601,11 +25378,6 @@
     },
     {
       "term": "parse",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "parsing",
       "count": 1,
       "docFreq": 1
     },
@@ -24940,6 +25712,11 @@
       "docFreq": 1
     },
     {
+      "term": "protocols",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "proved",
       "count": 1,
       "docFreq": 1
@@ -24991,6 +25768,11 @@
     },
     {
       "term": "queue",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "queues",
       "count": 1,
       "docFreq": 1
     },
@@ -25170,6 +25952,11 @@
       "docFreq": 1
     },
     {
+      "term": "recorded",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "recording",
       "count": 1,
       "docFreq": 1
@@ -25230,6 +26017,11 @@
       "docFreq": 1
     },
     {
+      "term": "refused",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "refusing",
       "count": 1,
       "docFreq": 1
@@ -25246,6 +26038,11 @@
     },
     {
       "term": "regenerates",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "regex",
       "count": 1,
       "docFreq": 1
     },
@@ -25300,16 +26097,6 @@
       "docFreq": 1
     },
     {
-      "term": "remain",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "remote",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "removal",
       "count": 1,
       "docFreq": 1
@@ -25320,7 +26107,7 @@
       "docFreq": 1
     },
     {
-      "term": "renderer",
+      "term": "renderers",
       "count": 1,
       "docFreq": 1
     },
@@ -25345,7 +26132,17 @@
       "docFreq": 1
     },
     {
+      "term": "repo-root",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "reporting",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "repositories",
       "count": 1,
       "docFreq": 1
     },
@@ -25500,11 +26297,6 @@
       "docFreq": 1
     },
     {
-      "term": "routes",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "rust",
       "count": 1,
       "docFreq": 1
@@ -25650,6 +26442,11 @@
       "docFreq": 1
     },
     {
+      "term": "selection",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "selectors",
       "count": 1,
       "docFreq": 1
@@ -25681,11 +26478,6 @@
     },
     {
       "term": "sending",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "sent",
       "count": 1,
       "docFreq": 1
     },
@@ -25741,6 +26533,11 @@
     },
     {
       "term": "setting",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "sha-256",
       "count": 1,
       "docFreq": 1
     },
@@ -25801,6 +26598,16 @@
     },
     {
       "term": "sit",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "site",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "sites",
       "count": 1,
       "docFreq": 1
     },
@@ -25950,6 +26757,11 @@
       "docFreq": 1
     },
     {
+      "term": "sql",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "standards",
       "count": 1,
       "docFreq": 1
@@ -25991,6 +26803,11 @@
     },
     {
       "term": "statechart-tla",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "statement",
       "count": 1,
       "docFreq": 1
     },
@@ -26065,6 +26882,11 @@
       "docFreq": 1
     },
     {
+      "term": "styles",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "subgraph",
       "count": 1,
       "docFreq": 1
@@ -26126,11 +26948,6 @@
     },
     {
       "term": "survey",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "survive",
       "count": 1,
       "docFreq": 1
     },
@@ -26231,11 +27048,6 @@
     },
     {
       "term": "technical",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "templates",
       "count": 1,
       "docFreq": 1
     },
@@ -26450,6 +27262,11 @@
       "docFreq": 1
     },
     {
+      "term": "transparent",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "transport",
       "count": 1,
       "docFreq": 1
@@ -26486,6 +27303,11 @@
     },
     {
       "term": "triggered",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "triple-quoted",
       "count": 1,
       "docFreq": 1
     },
@@ -26545,6 +27367,11 @@
       "docFreq": 1
     },
     {
+      "term": "typescript",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "uis",
       "count": 1,
       "docFreq": 1
@@ -26556,11 +27383,6 @@
     },
     {
       "term": "unbounded",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
-      "term": "unchanged",
       "count": 1,
       "docFreq": 1
     },
@@ -26625,11 +27447,6 @@
       "docFreq": 1
     },
     {
-      "term": "unrelated",
-      "count": 1,
-      "docFreq": 1
-    },
-    {
       "term": "unrewritten",
       "count": 1,
       "docFreq": 1
@@ -26640,7 +27457,17 @@
       "docFreq": 1
     },
     {
+      "term": "untouched",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
       "term": "untruncated",
+      "count": 1,
+      "docFreq": 1
+    },
+    {
+      "term": "untrusted",
       "count": 1,
       "docFreq": 1
     },
@@ -26942,6 +27769,18 @@
     }
   ],
   "personNouns": [
+    {
+      "skill": "architecture-diff",
+      "user": 0,
+      "users": 0,
+      "operator": 0,
+      "operators": 0,
+      "human": 0,
+      "person": 0,
+      "people": 0,
+      "reader": 0,
+      "learner": 0
+    },
     {
       "skill": "automate-me",
       "user": 17,

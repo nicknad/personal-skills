@@ -44,11 +44,12 @@ skills/
   principle-encode-the-domain/        encode the domain in a structure
   benchmark-checklist/                vet a performance number
   fix-ci/                             investigate a failing GitHub CI run and propose a fix
+  architecture-diff/                  evidence-backed architecture diff of a PR
 ```
 
 ## Language
 
-`language/LANGUAGE.md` is the shared vocabulary and voice for the skills. `language/AUDIT.md` records the current drift, and `language/labels.json` labels every skill by layer, job, audience, and voice. `language/skill-map.html` is the visual atlas: groups, tone and use-case matrix, relation graph, and conclusions. `language/group-circles.html` is the vocabulary flower: overlapping group circles with keywords, synonyms, and every pairwise overlap. `language/ticket-lifecycle.html` maps the current 38 skills and their keywords onto a ticket lifecycle. The proposed telemetry skills are drafted in `language/proposals/TELEMETRY.md`. Run `node language/analyze.mjs --check` to test the hard rules and print the current counts, then rebuild the pages with `node language/build-map.mjs`, `node language/build-circles.mjs`, and `node language/build-lifecycle.mjs`. Run `node --test language/build-lifecycle.test.mjs` for the lifecycle build's data guards.
+`language/LANGUAGE.md` is the shared vocabulary and voice for the skills. `language/AUDIT.md` records the current drift, and `language/labels.json` labels every skill by layer, job, audience, and voice. `language/skill-map.html` is the visual atlas: groups, tone and use-case matrix, relation graph, and conclusions. `language/group-circles.html` is the vocabulary flower: overlapping group circles with keywords, synonyms, and every pairwise overlap. `language/ticket-lifecycle.html` maps the current 39 skills and their keywords onto a ticket lifecycle. The proposed telemetry skills are drafted in `language/proposals/TELEMETRY.md`. Run `node language/analyze.mjs --check` to test the hard rules and print the current counts, then rebuild the pages with `node language/build-map.mjs`, `node language/build-circles.mjs`, and `node language/build-lifecycle.mjs`. Run `node --test language/build-lifecycle.test.mjs` for the lifecycle build's data guards.
 
 ## OpenCode
 

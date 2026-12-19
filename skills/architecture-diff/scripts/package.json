@@ -1,0 +1,8 @@
+{
+  "name": "@personal-skills/architecture-diff",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.ts"
+  }
+}

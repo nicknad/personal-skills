@@ -65,8 +65,9 @@ Every skill gets one layer, one job, one audience, and one voice.
 | `statechart-coyote` | model-checking | Test .NET concurrency under Coyote's scheduler and replay failures. | agent | imperative |
 | `statechart-spin` | model-checking | Check a Promela model with Spin and name counterexample steps. | agent | imperative |
 | `fix-ci` | maintenance | Investigate a failing GitHub CI run and propose a fix. | agent | imperative |
+| `architecture-diff` | explanation | Draw an evidence-backed architecture diff between two git revisions. | agent | imperative |
 
-Layer sizes: 2 mode, 2 measurement, 4 explanation, 15 thinking, 3 writing, 6 verification, 5 model-checking, 1 maintenance.
+Layer sizes: 2 mode, 2 measurement, 5 explanation, 15 thinking, 3 writing, 6 verification, 5 model-checking, 1 maintenance.
 
 ## Canonical terms
 

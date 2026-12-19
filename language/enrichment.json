@@ -80,6 +80,14 @@
     "problem": "Unread CI failures"
   },
   {
+    "skill": "architecture-diff",
+    "tone": "procedural",
+    "useCase": "explain",
+    "cluster": "explain",
+    "challenge": "A pull request diff hides which components and imports changed between revisions.",
+    "problem": "Opaque architecture changes"
+  },
+  {
     "skill": "principle-attack-the-premise",
     "tone": "advisory",
     "useCase": "plan",

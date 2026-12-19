@@ -119,6 +119,13 @@
     "voice": "imperative"
   },
   {
+    "skill": "architecture-diff",
+    "layer": "explanation",
+    "job": "Draw an evidence-backed architecture diff between two git revisions.",
+    "audience": "agent",
+    "voice": "imperative"
+  },
+  {
     "skill": "statechart",
     "layer": "model-checking",
     "job": "Provide the shared CLI, evidence contract, and engine routing.",

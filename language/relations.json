@@ -28,5 +28,6 @@
   { "source": "statechart-lean", "target": "statechart", "type": "loads", "label": "loads base" },
   { "source": "statechart-coyote", "target": "statechart", "type": "loads", "label": "loads base" },
   { "source": "statechart-spin", "target": "statechart", "type": "loads", "label": "loads base" },
-  { "source": "fix-ci", "target": "principle-fix-root-causes", "type": "calls", "label": "applies" }
+  { "source": "fix-ci", "target": "principle-fix-root-causes", "type": "calls", "label": "applies" },
+  { "source": "architecture-diff", "target": "statechart", "type": "reference", "label": "mirrors the evidence contract" }
 ]

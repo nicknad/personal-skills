@@ -72,7 +72,7 @@
       "name": "Review",
       "kind": "state",
       "summary": "Write the change up, explain the why, and make the diff easy to accept or reject.",
-      "skills": ["technical-writing", "unslop", "ubiquitous-language", "why", "teach", "how", "bro", "automate-me", "hitl-mode", "principle-encode-lessons-in-structure"],
+      "skills": ["technical-writing", "unslop", "ubiquitous-language", "why", "teach", "how", "bro", "automate-me", "hitl-mode", "principle-encode-lessons-in-structure", "architecture-diff"],
       "keywords": ["clarity", "structure", "docs", "rationale", "terms", "explanation"]
     },
     {
