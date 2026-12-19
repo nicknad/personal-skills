@@ -186,6 +186,24 @@ test("ignores macro_rules bodies and resolves self paths through inline module n
   assert.deepEqual(targetsOf(analyzer.resolve("src/lib.rs", imports[0])), ["src/lib.rs"]);
 });
 
+test("attributes paths through generated submodules to the deepest known inline module", () => {
+  const files = {
+    "src/lib.rs": [
+      "pub mod api;",
+      "pub mod pb {",
+      "    pub mod v1 {",
+      "        include_proto!();",
+      "    }",
+      "}",
+    ].join("\n"),
+    "src/api.rs": "use crate::pb::v1::generated::Thing;\nuse crate::missing::Thing;\n",
+  };
+  const analyzer = analyzerOf(files);
+  const imports = analyzer.extract("src/api.rs", files["src/api.rs"]);
+  assert.deepEqual(targetsOf(analyzer.resolve("src/api.rs", imports[0])), ["src/lib.rs"]);
+  assert.equal(analyzer.resolve("src/api.rs", imports[1]).status, "unresolved");
+});
+
 test("uses an unlinked mod.rs as a root before other unlinked files", () => {
   const manifests = { "benches/Cargo.toml": '[package]\nname = "benches"\n' };
   const files = {

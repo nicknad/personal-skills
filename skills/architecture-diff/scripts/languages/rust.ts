@@ -833,7 +833,14 @@ const buildAnalyzer = (input: AnalyzerInput): LanguageAnalyzer => {
     const full = moduleKey(segments);
     const fullMatch = unit.modules.get(full);
     if (fullMatch) return fullMatch;
-    return unit.modules.get(moduleKey(segments.slice(0, -1)));
+    // Paths through generated or re-exported modules can extend past the last
+    // module the file tree knows. Attribute them to the deepest known module,
+    // but never turn a missing top-level segment into the crate root.
+    for (let k = segments.length - 1; k >= 1; k--) {
+      const match = unit.modules.get(moduleKey(segments.slice(0, k)));
+      if (match) return match;
+    }
+    return segments.length === 1 ? unit.modules.get("") : undefined;
   };
 
   return {
