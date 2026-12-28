@@ -87,7 +87,7 @@ Ask only what the user owns: preference, scope, Type 1 decisions, and irreversib
 
 ## Decision log
 
-Record each design fork and user decision as an Architecture Decision Record persisted in the repo or a durable decision log, and summarize it in the reply: the choice, the reason, what it rules out, the evidence, and any approval bounds or expiry. Read the log before proposing the next move and after a restart.
+Record each design fork and user decision as an ADR in `docs/adr/` using `ADR-FORMAT.md` from the `ubiquitous-language` skill. Summarize the choice, the reason, what it rules out, and the evidence in the reply. Read the log before proposing the next move and after a restart.
 
 ## Blocking
 

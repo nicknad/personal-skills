@@ -29,5 +29,7 @@
   { "source": "statechart-coyote", "target": "statechart", "type": "loads", "label": "loads base" },
   { "source": "statechart-spin", "target": "statechart", "type": "loads", "label": "loads base" },
   { "source": "fix-ci", "target": "principle-fix-root-causes", "type": "calls", "label": "applies" },
+  { "source": "dotnet-perfview-bench-windows", "target": "benchmark-checklist", "type": "calls", "label": "applies" },
+  { "source": "dotnet-perfview-bench-windows", "target": "hitl-mode", "type": "reference", "label": "stops at approval checkpoints" },
   { "source": "architecture-diff", "target": "statechart", "type": "reference", "label": "mirrors the evidence contract" }
 ]

@@ -55,7 +55,7 @@
       "name": "Verify",
       "kind": "state",
       "summary": "Drive the real thing, check the behavior, measure the number, and model the hard cases.",
-      "skills": ["create-verification-skill", "create-formal-verification-skill", "principle-verify-it-works", "principle-test-behavior-not-implementation", "benchmark-checklist", "principle-explain-the-number", "statechart", "statechart-tla", "statechart-lean", "statechart-coyote", "statechart-spin"],
+      "skills": ["create-verification-skill", "create-formal-verification-skill", "principle-verify-it-works", "principle-test-behavior-not-implementation", "benchmark-checklist", "dotnet-perfview-bench-windows", "principle-explain-the-number", "statechart", "statechart-tla", "statechart-lean", "statechart-coyote", "statechart-spin"],
       "keywords": ["verify", "test", "proof", "evidence", "limiter", "benchmark", "counterexample", "behavior", "check"]
     },
     {
@@ -64,7 +64,7 @@
       "kind": "branch",
       "parent": "verify",
       "summary": "A check failed. Reproduce it, find the first wrong decision, and fix the pattern.",
-      "skills": ["fix-ci", "principle-fix-root-causes", "principle-attack-the-premise", "how", "why", "benchmark-checklist", "principle-explain-the-number", "principle-verify-it-works"],
+      "skills": ["fix-ci", "principle-fix-root-causes", "principle-attack-the-premise", "how", "why", "benchmark-checklist", "dotnet-perfview-bench-windows", "principle-explain-the-number", "principle-verify-it-works"],
       "keywords": ["root cause", "symptom", "premise", "evidence", "trace", "limiter"]
     },
     {

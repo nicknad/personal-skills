@@ -271,5 +271,12 @@
     "job": "Assert what callers can observe, not how the code is built.",
     "audience": "agent",
     "voice": "advisory"
+  },
+  {
+    "skill": "dotnet-perfview-bench-windows",
+    "layer": "measurement",
+    "job": "Diagnose managed .NET CPU, GC, and allocation costs with PerfView and isolate small helpers with BenchmarkDotNet.",
+    "audience": "agent",
+    "voice": "imperative"
   }
 ]

@@ -30,6 +30,7 @@ Every skill gets one layer, one job, one audience, and one voice.
 | `automate-me` | mode | Draft a personal `-mode` skill from the user's working conventions. | agent | imperative |
 | `hitl-mode` | mode | Pair one verifiable move at a time and stop at declared checkpoints. | agent | imperative |
 | `benchmark-checklist` | measurement | Vet a performance number before reporting or acting on it. | agent | checklist |
+| `dotnet-perfview-bench-windows` | measurement | Diagnose managed .NET CPU, GC, and allocation costs with PerfView and isolate small helpers with BenchmarkDotNet. | agent | imperative |
 | `principle-explain-the-number` | measurement | Name the limiter before trusting or reporting a measured number. | agent | advisory |
 | `bro` | explanation | Restate the last reply in plain language. | human | imperative |
 | `how` | explanation | Explain how a subsystem works and where code belongs. | human | imperative |
@@ -67,7 +68,7 @@ Every skill gets one layer, one job, one audience, and one voice.
 | `fix-ci` | maintenance | Investigate a failing GitHub CI run and propose a fix. | agent | imperative |
 | `architecture-diff` | explanation | Draw an evidence-backed architecture diff between two git revisions. | agent | imperative |
 
-Layer sizes: 2 mode, 2 measurement, 5 explanation, 15 thinking, 3 writing, 6 verification, 5 model-checking, 1 maintenance.
+Layer sizes: 2 mode, 3 measurement, 5 explanation, 15 thinking, 3 writing, 6 verification, 5 model-checking, 1 maintenance.
 
 ## Canonical terms
 

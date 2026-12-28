@@ -310,5 +310,13 @@
     "cluster": "explain",
     "challenge": "The rationale is lost, so people guess why the code is shaped this way.",
     "problem": "Lost design rationale"
+  },
+  {
+    "skill": "dotnet-perfview-bench-windows",
+    "tone": "diagnostic",
+    "useCase": "measure",
+    "cluster": "evidence",
+    "challenge": "A profiler or microbenchmark is treated as the end-to-end result, or an unverified capture attributes cost to the wrong layer.",
+    "problem": "Unattributed or misplaced performance cost"
   }
 ]
