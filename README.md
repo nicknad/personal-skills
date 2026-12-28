@@ -66,6 +66,10 @@ OpenCode reloads config live. Most skills here set `disable-model-invocation: tr
 
 The explicit `skills` entry has higher precedence than `~/.config/opencode/skills/`. If a copy still exists in that folder, this repo wins for the same ID. The old copies still register IDs this repo no longer has, such as `domain-modeling`, so remove them when you are ready.
 
+## Commands and agents
+
+`opencode/commands/review-panel.md` and `opencode/agents/reviewer.md` plus `opencode/agents/disprover.md` are the source of truth for the `/review-panel` command and its subagents. Copy them into `~/.config/opencode/commands/` and `~/.config/opencode/agents/` to install. Unlike skills, commands and agents are discovered by file location, not by a path in `opencode.json`.
+
 ## Principles
 
 `hitl-mode` runs under five default principles between checkpoints. Eleven more fire only when their precondition is true. All are standalone skills, so another mode can load them too. Read the principle before applying one.
